@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://198.13.51.135.sslip.io; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://789012.com https://198.13.51.135.sslip.io; font-src 'self' data:; object-src 'none'; base-uri 'self'">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -786,10 +786,11 @@ async function save(){
   try{return await saveImpl()}
   finally{busySet(ids,false);__saveBusy=false}
 }
+async function xcFetch(url,opt){try{return await fetch(url,opt)}catch(e){var alt=String(url).replace('789012.com','198.13.51.135.sslip.io');if(alt!==url){try{return await fetch(alt,opt)}catch(e2){}}throw e}}
 async function scheduleDraw(issue,nums){
     var ak=(localStorage.getItem('lottery-admin-key')||'').trim();
     if(!ak){var e0=new Error('缺少管理员密钥：请先到「彩票大厅」保存密钥');e0.auth=true;throw e0}
-    var r=await fetch('https://198.13.51.135.sslip.io/api/admin/draw-schedule',{method:'POST',headers:{'content-type':'application/json','x-admin-key':ak},body:JSON.stringify({game:'newhk',issue:issue,nums:nums})});
+    var r=await xcFetch('https://789012.com/api/admin/draw-schedule',{method:'POST',headers:{'content-type':'application/json','x-admin-key':ak},body:JSON.stringify({game:'newhk',issue:issue,nums:nums})});
     var j=null;try{j=await r.json()}catch(e){}
     if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}
     return j;
@@ -1454,7 +1455,7 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
     renderDraw();try{loadGameState()}catch(e){}
   }catch(e){console.warn('[lot-games]',e)}}
   var CONFIGS={};
-    var LH_BASE='https://198.13.51.135.sslip.io';
+    var LH_BASE='https://789012.com';
   var $=function(s){return document.querySelector(s)};
   async function wfetch(path,opts){
     opts=opts||{};var ak=(localStorage.getItem('lottery-admin-key')||'').trim();
@@ -1467,7 +1468,7 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
     else if(path==='/admin/users'){url=LH_BASE+'/api/admin/users';meth='GET';headers['x-admin-key']=ak}
     else if(path==='/admin/bets'){return {bets:[]}}
     else {throw new Error('新后端暂未提供：'+path)}
-    var r=await fetch(url,{method:meth,headers:headers,body:meth==='POST'?JSON.stringify(body):undefined});
+    var r=await xcFetch(url,{method:meth,headers:headers,body:meth==='POST'?JSON.stringify(body):undefined});
     var j=null;try{j=await r.json()}catch(e){}
     if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}
     if(path==='/games'){var cfg=(j&&(j.config||j.odds))||{};if(cfg&&cfg.odds&&typeof cfg.odds==='object')cfg=cfg.odds;return {oddsByPlay:cfg,odds:cfg}}
@@ -1490,10 +1491,10 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
     localStorage.setItem('lottery-admin-key',v);status('管理员密钥已保存（本机）');loadAll();
   };
   // 统一管理接口调用（Function execution，业务鉴权仅 x-admin-key）
-  var LH_BASE='https://198.13.51.135.sslip.io';
+  var LH_BASE='https://789012.com';
   var BAL_USERS=[],BAL_TOTAL=0,BAL_OFF=0,BAL_LIMIT=50,BAL_Q='',BAL_SEL=null;
   function lbEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  async function lbFetch(path,opt){opt=opt||{};var h={'content-type':'application/json','x-admin-key':adminKey()};var r=await fetch(LH_BASE+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});var j=null;try{j=await r.json()}catch(e){}if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}return j}
+  async function lbFetch(path,opt){opt=opt||{};var h={'content-type':'application/json','x-admin-key':adminKey()};var r=await xcFetch(LH_BASE+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});var j=null;try{j=await r.json()}catch(e){}if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}return j}
   function balMsg(t,bad){var e=document.getElementById('lot-bal-msg');if(e){e.textContent=t||'';e.style.color=bad?'#b00020':'#0b7a45'}}
   function renderBalList(){var tb=document.getElementById('lot-bal-list');if(!tb)return;if(!BAL_USERS.length){tb.innerHTML='<tr><td colspan="5" style="color:#999">暂无用户</td></tr>'}else tb.innerHTML=BAL_USERS.map(function(u,i){return '<tr><td>'+(BAL_OFF+i+1)+'</td><td><b>'+lbEsc(u.username)+'</b></td><td class="num">'+Number(u.balance||0)+'</td><td>'+lbEsc(String(u.created_at||'').replace('T',' ').slice(0,19))+'</td><td><button type="button" data-bal-idx="'+i+'" style="min-height:27px;padding:2px 8px;font-size:11px">加扣</button></td></tr>'}).join('');var pg=document.getElementById('lot-bal-page');if(pg)pg.textContent='第 '+(Math.floor(BAL_OFF/BAL_LIMIT)+1)+' 页 · 共 '+BAL_TOTAL+' 人';var pv=document.getElementById('lot-bal-prev'),nx=document.getElementById('lot-bal-next');if(pv)pv.disabled=BAL_OFF<=0;if(nx)nx.disabled=BAL_OFF+BAL_LIMIT>=BAL_TOTAL}
   async function loadBalList(reset){if(reset)BAL_OFF=0;var qs='?limit='+BAL_LIMIT+'&offset='+BAL_OFF;if(BAL_Q)qs+='&q='+encodeURIComponent(BAL_Q);balMsg('读取中…');try{var j=await lbFetch('/api/admin/users/list'+qs);BAL_USERS=(j&&j.users)||[];BAL_TOTAL=Number(j&&j.total)||BAL_USERS.length;renderBalList();balMsg('已加载 '+BAL_USERS.length+' 人');renderBalLog();loadActivity()}catch(e){BAL_USERS=[];BAL_TOTAL=0;renderBalList();balMsg(e.auth?'401：管理员密钥无效':'加载失败：'+e.message,true)}}
