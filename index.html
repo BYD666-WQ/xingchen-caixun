@@ -663,7 +663,7 @@ details.mini>summary::-webkit-details-marker{display:none}
   }
   window.__vfForceDue=vfForceDue;
   function vfAnimatePublished(md,nums){
-    try{if(VF&&VF.issue===md.issue&&VF.phase==='revealing')return true;
+    try{var _pub=Date.parse(md&&md.publishedAt||'');if(!isFinite(_pub)||Date.now()-_pub>150000)return false;if(VF&&VF.issue===md.issue&&VF.phase==='revealing')return true;
       VF={vf:Date.now(),issue:md.issue,enc:'',md:md,phase:'pending',revealed:0,nums:[],played:false,timer:null,timeline:vfTimeline(md.issue,VF_CFG)};
       md.nums=[];try{D.newhk=md}catch(e){}
       vfSetHead(md.issue);vfRender([],0,-1);vfProgress('开奖中… 0/7');
@@ -704,7 +704,7 @@ details.mini>summary::-webkit-details-marker{display:none}
     if(prev&&prev.numsEnc&&(!prev.nums||!prev.nums.length)&&prev.visibleFrom)vfScheduleHist(md);
     if(prev&&prev.nums&&prev.nums.length===7){
       var _pIssue=prev.issue,_pNums=prev.nums,_pst=vfLoadState(_pIssue),_ppub=Date.parse(prev.publishedAt||'');
-      if((isFinite(_ppub)&&Date.now()>=_ppub)||(_pst&&_pst.phase==='done')){if(vfAnimatePublished({issue:_pIssue,nums:_pNums,history:md.history||[]},_pNums))return true;if(vfDoneState(_pIssue,_pNums,md))return false}
+      if((isFinite(_ppub)&&Date.now()>=_ppub)||(_pst&&_pst.phase==='done')){if(vfAnimatePublished({issue:_pIssue,nums:_pNums,publishedAt:prev.publishedAt,history:md.history||[]},_pNums))return true;if(vfDoneState(_pIssue,_pNums,md))return false}
     }
     VF={vf:vf,issue:md.issue,enc:md.numsEnc,md:md,phase:'idle',revealed:0,nums:[],played:false,timer:null,timeline:vfTimeline(md.issue,VF_CFG),prevIssue:prev&&prev.issue,prevNums:prev&&prev.nums};
     if(prev&&prev.nums&&prev.nums.length){md.issue=prev.issue;md.nums=prev.nums}else{md.issue=md.issue-1;md.nums=[]}
