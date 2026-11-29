@@ -44,6 +44,7 @@ header{display:flex;align-items:center;padding:10px 12px;background:linear-gradi
 .openbar .ob{gap:3px!important}
 .openbar .plus{flex:0 0 4px!important;font-size:14px!important}
 </style>
+<style id="xc-dom-title-style">.xc-dom-title{display:inline-block;margin-left:7px;color:#1a56c9!important;-webkit-text-fill-color:#1a56c9!important;font-size:13px;font-weight:900;letter-spacing:0;white-space:nowrap;vertical-align:1px}.lx-hd .xc-dom-title,.ss-hd .xc-dom-title,.ds4-hd .xc-dom-title{margin-left:auto;font-size:12px}@media(max-width:390px){.xc-dom-title{font-size:12px;margin-left:6px}}</style>
 <style id="xc-dom-inline-style">.xc-dom-inline{display:inline-block;margin-left:4px;color:#1a56c9!important;-webkit-text-fill-color:#1a56c9!important;font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap;vertical-align:1px}.xc-dom-guide{padding:7px 10px;font-size:12px;font-weight:800;color:#1a56c9;background:#f3f7ff;border-top:1px dashed #c9d8ff;text-align:center}.xc-dom-inline::before{content:''}</style>
 <style id="xc-domain-style">.logo .xc-domain{display:inline-block;margin-left:8px;font-size:.94em;font-weight:700;letter-spacing:0;vertical-align:1px;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:rgba(255,210,77,.8)!important;-webkit-text-fill-color:rgba(255,210,77,.8)!important;text-shadow:none!important;filter:none!important}@media(max-width:390px){.logo .xc-domain{font-size:.94em;margin-left:7px}}</style>
 <style id="b1plus">
@@ -1330,12 +1331,11 @@ section.card{border-radius:14px!important;border:1px solid #E0B94A!important;bor
 <script id="xc-dom-spread">(function(){
   if(window.__xcDomSpread)return;window.__xcDomSpread=1;
   var D='789012.com';
-  function add(el){try{if(!el||el.querySelector('.xc-dom-inline'))return;var s=document.createElement('span');s.className='xc-dom-inline';s.textContent=D;el.appendChild(s)}catch(e){}}
-  function guide(box,i){try{if(!box||box.querySelector('.xc-dom-guide'))return;var g=document.createElement('div');g.className='xc-dom-guide';g.textContent=['牢记域名 789012.com','截图分享 789012.com','关注 789012.com'][i%3];box.appendChild(g)}catch(e){}}
+  function add(el){try{if(!el||el.querySelector('.xc-dom-title'))return;var sp=document.createElement('span');sp.className='xc-dom-title';sp.textContent=D;el.appendChild(sp)}catch(e){}}
   function run(){try{
-    var rows=document.querySelectorAll('.qw-row,.ss-row,.ds4-row,.st-row,.wx-row,.ds-row,.lx-row,.pt-row');
-    for(var i=0;i<rows.length;i++){var r=rows[i];var el=r.querySelector('.ten-iss,.ds-iss,.lx-iss')||r.querySelector('b');if(el)add(el)}
-    var boxes=document.querySelectorAll('.xcblk,.new-block');for(var j=0;j<Math.min(3,boxes.length);j++)guide(boxes[j],j);
+    document.querySelectorAll('h5').forEach(add);
+    document.querySelectorAll('.lx-hd,.ss-hd,.ds4-hd').forEach(add);
+    document.querySelectorAll('.xc-dom-inline,.xc-dom-guide').forEach(function(x){x.remove()});
   }catch(e){}}
   setTimeout(run,300);setTimeout(run,1500);setTimeout(run,4000);
   try{new MutationObserver(function(){run()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
