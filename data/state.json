@@ -2,12 +2,12 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2026-11-29 21:30:30",
- "updatedAt": "2026-11-29T21:30:30.036+08:00",
- "message": "云端 Worker 检查完成，无更新",
- "lastSuccess": "2026-11-28 21:35:02",
+ "updated": "2026-11-29 21:40:29",
+ "updatedAt": "2026-11-29T21:40:29.768+08:00",
+ "message": "云端 Worker 已更新 Macau",
+ "lastSuccess": "2026-11-29 21:40:29",
  "latest_by_rule": {
-  "Macau": 2026332,
+  "Macau": 2026333,
   "HongKong": 2026125
  },
  "read_count": 2,
@@ -19,13 +19,11 @@
  "gaps": [],
  "receipt_gap_alert": false,
  "backfill": false,
- "lastRun": "2026-11-29 21:30:30",
- "new_count": 1,
+ "lastRun": "2026-11-29 21:40:29",
+ "new_count": 2,
  "newest_seen_ids": [
-  "Macau:2026330",
-  "HongKong:2026124",
-  "MacauOld:2026316",
-  "Happy8:2026302"
+  "Macau:2026333",
+  "HongKong:2026125"
  ],
- "newest_seen_ts": "2026330"
+ "newest_seen_ts": "2026333"
 }
