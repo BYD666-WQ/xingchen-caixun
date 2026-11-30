@@ -1,47 +1,49 @@
 {
- "reveal": {
-  "mode": "fixed",
-  "seconds": 10,
-  "min": 8,
-  "max": 15,
-  "specialExtra": 5
- },
- "drawTimes": {
-  "newhk": {
-   "time": "21:34",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ]
+  "reveal": {
+    "mode": "fixed",
+    "seconds": 10,
+    "min": 8,
+    "max": 15,
+    "specialExtra": 5
   },
-  "newmo": {
-   "time": "21:30",
-   "days": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ]
+  "drawTimes": {
+    "newhk": {
+      "time": "21:34",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "newmo": {
+      "time": "21:30",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "hk": {
+      "time": "21:30",
+      "days": [
+        2,
+        4,
+        6
+      ]
+    }
   },
-  "hk": {
-   "time": "21:30",
-   "days": [
-    0
-   ]
+  "historyLimit": 40,
+  "maintenance": {
+    "enabled": false,
+    "code": "SATM6T",
+    "hint": ""
   }
- },
- "historyLimit": 40,
- "maintenance": {
-  "enabled": false,
-  "code": "SATM6T",
-  "hint": ""
- }
 }
