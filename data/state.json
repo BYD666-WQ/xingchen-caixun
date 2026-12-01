@@ -2,13 +2,13 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2026-12-01 21:30:31",
- "updatedAt": "2026-12-01T21:30:31.075+08:00",
- "message": "云端 Worker 检查完成，无更新",
- "lastSuccess": "2026-11-30 21:35:02",
+ "updated": "2026-12-01 21:35:03",
+ "updatedAt": "2026-12-01T21:35:03.525+08:00",
+ "message": "云端 Worker 已更新（实时 2 彩种）",
+ "lastSuccess": "2026-12-01 21:35:03",
  "latest_by_rule": {
-  "Macau": 2026334,
-  "HongKong": 2026125
+  "Macau": 335,
+  "HongKong": 126
  },
  "read_count": 2,
  "liveRules": [
