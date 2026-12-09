@@ -521,7 +521,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     });
     var cur={issue:c.issue,nums:c.nums||[],numsEnc:c.numsEnc,visibleFrom:c.visibleFrom,publishedAt:c.publishedAt||md.publishedAt};
     if((!cur.nums||!cur.nums.length)&&cur.numsEnc){var vf2=Date.parse(cur.visibleFrom||'');if(isFinite(vf2)&&Date.now()>=vf2){try{var d2=vfDec(cur.numsEnc);if(d2&&d2.length===7){cur.nums=d2;if(!cur.publishedAt)cur.publishedAt=new Date(vf2).toISOString();console.info('[vf-reveal] current '+cur.issue+' decrypted')}}catch(e){console.error('[vf-reveal] current '+cur.issue+' decrypt failed',e)}}}
-    return {name:md.name,issue:cur.issue,nums:cur.nums,numsEnc:cur.numsEnc,visibleFrom:cur.visibleFrom,publishedAt:cur.publishedAt,history:hist,updated:md.updated,drawTime:md.drawTime,dailyTime:md.dailyTime};
+    var h0=hist[0];var shown=(h0&&h0.nums&&h0.nums.length===7)?h0:cur;return {name:md.name,issue:shown.issue,nums:shown.nums,numsEnc:shown.numsEnc,currentIssue:cur.issue,visibleFrom:shown.visibleFrom,publishedAt:shown.publishedAt,history:hist,updated:md.updated,drawTime:md.drawTime,dailyTime:md.dailyTime};
   }
   var VF_CFG={mode:'fixed',seconds:10,min:8,max:15,specialExtra:5};
   var VF=null;
