@@ -1080,7 +1080,7 @@ details.mini>summary::-webkit-details-marker{display:none}
     var ds4Html='<div class="ds4-hd">单双四肖</div>'+(ds4&&ds4.rows||[]).map(function(r){
       function vfOf(issue){var h=(md3.history||[]).find(function(x){return String(x.issue)===String(issue)});if(!h)return 0;var v=Date.parse(h.visibleFrom||h.publishedAt||'');return isFinite(v)?v:0}
       function fmtHM(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
-      var vf=vfOf(r.issue);var gate=!!vf&&Date.now()<vf;var sp=spOf3(r);var wait=!sp.z||gate;var num=wait?0:parseInt(sp.c,10);var isDan=!wait&&num%2===1;
+      var vf=r.visibleFrom?Date.parse(r.visibleFrom):vfOf(r.issue);var gate=!!vf&&Date.now()<vf;var sp=spOf3(r);var wait=!sp.z||gate;var num=wait?0:parseInt(sp.c,10);var isDan=!wait&&num%2===1;
       var grp=wait?[]:(isDan?(r.dan||[]):(r.shuang||[]));var hit=!wait&&grp.indexOf(sp.z)>=0;
       var res=wait?'':(hit?'中':'错');var resHtml=wait?'':'<span class="ds4-res '+(hit?'ok':'no')+'">'+res+'</span>';
       function zs(list){return '<span class="ds4-grp">【'+list.map(function(z){var on=!wait&&z===sp.z&&(isDan?(r.dan||[]):(r.shuang||[])).indexOf(z)>=0;return '<span class="ds4-z'+(on?' hit':'')+'">'+z+'</span>'}).join('')+'】</span>'}
