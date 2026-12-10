@@ -2,8 +2,8 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2026-12-10 20:10:30",
- "updatedAt": "2026-12-10T20:10:30.489+08:00",
+ "updated": "2026-12-10 20:20:31",
+ "updatedAt": "2026-12-10T20:20:31.171+08:00",
  "message": "云端 Worker 检查完成，无更新",
  "lastSuccess": null,
  "latest_by_rule": {
@@ -19,5 +19,5 @@
  "gaps": [],
  "receipt_gap_alert": false,
  "backfill": false,
- "lastRun": "2026-12-10 20:10:30"
+ "lastRun": "2026-12-10 20:20:31"
 }
