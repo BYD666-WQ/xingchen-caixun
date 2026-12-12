@@ -2,13 +2,13 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2026-12-12 21:30:30",
- "updatedAt": "2026-12-12T21:30:30.555+08:00",
+ "updated": "2026-12-12 21:40:30",
+ "updatedAt": "2026-12-12T21:40:30.432+08:00",
  "message": "云端 Worker 检查完成，无更新",
- "lastSuccess": "2026-12-12 04:10:30",
+ "lastSuccess": "2026-12-12 21:35:04",
  "latest_by_rule": {
-  "Macau": 2026345,
-  "HongKong": 2026130
+  "Macau": 2026346,
+  "HongKong": 2026131
  },
  "read_count": 2,
  "liveRules": [
@@ -19,7 +19,7 @@
  "gaps": [],
  "receipt_gap_alert": false,
  "backfill": false,
- "lastRun": "2026-12-12 21:30:30",
+ "lastRun": "2026-12-12 21:40:30",
  "new_count": 2,
  "newest_seen_ids": [
   "Macau:2026345",
