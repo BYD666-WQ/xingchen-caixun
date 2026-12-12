@@ -2,8 +2,8 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2026-12-12 22:20:30",
- "updatedAt": "2026-12-12T22:20:30.666+08:00",
+ "updated": "2026-12-12 22:30:30",
+ "updatedAt": "2026-12-12T22:30:30.041+08:00",
  "message": "云端 Worker 检查完成，无更新",
  "lastSuccess": "2026-12-12 21:35:04",
  "latest_by_rule": {
@@ -19,7 +19,7 @@
  "gaps": [],
  "receipt_gap_alert": false,
  "backfill": false,
- "lastRun": "2026-12-12 22:20:30",
+ "lastRun": "2026-12-12 22:30:30",
  "new_count": 2,
  "newest_seen_ids": [
   "Macau:2026345",
