@@ -409,14 +409,27 @@ async function putFile(path,obj,msg){"use strict";
   var sha = want || cur;
   var branches=[];
   var payload={message:msg,content:content,branch:'gh-pages'};if(sha)payload.sha=sha;
-  await api('https://api.github.com/repos/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify(payload),headers:{'Content-Type':'application/json'}});
+  var written=await api('https://api.github.com/repos/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify(payload),headers:{'Content-Type':'application/json'}});
+  if(written&&written.content&&written.content.sha)SHA_CACHE[path]=written.content.sha;
   branches.push({branch:'gh-pages',ok:true});
   // 镜像 main：读 main 独立 sha，再写同一内容
   try{
     var msha=null;
-    try{var mj=await api('https://api.github.com/repos/'+REPO+'/contents/'+path+'?ref=main');msha=mj.sha}catch(me){if(me.status!==404)throw me}
+    try{var mj=await api('https://api.github.com/repos/'+REPO+'/contents/'+path+'?ref=main&t='+Date.now());msha=mj.sha}catch(me){if(me.status!==404)throw me}
+    if(written&&written.content&&written.content.sha===msha)return {branches:branches.concat({branch:'main',ok:true})};
     var mp={message:msg,content:content,branch:'main'};if(msha)mp.sha=msha;
-    await api('https://api.github.com/repos/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify(mp),headers:{'Content-Type':'application/json'}});
+    var mirrorUrl='https://api.github.com/repos/'+REPO+'/contents/'+path;
+    try{
+      await api(mirrorUrl,{method:'PUT',body:JSON.stringify(mp),headers:{'Content-Type':'application/json'}});
+    }catch(mirrorErr){
+      // A concurrent branch commit can invalidate a PUT. Never overwrite a changed file.
+      if(mirrorErr.status!==409||!msha||!written||!written.content)throw mirrorErr;
+      var check=await api(mirrorUrl+'?ref=main&t='+Date.now());
+      if(check.sha!==written.content.sha){
+        if(check.sha!==msha)throw mirrorErr;
+        await api(mirrorUrl,{method:'PUT',body:JSON.stringify(mp),headers:{'Content-Type':'application/json'}});
+      }
+    }
     branches.push({branch:'main',ok:true});
   }catch(e2){
     branches.push({branch:'main',ok:false,error:String(e2&&e2.message||e2)});
@@ -805,8 +818,35 @@ async function scheduleDraw(issue,nums){
     var r=await xcFetch('https://api.789012.com/api/admin/draw-schedule',{method:'POST',headers:{'content-type':'application/json','x-admin-key':ak},body:JSON.stringify({game:'newhk',issue:issue,nums:nums})});
     var j=null;try{j=await r.json()}catch(e){}
     if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}
+    if(!j||j.ok!==true||j.game!=='newhk'||String(j.issue)!==String(issue)||!Number.isFinite(Date.parse(j.publishAt)))throw new Error('回执不完整');
     j.overwritten=_ow;return j;
   }
+async function checkPendingDraw(issue,nums,receipt){
+  var key=(localStorage.getItem('lottery-admin-key')||'').trim();
+  if(!key)return null;
+  try{
+    var r=await fetch('https://api.789012.com/api/admin/draw-schedule?game=newhk&issue='+encodeURIComponent(issue),{headers:{'x-admin-key':key},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6500)});
+    if(!r.ok)return null;
+    var data=await r.json();
+    if(!data||!data.ok||data.game!=='newhk'||!Array.isArray(data.items))return null;
+    var hits=data.items.filter(function(row){return String(row.issue)===String(issue)&&row.status==='pending'});
+    if(hits.length!==1)return null;
+    var entry=hits[0];
+    if(!Array.isArray(entry.nums)||entry.nums.length!==7||!entry.nums.every(function(n,i){return String(n).padStart(2,'0')===String(nums[i]).padStart(2,'0')}))return null;
+    if(!Number.isFinite(Date.parse(entry.publishAt))||receipt&&Date.parse(receipt.publishAt)!==Date.parse(entry.publishAt))return null;
+    return entry;
+  }catch(e){return null}
+}
+function savedDrawStatus(row){
+  var t=new Date(Date.parse(row.publishAt)+28800000).toISOString();
+  return '第 '+row.issue+' 期号码已保存并核对，计划 '+t.slice(5,10)+' '+t.slice(11,16)+'（北京时间）发布';
+}
+function reportPartialDraw(row,stage,err){
+  var note=err.mirrorFailed?'发布分支已写入，主分支同步未完成':err.code==='CONFLICT'?'文件版本冲突，已停止覆盖':'未完成'+(err.status?'（HTTP '+err.status+'）':'');
+  var msg=savedDrawStatus(row)+'。'+stage+'：'+note+'。无需重交号码。';
+  showSaveBanner(true,'号码已保存，附加操作待核对',msg);
+  Msg(msg,false);setState(msg);
+}
 async function saveImpl(){
   if(!token()){Msg('请先保存密钥（页面顶部）',false);setState('缺少密钥');return}
   if(!LOADED){Msg('未载入成功，禁止保存（请刷新页面）',false);setState('载入失败');return}
@@ -844,8 +884,6 @@ async function saveImpl(){
   var hb=buildHistory(prevIssueRaw,(draw&&draw.nums)||[],newIssueVal,(draw&&draw.history)||[],(draw&&draw.numsEnc)||'');
   if(hb.error){return Msg('保存失败（历史/期号护栏）：'+hb.error,false)}
   if(hb.pushed)warns.push('已自动把上一期 '+prevIssueRaw+' 压入历史记录');
-  var orderTxt=nums.join(' ');
-  try{console.log('[save] 号码顺序（按输入原序）= '+orderTxt)}catch(e){}
   var newDraw={
     name:$('g-name').value.trim()||'新香港',
     issue:newIssueVal,
@@ -928,11 +966,22 @@ async function saveImpl(){
     if(zlAuto.pushed)warns.push('已自动补 '+newIssueVal+' 期资料行（三肖/单双/开奖号留空），请到资料区补齐');
     zlRowsEarly=zlAuto.rows;
   }
-  var _sched=null;
-  try{_sched=await scheduleDraw(_drawnIssue,nums)}catch(se){showSaveBanner(false,'保存失败',(se&&se.message||se));return Msg('保存失败：'+(se&&se.message||se),false)}
+  var _sched=null,_err=null;
+  try{_sched=await scheduleDraw(_drawnIssue,nums)}catch(se){_err=se}
+  if(_err&&(_err.auth||(_err.status>=400&&_err.status<500))){
+    var rejected=(_err.auth||_err.status===401)?'请检查管理员密钥或登录状态':'请求被拒绝（HTTP '+_err.status+'）';
+    showSaveBanner(false,'保存请求被拒绝',rejected);setState(rejected);return Msg(rejected,false);
+  }
+  var confirmed=await checkPendingDraw(_drawnIssue,nums,_sched);
+  if(!confirmed){
+    var uncertain='第 '+_drawnIssue+' 期'+(_sched?'已收到提交回执，':'')+'未能核对待发布记录。请先检查后台记录，勿重复提交。';
+    showSaveBanner(false,'保存状态待核对',uncertain);setState(uncertain);return Msg(uncertain,false);
+  }
+  var confirmedText=savedDrawStatus(confirmed),stage='资料整理';
+  showSaveBanner(true,'号码已保存',confirmedText+'。正在同步附加资料。');
   showWarn(warns);
   var btn=$('btn-save');if(btn){btn.disabled=true;btn.textContent='保存中…'}
-  $('btn-save-bar').disabled=true;if($('btn-save-top'))$('btn-save-top').disabled=true;setState('提交中…（号码顺序：'+orderTxt+'）');
+  $('btn-save-bar').disabled=true;if($('btn-save-top'))$('btn-save-top').disabled=true;setState(confirmedText+'。资料同步中…');
   try{
     var copy={brand:$('c-brand').value.trim(),brandNumber:(($('c-banner')||{}).value||'').trim(),bannerNumber:(($('c-banner')||{}).value||'').trim(),slogan:$('c-slogan').value.trim(),notice:$('c-notice').value.trim(),disclaimer:$('c-disclaimer').value.trim(),updated:new Date().toISOString()};
     var zlRows = zlRowsEarly;try{console.log('[zl-save] final='+zlRows.length+' issues='+zlRows.map(function(r){return r.issue}).join(','))}catch(e){}
@@ -945,24 +994,28 @@ async function saveImpl(){
       await wfetch('/api/save',{method:'POST',body:JSON.stringify({game:'site-copy',data:copy})});
     } else {
       // 不在 GitHub 写开奖号码：draw-schedule 已入私有库，发布器到点双写
+      stage='玩法资料';
       await saveFile('data/manual-play.json',newPlay,'CMS: update play');
+      stage='站点文案';
       await saveFile('data/site-copy.json',copy,'CMS: update site copy');
+      stage='分期资料';
       await saveFile('data/manual-ziliao.json',newZl,'cms: update ziliao');
     }
+    stage='站点配置';
     if(_timesChanged||_maintChanged){SITE_CFG.drawTimes=_newTimes;SITE_CFG.maintenance=_newMaint;await saveFile('data/site-config.json',SITE_CFG,'CMS: update config')}
+    stage='页面构建';
     var _disp=await pagesDispatch();
     if(!_disp.ok){handleDispatchFail(_disp,[])}else{try{console.log('[pages-dispatch] final run '+_disp.run.id)}catch(e){}}
-    setState('已提交到私有库，等待发布器…');
+    stage='后台预览';
     try{ if(window.__daSetZiliao)window.__daSetZiliao(zlRows.map(function(r){return {issue:String(r.issue),oe:r.oddEven||'',zs:(r.threeZodiac||[]).join(''),num:(r.result&&r.result.c)||''}})); if(window.__daClearDeleted)window.__daClearDeleted('ziliao'); }catch(e){}
     
   var encNow=!!(_histEntry.visibleFrom&&new Date(_histEntry.visibleFrom).getTime()>Date.now()&&_histEntry.numsEnc);try{var _ps=document.getElementById('lot-draw-game');var _pg=GAMES[parseInt(_ps.value,10)];if(_pg)loadPlanned(_pg.id)}catch(e){}
-    showSaveBanner(true,_sched.overwritten?'已更新 '+_drawnIssue+' 期号码（覆盖原记录）':'保存成功','已保存 '+_drawnIssue+' 期 · '+nums.join(' ')+' · 将于 '+(function(){try{var d=new Date(_sched.publishAt);return (d.getMonth()+1)+'-'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){return publishLabel}})()+' 自动公布');
-    Msg('已提交，将于 '+(function(){try{var d=new Date(_sched.publishAt);return (d.getMonth()+1)+'-'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}catch(e){return publishLabel}})()+' 自动公布', true); setState('已提交，读回校验通过…');window.__adminDirty=false;try{__hideUpdateBar()}catch(e){}
-    poll(newDraw.updated);
+    var done=confirmedText+(_disp.ok?'。附加资料已同步。':'。附加资料已同步，页面构建待确认。');
+    showSaveBanner(true,'号码已保存',done);
+    Msg(done,true);setState(done);window.__adminDirty=false;try{__hideUpdateBar()}catch(e){}
     draw=newDraw;play=newPlay;renderPreview();
   }catch(e){
-    if (e.code === 'CONFLICT') { Msg('数据已被别处更新（sha 不一致），请刷新页面后重试', false); setState('冲突：请刷新'); }
-    else { Msg('保存失败（开奖号码/期号/公布时间等字段）：' + e.message, false); setState('保存失败（开奖字段）：' + e.message); }
+    reportPartialDraw(confirmed,stage,e);
   }
   finallyRestore();
   commitList();
