@@ -347,8 +347,8 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
 <script id="__updatedMax">(function(){var of=window.fetch;if(!of)return;window.fetch=function(input,init){return of.call(this,input,init).then(function(r){try{if(r&&r.ok){var c=r.clone();var _u=String(typeof input==='string'?input:((input&&input.url)||''));c.json().then(function(j){try{if(_u.indexOf('/draw.json')<0&&j&&j.updated){var t=Date.parse(j.updated);if(isFinite(t))window.__dataUpdatedMax=Math.max(window.__dataUpdatedMax||0,t)}}catch(e){}}).catch(function(){})}}catch(e){}return r})}})();</script></head><body><div class="notice">本站数据仅供参考 · 开奖结果以官方公布为准</div>
 <header><div class="logo">新港摇钱树<span class="xc-domain">789012.com</span></div><div class="seal">正版</div></header>
 <nav class="tabs"><a class="on">新港</a><a>新澳</a><a>香港</a></nav>
-<div class="openbar" id="xc-openbar" data-issue="313"><div class="ol"><b id="xc-ob-issue">313期开</b><span>开奖记录</span></div><div class="ob" id="xc-ob-balls"><div class="tile r"><div class="num">28</div><div class="zod">兔</div></div><div class="tile b"><div class="num">26</div><div class="zod">蛇</div></div><div class="tile r"><div class="num">12</div><div class="zod">羊</div></div><div class="tile g"><div class="num">11</div><div class="zod">猴</div></div><div class="tile r"><div class="num">30</div><div class="zod">牛</div></div><div class="tile r"><div class="num">07</div><div class="zod">鼠</div></div><span class="plus">+</span><div class="tile r"><div class="num">13</div><div class="zod">马</div></div></div></div>
-<section class="card"><div class="hd"><b>新港第313期</b><span class="t">19:07</span><span class="h">历史记录</span></div><div class="balls"><div class="tile r"><div class="num">28</div><div class="zod">兔</div></div><div class="tile b"><div class="num">26</div><div class="zod">蛇</div></div><div class="tile r"><div class="num">12</div><div class="zod">羊</div></div><div class="tile g"><div class="num">11</div><div class="zod">猴</div></div><div class="tile r"><div class="num">30</div><div class="zod">牛</div></div><div class="tile r"><div class="num">07</div><div class="zod">鼠</div></div><span class="plus">+</span><div class="tile r"><div class="num">13</div><div class="zod">马</div></div></div><div class="next"><span>明天 21:30 开奖</span><span class="rf">刷新</span></div></section>
+<div class="openbar" id="xc-openbar" data-issue=""><div class="ol"><b id="xc-ob-issue">核对中</b><span>开奖记录</span></div><div class="ob" id="xc-ob-balls">正在读取开奖记录</div></div>
+<section class="card"><div class="hd"><b>新港</b><span class="t"></span><span class="h">历史记录</span></div><div class="balls">正在核对期号</div><div class="next"><span>21:30 开始 · 21:33 公布</span><span class="rf">刷新</span></div></section>
 
 <div class="nav"><a class="on" href="index.html">首页</a><a href="ziliao.html">资料大全</a><a href="guilv.html">规律走势</a><a href="more.html">寻宝</a><a href="gallery.html">图库</a></div><script>
 (function(){
@@ -366,7 +366,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
 (function(){
   var TIME_TABLE={'新港':'21:30','新澳':'21:30','香港':'21:30'};window.__TIME_TABLE=TIME_TABLE;
   var SRC=['','https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@main/','https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/main/'];
-  function get(p){var i=0,NAMES=['raw','jsdelivr','local'];function go(){if(i>=SRC.length)return Promise.reject(new Error('x'));var k=i;var u=SRC[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;try{window.__dataOrder=window.__dataOrder||[];window.__dataOrder.push({try:NAMES[k]||String(k),path:p});console.log('[data-order] try '+(NAMES[k]||k)+' '+p)}catch(e){}return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json().then(function(j){try{window.__dataOrder.push({hit:NAMES[k]||String(k),path:p});console.log('[data-order] hit '+(NAMES[k]||k)+' '+p)}catch(e){}return j})}).catch(function(){if(TO)clearTimeout(TO);try{window.__dataOrder.push({fail:NAMES[k]||String(k),path:p})}catch(e){}return go()})}return go()}
+  function get(p){var i=0,NAMES=['local','jsdelivr','raw'];function go(){if(i>=SRC.length)return Promise.reject(new Error('x'));var k=i;var u=SRC[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},k===0?10000:3500):null;try{window.__dataOrder=window.__dataOrder||[];window.__dataOrder.push({try:NAMES[k]||String(k),path:p});console.log('[data-order] try '+(NAMES[k]||k)+' '+p)}catch(e){}return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json().then(function(j){try{window.__dataOrder.push({hit:NAMES[k]||String(k),path:p});console.log('[data-order] hit '+(NAMES[k]||k)+' '+p)}catch(e){}return j})}).catch(function(){if(TO)clearTimeout(TO);try{window.__dataOrder.push({fail:NAMES[k]||String(k),path:p})}catch(e){}return go()})}return go()}
   var WD=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   function p2(x){return (x<10?'0':'')+x}
   function nextDate(hm,days){var n=new Date();var a=String(hm).split(':');var t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),parseInt(a[0],10),parseInt(a[1],10),0);if(days&&days.length){for(var i=0;i<14;i++){if(days.indexOf(t.getDay())>=0&&t>n)return t;t=new Date(t.getTime()+864e5)}return t}if(t<=n)t=new Date(t.getTime()+864e5);return t}
@@ -449,6 +449,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     if(k==='newhk'){
       var today=xcDueToday(),n=Date.now(),latest=(d.history||[])[0]||{};
       var published=Date.parse(latest.publishedAt||'')||Date.parse(d.publishedAt||'')||0;
+      if(!published&&latest.nums&&latest.nums.length===7)published=Date.parse(latest.visibleFrom||'')||0;
       var waiting=n>=today&&published<today;
       var target=today+((n>=today&&!waiting)?86400000:0);
       var ymd=new Date(target+28800000);
@@ -858,7 +859,15 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
   })}
   window.__xrState=function(){var o={};['newmo','hk'].forEach(function(k){var s=XR[k];o[k]=s?{issue:s.issue,phase:s.phase,revealed:s.revealed,mode:s.mode,elapsed:Date.now()-s.start}:null});return o};
 
+  var initialTimer = setInterval(function(){
+    if(window.__xcDrawsReady){clearInterval(initialTimer);return}
+    var node=document.querySelector('.card .balls');if(!node)return;
+    var sec=Math.ceil((xcDueToday()-Date.now())/1000);
+    node.textContent=sec<=0?'等待公布':'距开奖 '+p2(Math.floor(sec/3600))+':'+p2(Math.floor(sec%3600/60))+':'+p2(sec%60);
+  },1000);
+  function initDraw(){
   Promise.all([get('data/manual-draw.json'),get('data/draw.json'),get('data/site-config.json')]).then(function(r){
+    clearInterval(initialTimer);
     var _rawMd=r[0]||{};var md=mdCompat(_rawMd),dr=r[1]||{},cfg=r[2]||null;window.__drawUpdated=(dr&&(dr.updatedAt||dr.updated))||'';window.__xcCurrentIssue=(_rawMd.current&&parseInt(_rawMd.current.issue,10))||parseInt(md.issue,10)||0;var by={};(dr.games||[]).forEach(function(g){by[g.rule]=g});window.__mdUpdated=(md&&md.updated)||'';window.__mdNums=((md&&md.nums)||[]).map(function(x){return x.c}).join(',');
     VF_CFG=vfNormCfg(cfg);window.__vfConfig=function(){return JSON.parse(JSON.stringify(VF_CFG))};
     try{
@@ -876,7 +885,13 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     fill();show(KEYS[window.__pendingTab||0]);
     if(vfActive){try{vfRestore()}catch(e){}}try{xcEnsureWaiting()}catch(e){}
     try{window.__drawUpdatedAt=dr.updatedAt;xrDetectAll();var ct=KEYS[window.__pendingTab||0];if(ct!=='newhk')xrShow(ct)}catch(e){}
-  }).catch(function(e){console.log('[tt]',e&&e.message)});
+  }).catch(function(e){
+    if(window.__xcDrawsReady)return;
+    var box=document.getElementById('xc-ob-balls');if(box)box.textContent='取数超时，正在重试';
+    setTimeout(function(){if(!window.__xcDrawsReady)initDraw()},5000);
+  });
+  }
+  initDraw();
 })();
 </script><script>
 (function(){
