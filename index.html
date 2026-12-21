@@ -453,7 +453,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     ['newmo','hk'].forEach(function(k){
       if(document.getElementById('blk-'+k))return;
       var c=base.cloneNode(true);c.id='blk-'+k;c.style.display='';
-      c.querySelector('.hd b').textContent=kindOf(k)+'第';
+      c.querySelector('.hd b').textContent=kindOf(k);
       parent.appendChild(c);
     });
   }
@@ -484,9 +484,9 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
       var c=document.getElementById('blk-'+k);if(!c)return;var d=D[k]||{};var hm=TIME_TABLE[LABEL[k]==='新澳彩'?'新澳':(LABEL[k]==='香港彩'?'香港':'新港')];
       
       var b=c.querySelector('.hd b');if(b&&d.issue)b.textContent=kindOf(k)+'第'+String(d.issue).slice(-3)+'期';
-      var bb=c.querySelector('.balls');if(bb&&d.nums)bb.innerHTML=ballHtml(d.nums);
+      var bb=c.querySelector('.balls');if(bb)bb.innerHTML=d.nums?.length===7?ballHtml(d.nums):vfBalls([],0,-1);
       var t=c.querySelector('.hd .t');if(t){var _ums=Math.max(Date.parse(d.updated||'')||0,window.__dataUpdatedMax||0);var _u=_ums?new Date(_ums):null;if(_u&&!isNaN(_u.getTime())){t.textContent='数据更新 '+p2(_u.getMonth()+1)+'-'+p2(_u.getDate())+' '+p2(_u.getHours())+':'+p2(_u.getMinutes())}else t.textContent='数据更新 --'}
-      var nx=c.querySelector('.next span');if(nx){var ni=nextInfo(k);nx.textContent=k==='newhk'?ni.label:'第'+shortIssue(ni.issue)+'期 · '+(ni.date.getMonth()+1)+'月'+ni.date.getDate()+'日 '+WD[ni.date.getDay()]+' '+ni.hm}
+      var nx=c.querySelector('.next span');if(nx){var ni=nextInfo(k);nx.textContent=k==='newhk'?ni.label:(d.issue?'第'+shortIssue(ni.issue)+'期 · ':'')+(ni.date.getMonth()+1)+'月'+ni.date.getDate()+'日 '+WD[ni.date.getDay()]+' '+ni.hm}
       var cd=c.querySelector('.xc-cd');if(!cd){cd=document.createElement('span');cd.className='xc-cd';c.querySelector('.hd').appendChild(cd)}
       cd.id='xc-cd-'+k;
       var hd=c.querySelector('.hd .h');
@@ -503,7 +503,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
       if(k==='newhk'){
         var info=nextInfo(k);
         var nextSpan=document.querySelector('#blk-newhk .next span');
-        var caption='第'+info.issue+'期 · '+info.label;
+        var caption=(D.newhk?.issue?'第'+info.issue+'期 · ':'')+info.label;
         if(nextSpan&&nextSpan.textContent!==caption)nextSpan.textContent=caption;
         if(info.waiting){e.textContent='等待公布';return}
         var _d=D.newhk,_has7=!!(_d&&_d.nums&&_d.nums.length===7);
@@ -521,7 +521,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     var d=D[k]||{};
 
     var ob=document.getElementById('xc-openbar');var obi=document.getElementById('xc-ob-issue');
-    if(obi)obi.textContent=shortIssue(d.issue||'')+'期开';
+    if(obi)obi.textContent=d.issue?shortIssue(d.issue)+'期开':'待开';
     if(ob){ob.setAttribute('data-issue',shortIssue(d.issue||''));ob.setAttribute('data-nums',(d.nums||[]).map(function(x){return x.c}).join(','))}
     var box=document.getElementById('xc-ob-balls')||document.querySelector('.openbar .ob');if(box)box.innerHTML=d.nums?.length===7?ballHtml(d.nums):vfBalls([],0,-1);try{if(k!=='newhk')xrShow(k)}catch(e){}
     document.querySelectorAll('.tabs a,.tabs .tab').forEach(function(t,i){t.classList.toggle('on',i===KEYS.indexOf(k))});
@@ -1250,9 +1250,9 @@ const attachResultView=(section,game,rows,verdict)=>{
   function order(){
     scheduled=false;
     var nav=document.querySelector('.nav');if(!nav||!nav.parentNode)return;
-    for(var i=0;i<IDS.length;i++){
+    var anchor=nav;for(var i=IDS.length-1;i>=0;i--){
       var el=document.getElementById(IDS[i]);
-      if(el&&el.parentNode===nav.parentNode&&el.nextSibling!==nav){nav.parentNode.insertBefore(el,nav)}
+      if(el&&el.parentNode===nav.parentNode){if(el.nextElementSibling!==anchor)nav.parentNode.insertBefore(el,anchor);anchor=el}
     }
 
 
