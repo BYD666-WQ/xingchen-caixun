@@ -348,7 +348,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
 <header><div class="logo">新港摇钱树<span class="xc-domain">789012.com</span></div><div class="seal">正版</div></header>
 <nav class="tabs"><a class="on">新港</a><a>新澳</a><a>香港</a></nav>
 <div class="openbar" id="xc-openbar" data-issue=""><div class="ol"><b id="xc-ob-issue">核对中</b><span>开奖记录</span></div><div class="ob" id="xc-ob-balls">正在读取开奖记录</div></div>
-<section class="card"><div class="hd"><b>新港</b><span class="t"></span><span class="h">历史记录</span></div><div class="balls">正在核对期号</div><div class="next"><span>21:30 开始 · 21:33 公布</span><span class="rf">刷新</span></div></section>
+<section class="card"><div class="hd"><b>新港</b><span class="t"></span><span class="h">历史记录</span></div><div class="balls">正在核对期号</div><div class="next"><span>21:30 开奖</span><span class="rf">刷新</span></div></section>
 
 <div class="nav"><a class="on" href="index.html">首页</a><a href="ziliao.html">资料大全</a><a href="guilv.html">规律走势</a><a href="more.html">寻宝</a><a href="gallery.html">图库</a></div><script>
 (function(){
@@ -454,7 +454,7 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
       var target=today+((n>=today&&!waiting)?86400000:0);
       var ymd=new Date(target+28800000);
       var dateLabel=(ymd.getUTCMonth()+1)+'月'+ymd.getUTCDate()+'日';
-      return {issue:next,date:new Date(target),hm:hm,waiting:waiting,label:dateLabel+' '+hm+' 开始 · 21:33 公布'};
+      return {issue:next,date:new Date(target),hm:hm,waiting:waiting,label:dateLabel+' '+WD[ymd.getUTCDay()]+' '+hm};
     }
     if(d.visibleFrom&&cur===next){var x=new Date(d.visibleFrom);if(!isNaN(x))cand.push(x)}
     var h=(d.history||[])[0];if(h&&h.visibleFrom){var y=new Date(new Date(h.visibleFrom).getTime()+864e5);if(!isNaN(y))cand.push(y)}
