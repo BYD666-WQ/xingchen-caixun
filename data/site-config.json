@@ -6,9 +6,10 @@
     "max": 15,
     "specialExtra": 5
   },
+  "newhkCountdownTime": "21:30",
   "drawTimes": {
     "newhk": {
-      "time": "21:34",
+      "time": "21:33",
       "days": [
         0,
         1,

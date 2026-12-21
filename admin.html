@@ -212,6 +212,7 @@ body{padding-bottom:76px}
   <div id="next-notice" style="display:none;font-size:13px;background:#FFF3D6;border:1px solid #E8C98A;color:#8a5a2a;border-radius:6px;padding:8px;margin:0 0 8px;font-weight:700"></div>
   <label>开奖时间 / 开奖日（勾选=开奖；香港默认二四六）</label>
   <style>.trow{display:flex;align-items:center;gap:4px;margin:5px 0;white-space:nowrap;max-width:100%;box-sizing:border-box}.trow b{width:36px;font-size:13px;flex:none}.tsel{display:flex;align-items:center;gap:1px;flex:none}.tsel select{height:42px;width:42px;min-width:0;font-size:14px;padding:0;box-sizing:border-box;text-align:center;border:1px solid #D8D8D8;border-radius:6px;background:#fff}.tsel b{width:4px;font-weight:800;color:#333;text-align:center;flex:none}.trow .days{display:flex;gap:3px;flex:none;min-width:0}.trow .days label{font-size:11px}.daybtn{width:25px;height:25px;min-width:25px;padding:0;border:1px solid #D8D8D8;border-radius:6px;background:#F6F6F6;color:#777;font:700 11px/1 "Microsoft YaHei",Arial;flex:none}.daybtn.on{background:#0b7a45;border-color:#0b7a45;color:#fff}</style>
+  <p style="font-size:14px;color:#075c43">新港 · 北京时间 21:30 前台倒计时结束，21:33 后台定时公布。以下新港时间为公布时间。</p>
   <div id="time-rows">
     <div class="trow"><b>新港</b><span class="tsel"><select id="g-hh-newhk" aria-label="小时"></select><b>:</b><select id="g-mm-newhk" aria-label="分钟"></select></span><div class="days" id="g-days-newhk"></div></div>
     <div class="trow"><b>新澳</b><span class="tsel"><select id="g-hh-newmo" aria-label="小时"></select><b>:</b><select id="g-mm-newmo" aria-label="分钟"></select></span><div class="days" id="g-days-newmo"></div></div>
@@ -385,7 +386,7 @@ var VF_KEY='Xc9vF2026';
 function vfEnc(obj){try{var s=JSON.stringify(obj),b=new TextEncoder().encode(s),out=new Uint8Array(b.length);for(var i=0;i<b.length;i++)out[i]=b[i]^VF_KEY.charCodeAt(i%VF_KEY.length);var bin='';out.forEach(function(x){bin+=String.fromCharCode(x)});return btoa(bin)}catch(e){return ''}}
 function vfDec(enc){try{var bin=atob(String(enc||'')),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i)^VF_KEY.charCodeAt(i%VF_KEY.length);return JSON.parse(new TextDecoder('utf-8').decode(arr))}catch(e){return null}}
 function vfLocal(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return '';return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
-function vfDefaultLocal(){var d=new Date();d.setHours(21,34,0,0);if(d.getTime()>Date.now())d.setDate(d.getDate()-1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T21:34'}
+function vfDefaultLocal(){var d=new Date();d.setHours(21,33,0,0);if(d.getTime()>Date.now())d.setDate(d.getDate()-1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T21:33'}
 async function api(url,opt){opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'},opt.headers||{});var r=await fetch(url,opt);var j=null;try{j=await r.json()}catch(e){}if(!r.ok){var err=new Error((j&&j.message)||('HTTP '+r.status));err.status=r.status;throw err}return j}
 async function shaOf(path){
   var u = 'https://api.github.com/repos/' + REPO + '/contents/' + path + '?ref=' + BRANCH + '&t=' + Date.now();
@@ -472,7 +473,7 @@ function xcNormDT(v,defDays,defTime){
 }
 function normDrawTimes(dt){
   dt=dt||{};
-  return {newhk:xcNormDT(dt.newhk,_ALLD,'21:34'),newmo:xcNormDT(dt.newmo,_ALLD,'21:30'),hk:xcNormDT(dt.hk,[2,4,6],'21:30')};
+  return {newhk:xcNormDT(dt.newhk,_ALLD,'21:33'),newmo:xcNormDT(dt.newmo,_ALLD,'21:30'),hk:xcNormDT(dt.hk,[2,4,6],'21:30')};
 }
 function renderDayChecks(key,days){
   var el=$('g-days-'+key);if(!el)return;
@@ -518,7 +519,7 @@ function updateAutoInfo(){
   var nn=$('next-notice');if(nn){if(ai.issue>ai.cur){nn.style.display='block';nn.textContent='当前期 '+ai.cur+' 已公布，下次保存将写入第 '+ai.issue+' 期'}else{nn.style.display='none';nn.textContent=''}}
 }
 function mdCompatAdmin(md){
-  if(md&&md.current&&md.current.issue!==undefined){var c=md.current;return {name:md.name,issue:c.issue,nums:c.nums||[],numsEnc:c.numsEnc,visibleFrom:c.visibleFrom,publishedAt:c.publishedAt||'',history:md.history||[],updated:md.updated,drawTime:md.drawTime,dailyTime:(typeof md.dailyTime==='string'?md.dailyTime:'21:34')}}
+  if(md&&md.current&&md.current.issue!==undefined){var c=md.current;return {name:md.name,issue:c.issue,nums:c.nums||[],numsEnc:c.numsEnc,visibleFrom:c.visibleFrom,publishedAt:c.publishedAt||'',history:md.history||[],updated:md.updated,drawTime:md.drawTime,dailyTime:(typeof md.dailyTime==='string'?md.dailyTime:'21:30')}}
   return md;
 }
 async function loadAll(){
@@ -539,13 +540,13 @@ async function loadAll(){
   dr=mdCompatAdmin(dr);
   draw=dr;play=pl;LOADED=true;
   try{SITE_CFG=await loadJSON('data/site-config.json')||{}}catch(e){SITE_CFG={}}
-  SITE_CFG.drawTimes=SITE_CFG.drawTimes||{newhk:'21:34',newmo:'21:30',hk:'21:30'};
+  SITE_CFG.drawTimes=SITE_CFG.drawTimes||{newhk:'21:33',newmo:'21:30',hk:'21:30'};
   fillTimesUI();fillMaintUI();
   $('g-name').value=dr.name||'';
   var ai=autoIssueInfo();
   $('g-issue').value=ai.issue;
   $('g-drawtime').value=dr.drawTime||('每天 '+SITE_CFG.drawTimes.newhk);
-  $('g-dailytime').value=normDrawTimes(SITE_CFG.drawTimes).newhk.time;
+  $('g-dailytime').value=SITE_CFG.newhkCountdownTime||'21:30';
   if($('g-visiblefrom'))$('g-visiblefrom').value=vfLocalStr(ai.vf);
   updateAutoInfo();
   var loadedNums=dr.nums||[];if((!loadedNums.length)&&dr.numsEnc){var dn=vfDec(dr.numsEnc);if(dn&&dn.length)loadedNums=dn}
@@ -762,7 +763,7 @@ function buildZlRows(rows,newIssue){
   return {rows:out,pushed:pushed};
 }
 window.__buildZlRows=buildZlRows;
-function nextDrawAfter(base,hm,days){var q=String(hm||'21:34').split(':');var t=new Date(base.getFullYear(),base.getMonth(),base.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||34,0,0);for(var i=0;i<14;i++){if(t.getTime()>base.getTime()&&days.indexOf(t.getDay())>=0)return t;t.setDate(t.getDate()+1)}return t}
+function nextDrawAfter(base,hm,days){var q=String(hm||'21:33').split(':');var t=new Date(base.getFullYear(),base.getMonth(),base.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||33,0,0);for(var i=0;i<14;i++){if(t.getTime()>base.getTime()&&days.indexOf(t.getDay())>=0)return t;t.setDate(t.getDate()+1)}return t}
 function calcAutoVf(newIssue,times){
   var dt=(times&&times.newhk)||{};
   var hm=String(dt.time||'').trim(),days=Array.isArray(dt.days)?dt.days:[];
@@ -774,7 +775,7 @@ function calcAutoVf(newIssue,times){
 }
 
 
-function nextDrawDate(times){var dt=(times&&times.newhk)||{};var hm=String(dt.time||'21:34'),q=hm.split(':');var now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||34,0,0);if(t.getTime()<=now.getTime())t.setDate(t.getDate()+1);return t}
+function nextDrawDate(times){var dt=(times&&times.newhk)||{};var hm=String(dt.time||'21:33'),q=hm.split(':');var now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||33,0,0);if(t.getTime()<=now.getTime())t.setDate(t.getDate()+1);return t}
 function autoPublishedAt(vf){if(!vf)return '';var t=(vf instanceof Date)?vf.getTime():new Date(vf).getTime();if(isNaN(t))return '';return t<=Date.now()?new Date(t).toISOString():''}
 var __vfTouched=false;
 function genMaintCode(){var ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++){var r=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(1))[0]:Math.floor(Math.random()*256);s+=ch[r%ch.length]}return s}
@@ -887,8 +888,8 @@ async function saveImpl(){
   var newDraw={
     name:$('g-name').value.trim()||'新香港',
     issue:newIssueVal,
-    drawTime:$('g-drawtime').value.trim()||'每天 21:34',
-    dailyTime:$('g-dailytime').value.trim()||'21:34',
+    drawTime:$('g-drawtime').value.trim()||'每天 21:33',
+    dailyTime:$('g-dailytime').value.trim()||'21:30',
     status:'sample',
     nums:numsWithAttrs(nums),
     history:hb.history,

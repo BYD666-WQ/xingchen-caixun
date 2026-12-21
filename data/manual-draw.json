@@ -1,7 +1,7 @@
 {
  "name": "新香港",
- "drawTime": "每天 21:34",
- "dailyTime": "21:34",
+ "drawTime": "每天 21:30 开始，21:33 公布",
+ "dailyTime": "21:30",
  "status": "sample",
  "history": [
   {
@@ -2503,7 +2503,7 @@
   "issue": 355,
   "nums": [],
   "numsEnc": "",
-  "visibleFrom": "2026-12-21T13:34:00.000Z",
+  "visibleFrom": "2026-12-21T13:33:00.000Z",
   "publishedAt": null
  }
 }
