@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.789012.com https://198.13.51.135.sslip.io; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.789012.com https://198.13.51.135.sslip.io https://11999911.com/cloudpc/api/video/inbox; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -277,6 +277,14 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 @container(max-width:345px){.vinput{grid-template-columns:minmax(0,1fr);gap:9px}.vline{gap:5px}#v-find{font-size:13px;padding:8px 10px}#v-rescue label{font-size:12px}.vtop h2{font-size:15px}}
 @media(min-width:960px){#workspace #checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 20px}#checks h2,#checks .tip{grid-column:1/-1}#checks h2{margin:0}}
 @media(max-width:959px){#workspace .workgrid{grid-template-columns:minmax(0,1fr)}}
+
+#v-network{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:9px;font-size:12px;color:#536c6b}
+#v-route{display:inline-flex;gap:6px;align-items:center}
+#v-route:before{content:"";width:7px;height:7px;border-radius:50%;background:#98acab}
+#v-route[data-line="0"]:before,#v-route[data-line="1"]:before{background:#008067}
+#v-route[data-line="-1"]:before{background:#c67514}
+#v-detect{background:transparent;color:#087569;min-height:34px;box-shadow:none;padding:4px 6px;font-size:13px}
+#v-network+#v-note{margin-top:2px}
 </style></head><body>
 <div id="xc-toast"><span id="xc-toast-t"></span><button class="x" id="xc-toast-x">×</button></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#93e4c2"/><g fill="#104d4c"><path d="M20 32V19C12 19 8 15 8 10c8-1 12 3 12 8 0-5 4-9 12-8 0 5-4 9-10 10v12Z"/><path d="M20 27Q10 29 8 20q9-1 12 7m1 1q0-9 11-9-1 9-11 9"/></g></svg><div>新港摇钱树<small>内容管理中心</small></div></div><span id="who"></span>
@@ -433,6 +441,7 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
   <p>仅发送给 LMX666 的 GPT，不写入开奖排期。保存正式号码不会生成视频。</p>
   <div id="v-error" hidden role="alert"></div>
  </div>
+ <div id="v-network"><span id="v-route" role="status">视频线路未检测</span><button id="v-detect" type="button">检测线路</button></div>
  <div id="v-note" role="status" aria-live="polite">正在检查视频服务…</div>
  <div id="v-jobs"></div>
  <dialog id="v-dialog"><div class="vtop"><h2 id="v-title">预录讲解</h2><button type="button" id="v-close" class="gray">关闭</button></div><video id="v-player" playsinline controls preload="metadata"></video><p id="v-tip" role="status"></p></dialog>
@@ -2035,10 +2044,10 @@ window.addEventListener('DOMContentLoaded',()=>{
 </script><script>
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),endpoint='https://198.13.51.135.sslip.io/cloudpc/api/video/inbox';
+const $=id=>document.getElementById(id);
 const key=()=>(localStorage.getItem('lottery-admin-key')||'').trim();
 const names={pending:'等待派单',queued:'已发往聊天室',uncertain:'等待送达确认',making:'GPT 已接单',uploading:'正在上传',ready:'已上传',failed:'制作未完成',expired:'已过公布时间',superseded:'已被新版本替换'};
-const reasons={bad_trial:'请填写测试期号和 7 个不同的号码。',bad_op:'当前服务器尚未启用独立测试，请稍后刷新。',bad_issue:'请核对测试期号。',key_required:'请先在彩票大厅保存管理员密钥。',origin:'当前后台地址尚未获准访问。',key_rejected:'管理员密钥未通过，请在彩票大厅重新核对。',schedule_offline:'服务器暂时无法核对管理员权限。',not_pending:'未查到唯一的待公布记录，请检查期号或排期。',expired:'已过公布时间，未再派单。',changed:'排期或号码已经改变，请核对新版本。',already_started:'任务状态已更新，请刷新进度。',retry_limit:'已达到重试上限，请检查制作电脑。',storage:'视频空间不足。',queue_full:'制作队列暂满。',bad_schedule:'排期记录不完整，请核对。',too_many_attempts:'请求过于频繁，请稍后重试。',not_ready:'该版本不可播放，请刷新任务。',network:'视频接口不可达，可能尚未重启启用，或网络无法连接。',busy:'服务器繁忙，请稍后重试。',video_service:'视频服务暂不可用。',not_found:'未找到该任务。'};
+const reasons={bad_trial:'请填写测试期号和 7 个不同的号码。',bad_op:'当前服务器尚未启用独立测试，请稍后刷新。',bad_issue:'请核对测试期号。',key_required:'请先在彩票大厅保存管理员密钥。',origin:'当前后台地址尚未获准访问。',key_rejected:'管理员密钥未通过，请在彩票大厅重新核对。',schedule_offline:'服务器暂时无法核对管理员权限。',not_pending:'未查到唯一的待公布记录，请检查期号或排期。',expired:'已过公布时间，未再派单。',changed:'排期或号码已经改变，请核对新版本。',already_started:'任务状态已更新，请刷新进度。',retry_limit:'已达到重试上限，请检查制作电脑。',storage:'视频空间不足。',queue_full:'制作队列暂满。',bad_schedule:'排期记录不完整，请核对。',too_many_attempts:'请求过于频繁，请稍后重试。',not_ready:'该版本不可播放，请刷新任务。',busy:'服务器繁忙，请稍后重试。',video_service:'视频服务暂不可用。',not_found:'未找到该任务。'};
 const fail={render:'制作工具执行失败',source:'本地成片文件不可读',upload:'上传失败',network:'制作电脑网络中断',storage:'服务器空间不足',format:'视频格式、大小或校验未通过'};
 let version=0,refreshing=false,dispatching=false,playerURL='',download,lastCard='',latest='',jobs=[],selected='',lastKey=key();
 const jump=$('v-short')
@@ -2048,16 +2057,81 @@ const show=(s,w=false)=>{$('v-note').dataset.warn=w?'yes':'no';$('v-note').textC
 function time(t){return new Date(t*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
 function el(p,tag,s,cl=''){let n=document.createElement(tag);n.className=cl;n.textContent=s;p.append(n);return n}
 function button(p,title,fn){let b=el(p,'button',title,'small');b.type='button';b.onclick=fn;return b}
+const endpoints=['https://198.13.51.135.sslip.io/cloudpc/api/video/inbox','https://11999911.com/cloudpc/api/video/inbox']
+const line=$('v-route'),detect=$('v-detect')
+const noRoute='两条视频线路均未通过检测，请切换 Wi-Fi 或移动网络后重试。'
+let preferred=-1,selecting=null
+function routeLabel(id,label){
+ line.dataset.line=String(id);line.textContent=label
+}
+function mark(id){
+ preferred=id
+ routeLabel(id,id===0?'主线路可用':'备用线路可用')
+}
+async function post(i,body,signal,ms){
+ const ac=new AbortController(),cancel=()=>ac.abort()
+ if(signal?.aborted)throw Error('cancelled')
+ signal?.addEventListener('abort',cancel,{once:true})
+ const timer=setTimeout(cancel,ms)
+ try{
+  return await fetch(endpoints[i],{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:ac.signal})
+ }finally{
+  clearTimeout(timer)
+  signal?.removeEventListener('abort',cancel)
+ }
+}
+// Verify a route with an unprivileged read before sending the admin request.
+async function probe(i){
+ const r=await post(i,{op:'list'},null,5500)
+ if(r.status!==403||!r.headers.get('content-type')?.includes('application/json')||(await r.json()).error!=='key_required')throw Error('unexpected response')
+ return i
+}
+function choose(force=false){
+ if(selecting)return selecting
+ if(!force&&preferred>=0)return Promise.resolve(preferred)
+ routeLabel(-2,'正在检测线路…');detect.disabled=true
+ let done=false
+ selecting=Promise.any([probe(0),new Promise(resolve=>setTimeout(resolve,450)).then(()=>{if(done)return 0;return probe(1)})])
+  .then(i=>{mark(i);return i},()=>{preferred=-1;routeLabel(-1,navigator.onLine===false?'当前设备离线':'两条线路均不可用');throw Error(noRoute)})
+  .finally(()=>{done=true;selecting=null;detect.disabled=false})
+ return selecting
+}
+detect.onclick=async()=>{
+ try{
+  await choose(true)
+  if(key())await refresh()
+ }catch{if(!dispatching){badge('连接异常',true);show(noRoute,true)}}
+}
 async function api(op,params={},signal){
- if(!key())throw Error(reasons.key_required)
- let r;
- try{r=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...params,op,key:key()}),keepalive:op==='trial',signal:signal||AbortSignal.timeout(18000)})}
- catch{throw Error(reasons.network)}
- if(op==='watch'&&r.ok&&r.headers.get('content-type')?.startsWith('video/mp4'))return r
- if(r.status===404)throw Error('视频接口未启用或地址已变更（404）。')
- const v=await r.json().catch(()=>({}));
- if(!r.ok||v.ok!==true)throw Error(reasons[v.error]||'视频服务响应异常，请稍后核对。')
- return v
+ const k=key()
+ if(!k)throw Error(reasons.key_required)
+ const first=await choose()
+ for(const i of [first,1-first]){
+  if(signal?.aborted||key()!==k)throw Error('操作已取消。')
+  let r
+  try{
+   if(i!==first)await probe(i)
+   if(signal?.aborted||key()!==k)throw Error('cancelled')
+   r=await post(i,{...params,op,key:k},signal,16000)
+   if([502,503,504].includes(r.status)&&!r.headers.get('content-type')?.includes('application/json'))throw Error('gateway')
+  }catch{
+   if(signal?.aborted||key()!==k)throw Error('操作已取消。')
+   preferred=-1
+   if(op==='trial'||op==='retry_trial'){
+    routeLabel(-1,'派单回执中断')
+    throw Error('提交后没有收到回执，已停止自动重发。')
+   }
+   if(i===first)continue
+   routeLabel(-1,'两条线路均不可用')
+   throw Error(noRoute)
+  }
+  mark(i)
+  if(op==='watch'&&r.ok&&r.headers.get('content-type')?.startsWith('video/mp4'))return r
+  if(r.status===404)throw Error('视频接口未启用或地址已变更（404）。')
+  const v=await r.json().catch(()=>({}))
+  if(!r.ok||v.ok!==true)throw Error(reasons[v.error]||'视频服务响应异常，请稍后核对。')
+  return v
+ }
 }
 function clearPlayer(){
  download?.abort();download=null;
@@ -2070,7 +2144,7 @@ async function watch(j){
  clearPlayer();const ac=new AbortController();download=ac;latest=j.id;
  $('v-title').textContent='测试第 '+j.issue+' 期 · 预录讲解';$('v-tip').textContent='正在载入私有预览…';$('v-dialog').showModal()
  try{
-  const r=await api('watch',{id:j.id,issue:j.issue},ac.signal),reader=r.body.getReader(),chunks=[]
+  const r=await api('watch',{id:j.id,issue:j.issue},ac.signal),reader=r.body.getReader(),chunks=[];ac.signal.addEventListener("abort",()=>reader.cancel().catch(()=>{}),{once:true})
   let n=0
   for(;;){const {done,value}=await reader.read();if(done)break;if(ac.signal.aborted)return;n+=value.length;chunks.push(value);$('v-tip').textContent='视频载入 '+Math.min(100,Math.floor(n*100/j.size))+'%'}
   if(ac.signal.aborted)return
@@ -2132,7 +2206,7 @@ async function refresh(){
  if(refreshing||dispatching)return
  refreshing=true;const v=++version
  try{const r=await api('list');if(v===version&&k===key())render(r)}
- catch(e){if(v===version){if(e.message===reasons.key_rejected){$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}badge('连接异常',true);show(e.message+(jobs.length?' 下方为上次进度。':''),true)}}
+ catch(e){if(v===version){if(e.message===reasons.key_rejected){$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}badge(preferred<0?'连接异常':'待核对',true);show(e.message+(jobs.length?' 下方为上次进度。':''),true)}}
  finally{refreshing=false}
 }
 
