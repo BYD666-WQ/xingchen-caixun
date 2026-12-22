@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.789012.com https://198.13.51.135.sslip.io; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.789012.com https://198.13.51.135.sslip.io; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -234,6 +234,31 @@ header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;
 #workspace #da-table textarea{min-width:155px}
 #log-help{font-size:13px;color:#526c68;padding:12px 0}
 @media(max-width:750px){#jump{max-width:100%}#workspace input:not([type=checkbox]):not(#g-nums),#workspace textarea,#workspace select{font-size:16px}#workspace .body #time-rows select{font-size:14px}#workspace .lot-key,#workspace .row{row-gap:10px}#workspace #lot-bal-pager{flex-wrap:wrap}#savebar #save-state{max-height:60px}}
+</style><style id="v-style">#video-studio{background:white;border:1px solid var(--line);border-radius:16px;padding:20px 24px;min-width:0}
+.vtop,.vhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vtop>span{font-size:11px;padding:2px 8px;color:#285d58;background:#ebf6f3;border-radius:6px}
+.vtop button{margin-left:auto}
+#v-note,#v-rescue p,#v-tip,.vcard p{font-size:13px;line-height:1.7;color:#506d6b;margin:9px 0 0;overflow-wrap:anywhere}
+#v-note[data-warn="yes"],.vcard .vwarning{border-radius:10px;background:#fff4df;color:#864408;padding:9px 12px}
+#v-jobs{max-height:482px;overflow:auto;margin:2px 0}
+.vcard{border-top:1px solid #e3ece9;padding:15px 1px;margin-top:9px}
+.vcard button{margin-top:10px}
+.vhead strong{font-size:16px}
+.vhead small{font-size:12px;color:#58716d}
+.vhead b{margin-left:auto;font-size:13px;color:#066853}
+.vsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:13px}
+.vsteps span{font-size:12px;color:#596e70;border-top:4px solid #e8edee;padding-top:5px}
+.vsteps .reached{border-color:#0b826b;color:#14604f}
+#v-rescue{font-size:13px;color:#41645e;margin-top:12px}
+#v-rescue input{width:145px}
+#v-dialog{margin:auto;width:min(730px,95vw);border:0;border-radius:18px;padding:20px;max-height:94dvh;color:var(--ink)}
+#v-dialog::backdrop{background:#08272599}
+#v-player{display:block;width:100%;max-height:70vh;margin:14px 0 0;border-radius:12px;background:#142927}
+@media(max-width:650px){#video-studio{padding:16px 14px}#video-studio h2{font-size:15px;gap:6px}.vtop{gap:6px}.vtop>span{font-size:10px;padding:2px 5px}#v-refresh{padding:0 8px;font-size:12px}.vhead{gap:6px}.vhead small{width:100%;order:3}.vsteps span{font-size:11px}#v-dialog{padding:12px}}
+#v-short{color:#075c50;background:#ebf7f3;font-size:12px;min-height:36px;padding:6px 10px;line-height:1.4;max-width:128px}
+#v-short[data-warn=yes]{background:#fff0dd;color:#91421b}
+body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!important}
+@media(max-width:570px){#v-short{padding:5px;max-width:78px;font-size:11px}#savebar:has(#v-short:not([hidden])) #save-light{display:none}}
 </style></head><body>
 <div id="xc-toast"><span id="xc-toast-t"></span><button class="x" id="xc-toast-x">×</button></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#93e4c2"/><g fill="#104d4c"><path d="M20 32V19C12 19 8 15 8 10c8-1 12 3 12 8 0-5 4-9 12-8 0 5-4 9-10 10v12Z"/><path d="M20 27Q10 29 8 20q9-1 12 7m1 1q0-9 11-9-1 9-11 9"/></g></svg><div>新港摇钱树<small>内容管理中心</small></div></div><span id="who"></span>
@@ -389,6 +414,16 @@ header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;
 <div class="tip"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5"/></svg><span>请核对号码顺序。保存后以服务器返回的期号和公布时间为准。</span></div>
 </aside></div>
 <div id="next-notice" style="display:none"></div>
+<section id="video-studio" aria-labelledby="vh">
+ <div class="vtop"><h2 id="vh"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" stroke-linejoin="round"/></svg>视频制作</h2><span>仅后台预览</span><button type="button" id="v-refresh" class="small gray">刷新进度</button></div>
+ <div id="v-note" role="status" aria-live="polite">新港号码保存并核对成功后，自动发送给 LMX666 上的 GPT。</div>
+ <div id="v-jobs"></div>
+ <details id="v-rescue"><summary>未看到制作任务？核对已保存期号</summary>
+ <p>仅读取该期待公布的排期，不会改号或再次保存开奖。选中确认后才会补发。</p>
+ <div class="row"><input id="v-issue" aria-label="待核对的期号" placeholder="输入期号" inputmode="numeric" maxlength="8"><button type="button" class="small gray" id="v-find">核对期号</button></div>
+ </details>
+ <dialog id="v-dialog"><div class="vtop"><h2 id="v-title">预录讲解</h2><button type="button" id="v-close" class="gray">关闭</button></div><video id="v-player" playsinline controls preload="metadata"></video><p id="v-tip" role="status"></p></dialog>
+</section>
 <div class="panel-inner"><details id="calendar"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 7v5l3 2"/></svg>开奖时间与期号<span id="timing"></span></summary>
 <div class="body"><div id="auto-issue-info"></div><label for="g-name">彩种名称</label><input id="g-name">
 <label class="inline"><input type="checkbox" id="auto-publish-now">立即公布（忽略开奖时间）</label>
@@ -508,13 +543,13 @@ header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;
 </div></details></div>
 </div></main><div id="savebar"><span id="save-light"></span>
   <span id="save-state" role="status">正在载入数据…</span>
-  <button id="btn-save-bar" disabled style="min-height:44px;padding:0 18px">保存并发布</button>
+  <button id="v-short" type="button" hidden aria-label="查看视频制作进度"></button><button id="btn-save-bar" disabled style="min-height:44px;padding:0 18px">保存并发布</button>
 </div>
 <div id="msg" role="status"></div>
 <dialog id="manual"><button id="dismiss" type="button" aria-label="关闭"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>使用指南</h2>
 <h3>首次使用</h3><p>先在「站点配置」保存发布密钥，再到「彩票大厅」保存管理员密钥。密钥只保存在当前浏览器，请勿在公用设备上保存。</p>
 <h3>日常录入</h3><p>核对期号与公布时间，按顺序录入 6 个正码和 1 个特别号。预览无误后点击底部「保存并发布」，等待后台回执。</p>
-<h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
+<h3>视频制作</h3><p>后台核对成功后自动登记预录讲解。聊天室接收后还需等 GPT 确认。制作中断可单独重试，不要重复保存号码。成片仅供后台预览，任务和成片保留 14 天。</p><h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
 <h3>查找记录</h3><p>在「开奖录入」展开历史开奖。在「发布日志」查看最近提交或重新载入数据，重新载入会替换当前输入。</p></dialog>
 <script>
 var WORKER_BASE = ''; // 例：https://xingchen-cms.xxx.workers.dev（部署 Worker 后填这里）
@@ -1165,6 +1200,11 @@ async function saveImpl(){
     var uncertain='第 '+_drawnIssue+' 期'+(_sched?'已收到提交回执，':'')+'未能核对待发布记录。请先检查后台记录，勿重复提交。';
     showSaveBanner(false,'保存状态待核对',uncertain);setState(uncertain);return Msg(uncertain,false);
   }
+  // The video inbox must not block or retry any draw writes.
+  if(typeof window.xcVideoSaved==='function'){
+    try{Promise.resolve(window.xcVideoSaved(confirmed)).catch(function(){topToast('视频登记未确认，请在视频制作区核对。无需重存号码。',false,true)})}
+    catch(e){topToast('视频登记未确认，请在视频制作区核对。无需重存号码。',false,true)}
+  }
   var confirmedText=savedDrawStatus(confirmed),stage='资料整理';
   showSaveBanner(true,'号码已保存',confirmedText+'。正在同步附加资料。');
   showWarn(warns);
@@ -1574,7 +1614,7 @@ async function __adminInitVer(){
   try{__adminVer.base=__fp(await __fetchSelf())}catch(e){__adminVer.base=''}
   if(__adminVer.timer)clearInterval(__adminVer.timer);
   __adminVer.timer=setInterval(function(){__adminCheck(false)},60000);
-  setTimeout(function(){document.addEventListener('input',function(e){var t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))__adminVer.dirty=true},true);document.addEventListener('change',function(e){var t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))__adminVer.dirty=true},true)},1500);
+  setTimeout(function(){document.addEventListener('input',function(e){var t=e.target;if(t&&t.id!=='v-issue'&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))__adminVer.dirty=true},true);document.addEventListener('change',function(e){var t=e.target;if(t&&t.id!=='v-issue'&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))__adminVer.dirty=true},true)},1500);
 }
 window.__adminCheckNow=function(){return __adminCheck(true)};
 window.__adminDirtyState=function(){return __adminVer.dirty};
@@ -1857,7 +1897,7 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
   document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-lot-pattern')){var gid=t.getAttribute('data-lot-pattern');var box=t.parentNode.querySelector('.lot-killbox');if(box)box.style.display=(t.value==='random'?'none':'inline-flex');PATTERN_DIRTY[gid]={pattern:t.value,rate:Number((t.parentNode.querySelector('[data-lot-kill-rate]')||{}).value||0.85),max:Number((t.parentNode.querySelector('[data-lot-kill-max]')||{}).value||5000)};try{localStorage.setItem('lotPattern:'+gid,t.value)}catch(x){}}if(t&&t.getAttribute&&(t.getAttribute('data-lot-kill-rate')||t.getAttribute('data-lot-kill-max'))){var pg=t.closest('.lot-game').querySelector('[data-lot-pattern]').getAttribute('data-lot-pattern');PATTERN_DIRTY[pg]={pattern:t.closest('.lot-game').querySelector('[data-lot-pattern]').value,rate:Number(t.closest('.lot-game').querySelector('[data-lot-kill-rate]').value||0.85),max:Number(t.closest('.lot-game').querySelector('[data-lot-kill-max]').value||5000)};}if(t&&t.getAttribute&&t.getAttribute('data-lot-diff')){DIFF_DIRTY[t.getAttribute('data-lot-diff')]=t.value;try{localStorage.setItem('lotDiff:'+t.getAttribute('data-lot-diff'),t.value)}catch(x){}}if(t&&t.getAttribute&&t.getAttribute('data-odds-path')){ODDS_DIRTY[t.getAttribute('data-odds-path')]=t.value;}
     if(t&&/^(lot-win-start|lot-win-end|lot-win-on)$/.test(t.id))TIME_DIRTY=true;});
   window.__adminMainDirty=false;
-  function markMainDirty(e){var t=e.target;if(!t||t.id==='jump'||!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(t.closest&&t.closest('#lottery-panel,#cbw-panel,#token-panel,#login-panel,#panel-reveal,#panel-data'))return;window.__adminMainDirty=true;}
+  function markMainDirty(e){var t=e.target;if(!t||t.id==='jump'||t.id==='v-issue'||!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(t.closest&&t.closest('#lottery-panel,#cbw-panel,#token-panel,#login-panel,#panel-reveal,#panel-data'))return;window.__adminMainDirty=true;}
   document.addEventListener('input',markMainDirty,true);document.addEventListener('change',markMainDirty,true);
   async function appendAdminLog(entry){
     try{var tk=token();if(!tk)return;var repo='BYD666-WQ/xingchen-caixun',path='data/admin-log.jsonl';
@@ -1934,10 +1974,11 @@ window.addEventListener('xc-loaded',e=>{loaded=e.detail;edited=false;paint()});
 window.addEventListener('xc-edit',dirty);
 window.addEventListener('xc-section',e=>section(e.detail));
 document.addEventListener('input',e=>{
+ if(e.target.id==='v-issue')return;
  if(e.target.closest('#ticket,#entry-main')||e.target.matches('#p-note,#p-oe,#p-zs,#zl-bulk,#c-brand,#c-banner,#c-slogan,#c-notice,#c-disclaimer,#maint-hint'))dirty();
  else if(e.target.id==='token')paint();
 });
-document.addEventListener('change',e=>{if(e.target.closest('#entry-main'))dirty()});
+document.addEventListener('change',e=>{if(e.target.id!=='v-issue'&&e.target.closest('#entry-main'))dirty()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.jump){
@@ -1973,6 +2014,144 @@ window.addEventListener('DOMContentLoaded',()=>{
  if(el('save-state').textContent==='已载入线上数据')loaded=true;
  section(topLevel());
 });
+})();
+
+</script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),endpoint='https://198.13.51.135.sslip.io/cloudpc/api/video/inbox';
+const key=()=>(localStorage.getItem('lottery-admin-key')||'').trim();
+const names={pending:'等待派单',queued:'已发往聊天室',uncertain:'等待送达确认',making:'GPT 已接单',uploading:'正在上传',ready:'已上传',failed:'制作未完成',expired:'已过公布时间',superseded:'已被新版本替换'};
+const reasons={key_required:'请先在彩票大厅保存管理员密钥。',origin:'当前后台地址尚未获准访问。',key_rejected:'管理员密钥未通过，请在彩票大厅重新核对。',schedule_offline:'服务器暂时无法核对私有排期。',not_pending:'未查到唯一的待公布记录，请检查期号或排期。',expired:'已过公布时间，未再派单。',changed:'排期或号码已经改变，请核对新版本。',already_started:'任务状态已更新，请刷新进度。',retry_limit:'已达到重试上限，请检查制作电脑。',storage:'视频空间不足。',queue_full:'制作队列暂满。',bad_schedule:'排期记录不完整，请核对。',too_many_attempts:'请求过于频繁，请稍后重试。',not_ready:'该版本不可播放，请刷新任务。',network:'视频接口连接中断，请检查网络或私有服务。',busy:'服务器繁忙，请稍后重试。',video_service:'视频服务暂不可用。',not_found:'未找到该任务。'};
+const fail={render:'制作工具执行失败',source:'本地成片文件不可读',upload:'上传失败',network:'制作电脑网络中断',storage:'服务器空间不足',format:'视频格式、大小或校验未通过'};
+let version=0,refreshing=false,failed=null,dispatching=false,playerURL='',download,lastCard='',latest='',jobs=[],lastKey=key();
+const jump=$('v-short')
+jump.onclick=()=>{$('video-studio').scrollIntoView({block:'center'});$('v-refresh').focus({preventScroll:true})}
+function badge(s,w=false){jump.hidden=!s;jump.dataset.warn=w?'yes':'no';jump.textContent=s?'视频 · '+s:''}
+const show=(s,w=false)=>{$('v-note').dataset.warn=w?'yes':'no';$('v-note').textContent=s};
+function time(t){return new Date(t*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}
+function el(p,tag,s,cl=''){let n=document.createElement(tag);n.className=cl;n.textContent=s;p.append(n);return n}
+function button(p,title,fn){let b=el(p,'button',title,'small');b.type='button';b.onclick=fn;return b}
+async function api(op,params={},signal){
+ if(!key())throw Error(reasons.key_required)
+ let r;
+ try{r=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...params,op,key:key()}),keepalive:op==='create',signal:signal||AbortSignal.timeout(18000)})}
+ catch{throw Error(reasons.network)}
+ if(op==='watch'&&r.ok&&r.headers.get('content-type')?.startsWith('video/mp4'))return r
+ const v=await r.json().catch(()=>({}));
+ if(!r.ok||v.ok!==true)throw Error(reasons[v.error]||'视频服务响应异常，请稍后核对。')
+ return v
+}
+function clearPlayer(){
+ download?.abort();download=null;
+ const v=$('v-player');v.pause();v.removeAttribute('src');v.load();
+ if(playerURL)URL.revokeObjectURL(playerURL);playerURL='';latest=''
+}
+$('v-close').onclick=()=>$('v-dialog').close()
+$('v-dialog').onclose=clearPlayer
+async function watch(j){
+ clearPlayer();const ac=new AbortController();download=ac;latest=j.id;
+ $('v-title').textContent='第 '+j.issue+' 期 · 预录讲解';$('v-tip').textContent='正在载入私有预览…';$('v-dialog').showModal()
+ try{
+  const r=await api('watch',{id:j.id,issue:j.issue},ac.signal),reader=r.body.getReader(),chunks=[]
+  let n=0
+  for(;;){const {done,value}=await reader.read();if(done)break;if(ac.signal.aborted)return;n+=value.length;chunks.push(value);$('v-tip').textContent='视频载入 '+Math.min(100,Math.floor(n*100/j.size))+'%'}
+  if(ac.signal.aborted)return
+  if(n!==j.size)throw Error('视频未完整载入，请重新打开。')
+  playerURL=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))
+  $('v-player').src=playerURL;$('v-tip').textContent='仅供后台核对 · 未发布至前台'
+ }catch(e){if(!ac.signal.aborted)$('v-tip').textContent='预览失败。'+(e.message||'请检查网络后重试。')}
+}
+$('v-player').onerror=()=>{if(playerURL)$('v-tip').textContent='当前浏览器无法播放，请核对 MP4 编码或切换浏览器。'}
+function notice(j,now,link){
+ const age=now-j.sentAt,idle=now-j.updated;
+ if(j.state==='ready')return ['上传完成，可在后台预览。',false]
+ if(j.state==='failed')return [fail[j.code]||'请检查制作电脑。',true]
+ if(j.state==='expired')return ['到点仍未确认接单，已停止派单。',true]
+ if(j.state==='superseded')return ['已停用旧版，不再接收上传。',false]
+ if(j.state==='uploading')return idle>150?['上传进度超过 150 秒未更新，请检查 LMX666 网络、磁盘或上传脚本。',true]:['已收到 '+Math.floor(100*j.received/j.size)+'% 的视频。',false]
+ if(j.state==='making'&&idle>1200)return ['已接单超过 20 分钟，尚未开始上传。请检查制作进程、电脑休眠或网络。',true]
+ if(j.state==='uncertain')return ['聊天室未返回可靠回执，服务器会用同一任务编号重试。无需重存号码。',true]
+ if(j.state==='pending'&&age>55)return ['任务已登记，派单服务尚未响应。请检查云端网关或聊天室。',true]
+ if(link?.error||(!link?.idle&&link?.at&&now-link.at>90))return ['聊天室状态同步中断，暂时无法判断电脑是否在线。',true]
+ if(link?.online===false)return ['GPT 当前不在线，请检查 LMX666 的网络、休眠及本地会话。',true]
+ if(j.state==='queued'&&age>120)return ['聊天室已接收，GPT 超过两分钟未确认。电脑可能休眠、断网，或会话正忙。请先核对再重试。',true]
+ return [j.state==='making'?'GPT 已通过 LMX666 确认，等待成片。':j.state==='queued'?'聊天室已接收，等待 GPT 在制作电脑上确认。':'任务已登记，等待聊天室回执。',false]
+}
+function render(data){
+ const list=$('v-jobs'),pos=list.scrollTop,now=data.now;
+ jobs=data.jobs;
+ if(latest&&!jobs.some(j=>j.id===latest&&j.state==='ready'))$('v-dialog').close()
+ list.replaceChildren()
+ if(!failed&&jobs.length===0)badge('');if(!failed&&jobs.length===0)show('新港号码保存并核对成功后，自动发送给 LMX666 上的 GPT。')
+ for(const [i,j] of jobs.entries()){
+  const [message,warn]=notice(j,now,data.link)
+  if(i===0&&!failed){
+    show('第 '+j.issue+' 期 · '+message,warn);badge(warn?'待核对':({making:'已接单',uploading:'上传中',ready:'可预览',pending:'登记成功',queued:'等接单'})[j.state]||'进度',warn)
+    const identity=[j.id,j.attempt,j.state,warn].join('/');
+    if(lastCard&&lastCard!==identity&&(warn||['making','ready','queued'].includes(j.state))&&!window.__saveBusy)topToast('第 '+j.issue+' 期视频 · '+message,!warn,warn)
+    lastCard=identity
+  }
+  const c=el(list,'div','','vcard'),h=el(c,'div','','vhead')
+  el(h,'strong','第 '+j.issue+' 期');el(h,'small',j.nums.join('  ')+'  ·  '+time(j.created)+' 北京时间')
+  el(h,'b',names[j.state]||'待核对')
+  const steps=el(c,'div','','vsteps')
+  const ix=({pending:1,uncertain:1,queued:2,making:3,uploading:3,ready:4,failed:3})[j.state]||0
+  ;['后台登记','聊天室接收','GPT 接单','上传完成'].forEach((s,k)=>el(steps,'span',s,k<ix?'reached':''))
+  if(i||failed)el(c,'p',message,warn?'vwarning':'')
+  if(j.started)el(c,'p','接单 '+time(j.started)+(j.finished?' · 完成 '+time(j.finished)+' · '+(j.size/1048576).toFixed(1)+' MB':''))
+  if(j.state==='ready')button(c,'观看视频',()=>watch(j))
+  const retry=j.state==='failed'||(['pending','queued','uncertain'].includes(j.state)&&now-j.sentAt>=120)||(j.state==='making'&&now-j.updated>2700)||(j.state==='uploading'&&now-j.updated>900)
+  if(retry&&j.attempt<5)button(c,'仅重试制作',()=>{if(confirm('重新派发第 '+j.issue+' 期视频？旧任务将失效，请确认电脑没有继续制作。'))dispatch('retry',{id:j.id,issue:j.issue})})
+ }
+ list.scrollTop=pos
+}
+function restore(){
+ try{const x=JSON.parse(localStorage.getItem('xc-video-unconfirmed-v1')||'null');if(x&&/^\d{1,8}$/.test(x.issue))return x.issue}catch{}return ''
+}
+function remember(issue){try{if(issue)localStorage.setItem('xc-video-unconfirmed-v1',JSON.stringify({issue}));else localStorage.removeItem('xc-video-unconfirmed-v1')}catch{}}
+function remind(reason){
+ badge('未确认',true);
+ show('第 '+failed+' 期视频派单未确认。'+reason+' 请核对已保存期号，无需再次保存号码。',true)
+ $('v-rescue').open=true;$('v-issue').value=failed
+}
+async function refresh(){
+ const k=key()
+ if(lastKey!==k){lastKey=k;version++;dispatching=false;jobs=[];lastCard='';$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}
+ if(!k){badge('');show('请先到彩票大厅保存管理员密钥，才能查看视频进度。');return}
+ if(refreshing||dispatching)return
+ refreshing=true;const v=++version
+ try{const r=await api('list',{issue:/^\d{1,8}$/.test($('g-issue').value)?$('g-issue').value:'1'});if(v===version&&k===key())render(r)}
+ catch(e){if(v===version){if(e.message===reasons.key_rejected){$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}badge('连接异常',true);show('进度刷新失败。'+e.message+' 下方仅为上次记录。',true)}}
+ finally{refreshing=false}
+}
+async function dispatch(op,p){
+ lastKey=key();const v=++version;dispatching=true;failed=String(p.issue);remember(failed)
+ badge('登记中');show('第 '+failed+' 期号码已核对，正在登记视频任务…')
+ try{
+  const r=await api(op,p)
+  if(v!==version)return
+  failed=null;remember('');$('v-rescue').open=false;lastCard='';render(r);if(!window.__saveBusy)topToast('已核对视频任务，请查看制作进度。',true,false)
+ }catch(e){if(v===version){remind(e.message);topToast('视频未确认派单，请查看视频制作区。无需重存号码。',false,true)}}
+ finally{if(v===version)dispatching=false}
+}
+window.xcVideoSaved=row=>dispatch('create',{issue:String(row.issue),nums:row.nums.map(n=>String(n).padStart(2,'0')),publishAt:row.publishAt})
+$('v-find').onclick=async()=>{
+ const issue=$('v-issue').value.trim()
+ if(!/^\d{1,8}$/.test(issue)||!key())return show('请填写期号并先保存管理员密钥。',true)
+ try{
+  const r=await fetch('https://api.789012.com/api/admin/draw-schedule?game=newhk&issue='+encodeURIComponent(issue),{headers:{'x-admin-key':key()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)})
+  const d=await r.json(),a=(d.items||[]).filter(x=>String(x.issue)===issue&&x.status==='pending')
+  if(!r.ok||!d.ok||d.game!=='newhk'||a.length!==1||a[0].nums.length!==7)throw Error()
+  if(confirm('确认第 '+issue+' 期  '+a[0].nums.join(' ')+' ？只登记视频任务，已有相同任务不会重复派发。'))await window.xcVideoSaved(a[0])
+ }catch{show('未能读取唯一的待公布记录。请核对期号、网络和管理员密钥。',true)}
+}
+$('v-refresh').onclick=refresh
+$('lot-admin-key-save').addEventListener('click',refresh)
+failed=restore();if(failed)remind('')
+setTimeout(refresh,1400)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+setInterval(()=>{if(!document.hidden&&document.body.dataset.adminCat==='entry'&&key())refresh()},12000)
 })();
 
 </script></body></html>
