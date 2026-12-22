@@ -72,10 +72,174 @@ body{padding-bottom:76px}
 #admin-cats button.on{background:#07a35a;color:#fff;border-color:#07a35a}
 .wrap>.panel[hidden]{display:none!important}
 @media(max-width:520px){#admin-cats{padding:7px 8px;gap:5px;flex-wrap:wrap;overflow:visible;white-space:normal}#admin-cats button{font-size:12px;padding:4px 10px}}
+</style><style id="studio">:root{--ink:#173333;--sub:#5c7275;--g:#057c69;--bg:#f2f6f6;--line:#dfe8e7;--rail:218px;--pad:clamp(18px,3vw,52px)}
+html{scroll-padding:24px 0 112px}
+body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 0 calc(99px + env(safe-area-inset-bottom)) var(--rail);-webkit-font-smoothing:antialiased}
+body :is(button,input,select,textarea){font-family:inherit;color:var(--ink);border-radius:9px;font-size:14px;min-width:0;max-width:100%;touch-action:manipulation}
+body button{background:var(--g);color:white;border:1px solid transparent;min-height:40px;cursor:pointer;transition:background .14s,border-color .14s;line-height:1.4;font-weight:600}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(.95)}
+button.gray,button.small.gray{background:white;color:#375553;border:1px solid #d5e2e0}
+button.gray:hover{background:#f3faf8;filter:none;border-color:#79b6a9}
+body :is(input,textarea,select){border:1px solid #d4e1df;padding:10px 12px;background:#fcfdfd;line-height:1.45}
+body :is(input,textarea,select):focus{outline:none;border-color:#138975;box-shadow:0 0 0 3px #07846c16;background:white}
+:focus-visible{outline:3px solid #42baab;outline-offset:2px}
+body input[type=checkbox]{height:17px;min-height:17px;width:17px;accent-color:var(--g);margin:0;flex:none}
+textarea{resize:vertical} label{font-size:14px;margin:14px 0 6px;font-weight:600;color:#324d4c}
+h1,h2,h3,p{margin:0} h1{font-size:28px;line-height:1.3;letter-spacing:.5px;font-weight:700;margin-top:6px}
+h2{font-size:17px;display:flex;align-items:center;gap:10px;line-height:1.5}
+.ic{width:19px;height:19px;flex:none;vertical-align:middle}h2 .ic,summary .ic{color:var(--g)}
+header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;flex-direction:column;align-items:stretch;justify-content:flex-start;z-index:20;color:#fff;background:linear-gradient(163deg,#123d3b,#102f32 55%,#102d30);overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 25px;border-bottom:1px solid #ffffff1c;font-size:18px;letter-spacing:.5px;font-weight:700;white-space:nowrap}
+.brand svg{width:38px;height:38px}.brand small{display:block;font-size:11px;color:#a1c5bf;letter-spacing:2.4px;font-weight:500}
+#admin-cats{position:static;flex-direction:column;flex-wrap:nowrap;border:none;box-shadow:none;background:none;overflow:visible;gap:5px;padding:0 0 22px}
+#admin-cats small{font-size:11px;letter-spacing:1.5px;color:#92afa9;padding:27px 15px 8px}
+#admin-cats button,#help{display:flex;align-items:center;gap:13px;min-height:46px;background:transparent;color:#d5e5e2;border-radius:10px;border:0;font-size:14px;font-weight:500;padding:8px 15px;text-align:left}
+#admin-cats button.on{background:#b0f0d5;color:#103d36;font-weight:700}
+#admin-cats button:hover:not(.on),#help:hover{background:#ffffff10}
+#admin-cats button.on:after{content:"";margin-left:auto;background:#1d675a;width:5px;height:5px;border-radius:50%}
+#help{margin-top:auto;color:#b5ceca;flex:none}
+#workspace,#savebar{--limit:1096px}
+#workspace{max-width:calc(var(--limit) + 2 * var(--pad));padding:28px var(--pad) 0;margin:auto}
+#top{display:flex;justify-content:space-between;align-items:center;margin:0 0 22px;gap:12px}
+#top small{font-size:12px;color:var(--sub)}#top b{color:var(--g);font-weight:500}#top small span{padding:0 6px;color:#9bb3af}
+#clock{display:flex;align-items:center;gap:8px;color:#516b6c;font-size:13px;font-variant-numeric:tabular-nums}
+#clock svg{width:16px;color:#65817e}
+#workspace .wrap{padding:0;margin:0;max-width:none;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#workspace :is(.panel,.panel-inner,#ticket,#checks){background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 5px #13393a04;margin:0;min-width:0}
+#workspace #entry-main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:transparent;box-shadow:none;border:none;border-radius:0;overflow:visible}
+#workspace [hidden]{display:none!important}
+#hero{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;background:linear-gradient(110deg,#154e49,#12695f 54%,#27887b);color:#fff;min-height:164px}
+.scene{position:absolute;height:100%;right:0;top:0;z-index:-1;width:65%;max-width:648px;mask-image:linear-gradient(90deg,transparent,black 43%)}
+.hero-text{padding:22px 30px;line-height:1.5}
+#period-label{font-size:14px;color:#b5efdb;letter-spacing:1px}
+.issue{font-size:19px;font-weight:500;display:flex;align-items:baseline;gap:10px;margin:5px 0 7px}
+#period{font:600 49px/1.28 Arial,sans-serif;letter-spacing:1px;overflow-wrap:anywhere}
+#when{font-size:13px;color:#ecfcf8;font-variant-numeric:tabular-nums}
+.workgrid{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(268px,1fr);gap:18px}
+#ticket,#checks{padding:23px 25px}
+#count{margin-left:auto;color:#16634f;background:#e8f7f0;font:600 13px/25px Arial;padding:0 10px;border-radius:15px}
+#ticket label{margin-top:18px;font-size:13px}
+#g-nums{font:600 22px/1.5 ui-monospace,monospace;letter-spacing:1.5px;padding:9px 14px;background:#fff}
+#g-nums::placeholder{font:400 15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;color:#829696}
+#nums-hint,.subnote,.tip{font-size:12px;color:var(--sub);line-height:1.7}
+#nums-hint{margin:6px 0 17px}#nums-hint.bad{color:#a74916}
+#proof{padding:13px 17px 16px;border-radius:12px;background:#f5f8f8;--size:clamp(32px,3.55vw,47px)}
+#proof>div:first-child{display:flex;align-items:center;justify-content:space-between;color:#587371;font-size:12px}
+#proof>div:first-child span{width:var(--size);text-align:center;white-space:nowrap}
+#preview{display:grid;grid-template-columns:repeat(6,var(--size)) 16px var(--size);align-items:center;justify-content:space-between;gap:2px}
+#proof .ball{height:var(--size);width:var(--size);font-size:16px;line-height:1.1;justify-content:center;align-items:center;gap:2px;font-variant-numeric:tabular-nums;box-shadow:inset 0 -3px 0 #00000012}
+#proof .slot{background:#fff;border:1.5px dashed #b9cdca;box-shadow:none;color:#8da8a3}
+.ball i{line-height:1;white-space:nowrap}.plus{text-align:center;color:#6c8986;font-size:19px}
+#ticket .row{margin-top:16px}#ticket button{min-height:36px;font-size:12px}
+#checks h2{margin-bottom:12px}
+.check{display:flex;align-items:center;justify-content:space-between;min-height:45px;border-bottom:1px solid #edf1f1;color:#455c5d;font-size:13px;gap:10px}
+.check b,.check button{background:none;color:#677e7c;min-height:0;font-size:13px;font-weight:500;border:0;padding:0}
+.check button{min-height:38px;text-decoration:underline;text-decoration-color:#96b9b3;text-underline-offset:4px}
+.check .attention{color:#9e581b}.check .good{color:#00785f}
+.check .good:before{content:"✓";padding-right:4px}
+.tip{display:flex;align-items:flex-start;gap:7px;padding:11px 12px;margin-top:17px;background:#f0f8f6;border-radius:10px;color:#3d6760}
+.tip svg{width:16px;color:var(--g)}
+#auto-issue-info,#next-notice{padding:12px;border-radius:10px;font-size:13px;background:#eaf7f3;color:#176357}
+#next-notice{color:#875712;background:#fff5df}
+#workspace :is(.panel,.panel-inner)>details>summary{display:flex;align-items:center;gap:10px;padding:17px 23px;font-size:16px;font-weight:600;cursor:pointer;list-style:none;min-height:59px}
+#workspace :is(.panel,.panel-inner)>details>summary::-webkit-details-marker{display:none}
+#workspace :is(.panel,.panel-inner)>details>summary::after{content:"";width:7px;height:7px;border:solid #698784;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 3px 0 auto;flex:none}
+#workspace :is(.panel,.panel-inner)>details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+#workspace :is(.panel,.panel-inner)>details[open]>summary{border-bottom:1px solid #e7eded}
+#workspace .body{padding:18px 23px 23px}#workspace .body>label:first-child{margin-top:0}
+.body>p[style*="#888"],.body span[style*="#888"]{color:#596f6e!important}
+#timing{font-size:12px;color:var(--sub);font-weight:500;margin-left:auto}#workspace #calendar>summary::after{margin-left:6px}
+#workspace .inline{display:flex;align-items:center;gap:10px;cursor:pointer}
+#calendar .trow{display:flex;align-items:center;gap:12px;margin:12px 0;padding:4px 0;flex-wrap:wrap}
+#calendar .tsel{gap:4px}#calendar .tsel select{width:58px;padding:0 4px;font-size:15px}
+#calendar .days{display:flex;gap:6px;flex-wrap:wrap;flex:initial}
+#calendar button.daybtn{width:34px;min-width:32px;border:1px solid var(--line);border-radius:9px;height:34px;min-height:34px;color:#627878;background:#fff;padding:0}
+#calendar .days button.daybtn.on{color:#006451;background:#d9f4e9;border-color:#9dd8c3}
+#calendar .body details{padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:15px}summary{cursor:pointer}
+#workspace #lottery-panel .lot-draw,#workspace #lottery-panel .lot-add{gap:9px}
+#workspace .body :is(button,select,input):not(.daybtn):not([type=checkbox]){min-height:38px}
+#workspace .lot-odds-row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#workspace .lot-odds-row input{max-width:120px}
+#workspace #lottery-panel h3{margin:26px 0 10px;color:var(--ink);font-size:16px;border-top:1px solid var(--line);padding-top:18px}#workspace #lottery-panel .lot-sub{font-size:12px;color:var(--sub)}
+#workspace .da-tabs{flex-wrap:wrap;gap:7px;white-space:normal;max-height:206px;overflow:auto}
+#workspace .da-tabs button{min-height:34px;border-radius:8px}#workspace .da-tabs button.on{background:#107566}
+#workspace :is(table,.lot-table){font-size:13px}#workspace :is(td,th){padding:10px 7px;border-color:#e4ebeb}
+#workspace th{background:#f4f8f8;white-space:nowrap;color:#42605e}
+#workspace td input{background:white}
+#hist-tbl{min-width:420px}#hist-tbl button,#cbw-del-sec,#btn-clear{color:#a03727;border-color:#f1d6d1}
+#hist-tbl td:first-child{width:99px}#hist-tbl td:last-child{width:70px}
+#commits .commit{padding:12px 0;overflow-wrap:anywhere}#commits button{flex:none}
+#savebar{left:var(--rail);padding:12px max(var(--pad),calc((100% - var(--rail) - var(--limit))/2)) calc(12px + env(safe-area-inset-bottom));min-height:46px;z-index:50;box-shadow:0 -5px 24px #173e3d08;border-color:#dae6e4;gap:11px}
+#savebar #save-state{font-size:13px;color:#455f5e;line-height:1.55;max-height:76px;overflow:auto;overflow-wrap:anywhere}
+#save-light{width:8px;height:8px;border-radius:50%;background:#90a8a6;flex:none}
+#save-light.ready{background:#16a47e}#save-light.pending{background:#df9229}#save-light.error{background:#c64f43}
+#savebar #btn-save-bar{padding:0 26px!important;font-size:15px;min-width:148px;box-shadow:0 3px 8px #08766219}
+#msg{display:none!important}
+#manual{width:min(500px,92vw);border-radius:20px;border:0;padding:28px;color:var(--ink)}
+#manual::backdrop{background:#0a2b3270}#manual h3{margin:20px 0 5px;font-size:15px}#manual p{font-size:14px;line-height:1.8;color:var(--sub)}#dismiss{position:absolute;right:20px;top:20px;color:var(--ink);background:#f4f6f5;padding:6px;min-height:32px}
+@media(max-width:1120px){:root{--rail:186px;--pad:22px}header{padding:22px 12px}.brand{font-size:16px;gap:9px}.brand svg{width:32px}.workgrid{gap:14px;grid-template-columns:minmax(0,1fr) 258px}#ticket,#checks{padding:20px 17px}#proof{padding:12px;--size:32px}}
+@media(max-width:915px){
+ :root{--rail:0px;--pad:18px}
+ header{position:static;width:100%;padding:14px 18px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;overflow:visible}
+ #who:empty{display:none}#who:not(:empty){grid-column:1/-1}
+ .brand{border:0;padding:0;font-size:17px}.brand small{display:none}
+ #help{grid-column:2;grid-row:1;min-height:36px;font-size:13px;padding:5px;gap:6px}
+ #admin-cats{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:0}
+ #admin-cats small,#admin-cats button.on:after{display:none}
+ #admin-cats button{font-size:13px;justify-content:center;padding:6px 2px;min-height:38px;gap:6px;border-radius:8px}
+ #admin-cats .ic{width:16px}
+ #workspace{padding-top:20px}#top{margin-bottom:15px}#top small{display:none}h1{font-size:22px;margin:0}
+}
+@media(max-width:750px){
+ :root{--pad:14px}
+ #admin-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .workgrid{grid-template-columns:minmax(0,1fr);gap:13px}
+ #workspace #entry-main,#workspace .wrap{gap:13px}
+ #workspace :is(.panel,.panel-inner)>details>summary{padding:15px 16px;font-size:15px;min-height:54px}
+ #workspace .body{padding:14px 15px 17px}
+ #hero{min-height:130px;border-radius:14px}.hero-text{padding:17px 19px}.issue{font-size:16px;margin:4px 0;gap:7px}#period{font-size:37px}#when{font-size:12px}#period-label{font-size:12px}
+ #hero .scene{width:54%;mask-image:linear-gradient(90deg,transparent,#000 50%);top:-10px}
+ #hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#154c4aca,transparent 47%)}
+ #proof{--size:min(9.4vw,45px);padding:12px 10px}#proof .ball{font-size:14px}
+ #proof .ball i{font-size:9px}#ticket h2,#checks h2{font-size:16px}
+ #checks h2{margin-bottom:7px}.check{min-height:39px}
+ #savebar{gap:7px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+ #savebar #btn-save-bar{min-width:113px;padding:0 14px!important;font-size:14px}
+ #savebar #save-state{font-size:12px}#workspace{padding-top:16px}
+ #clock{font-size:11px;gap:4px}#clock svg{width:14px}
+ #g-nums{font-size:clamp(15px,4vw,19px);letter-spacing:0;height:49px;padding:9px 10px}
+ #g-nums::placeholder{font-size:14px}
+ #calendar .days{flex:1 0 100%;justify-content:space-between;gap:2px;max-width:350px}
+ #calendar button.daybtn{min-width:26px;width:12%;font-size:13px}
+ #workspace .row{gap:7px}#workspace .row button{font-size:13px;padding:6px 10px}
+ .body>div,.body>div>div{max-width:100%}#workspace .body{overflow-wrap:anywhere}
+ .body>div[style*="overflow"]{overflow-x:auto!important}
+ #workspace .da-tabs{flex-wrap:nowrap;white-space:nowrap}
+ header{padding:11px 13px;gap:8px}
+}
+@media(max-width:382px){#admin-cats .ic{display:none}#ticket,#checks{padding:16px 13px}#proof{--size:8.9vw;padding:10px 6px}#preview{gap:1px}#when{font-size:11px}#top h1{font-size:20px}#clock svg{display:none}#timing{font-size:11px}#workspace .row button{font-size:12px}}
+#xc-toast{left:50%;right:auto;transform:translateX(-50%);width:min(540px,94vw);border-radius:12px;padding:14px 48px 14px 16px;line-height:1.55;overflow-wrap:anywhere}
+#xc-toast .x{padding:0;min-height:30px;min-width:30px;top:8px;right:8px}
+#back-top{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:40px;height:40px;box-shadow:0 3px 10px #092a2f24;border:1px solid var(--line);border-radius:50%;background:#fff;color:#174c49;font-size:21px;padding:0;z-index:12}
+#back-top[hidden]{display:none}
+#jump{display:block;margin:0 0 18px;max-width:324px;background:white}
+#workspace .lot-key>span,#workspace .lot-api{color:#556b6c;font-size:12px}
+#workspace .lot-key:not(.lot-balance .lot-key){row-gap:10px}
+#workspace .lot-table button,#workspace .lot-games button{min-height:32px}
+#workspace .lot-games input[type=checkbox]{width:16px!important;min-height:16px!important}
+#lottery-panel .lot-note{border:0;background:#edf8f5;color:#375c54;font-size:13px}
+#workspace .body input[type=password]{letter-spacing:.4px}
+#workspace #da-table :is(input,textarea){min-width:72px}
+#workspace #da-table textarea{min-width:155px}
+#log-help{font-size:13px;color:#526c68;padding:12px 0}
+@media(max-width:750px){#jump{max-width:100%}#workspace input:not([type=checkbox]):not(#g-nums),#workspace textarea,#workspace select{font-size:16px}#workspace .body #time-rows select{font-size:14px}#workspace .lot-key,#workspace .row{row-gap:10px}#workspace #lot-bal-pager{flex-wrap:wrap}#savebar #save-state{max-height:60px}}
 </style></head><body>
 <div id="xc-toast"><span id="xc-toast-t"></span><button class="x" id="xc-toast-x">×</button></div>
-<header><b>新港摇钱树 · 内容管理</b><span id="who" style="font-size:12px;opacity:.9"></span></header>
-<nav id="admin-cats"><button data-cat="entry" class="on">开奖录入</button><button data-cat="main">资料板块（主站）</button><button data-cat="cbw">彩霸王 · 资料管理</button><button data-cat="config">站点配置</button><button data-cat="logs">日志</button><button data-cat="lottery">彩票大厅</button></nav>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#93e4c2"/><g fill="#104d4c"><path d="M20 32V19C12 19 8 15 8 10c8-1 12 3 12 8 0-5 4-9 12-8 0 5-4 9-10 10v12Z"/><path d="M20 27Q10 29 8 20q9-1 12 7m1 1q0-9 11-9-1 9-11 9"/></g></svg><div>新港摇钱树<small>内容管理中心</small></div></div><span id="who"></span>
+<nav id="admin-cats" aria-label="管理区域"><small>日常工作</small><button type="button" data-cat="entry"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2M7 2v4m10-4v4M3 9h18M8 14l3 3 5-5"/></svg>开奖录入</button><button type="button" data-cat="main"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q4-2 9 1 5-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>主站资料</button><button type="button" data-cat="cbw"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>彩霸王资料</button><small>站点管理</small><button type="button" data-cat="config"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0m6 10a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>站点配置</button><button type="button" data-cat="logs"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>发布日志</button><button type="button" data-cat="lottery"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v7H4zM14 3h6v7h-6zM4 14h6v7H4zM14 14h6v7h-6z"/></svg>彩票大厅</button></nav>
+<button id="help" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M9.4 9a2.6 2.6 0 1 1 4 2.3Q12 12 12 14M12 17h.01"/></svg>使用指南</button></header>
+<main id="workspace"><section id="top"><div><small>内容管理 <span> / </span> <b id="current">开奖录入</b></small><h1 id="heading">开奖录入</h1></div><div id="clock"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 7v5l3 2"/></svg><span id="beijing"></span></div></section>
 <div class="wrap">
 <div class="panel" id="lottery-panel" hidden><details open><summary>🎯 彩票大厅 · 自建后端</summary><div class="body">
 <style>
@@ -111,7 +275,7 @@ body{padding-bottom:76px}
 @media(min-width:900px){body[data-admin-cat="lottery"] .wrap{max-width:1120px}#lottery-panel .lot-games{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:600px){#lottery-panel .lot-games{grid-template-columns:1fr}}
 </style>
 <p class="lot-note"><b>自建后端</b> · 用户列表/余额与赔率配置；密钥只存本机浏览器。</p>
-<div class="lot-key"><input id="lot-admin-key" type="password" autocomplete="off" placeholder="管理员密钥（4–6 位示例）"><button id="lot-admin-key-save" type="button">保存管理员密钥</button><span>加扣积分走 POST /api/admin/points</span></div>
+<div class="lot-key"><input id="lot-admin-key" type="password" autocomplete="off" placeholder="输入管理员密钥"><button id="lot-admin-key-save" type="button">保存管理员密钥</button><span></span></div>
 <div id="lot-status" style="font-size:11px;color:#888;margin:6px 0 2px">请先填写管理员密钥</div>
 <div class="lot-balance" style="border:1px solid #d8ece1;background:#f7fcf9;border-radius:8px;padding:10px;margin:8px 0">
   <div style="font-size:12px;font-weight:700;margin:8px 0 4px">最近 10 条调整</div>
@@ -168,7 +332,7 @@ body{padding-bottom:76px}
   <span id="lot-plan-msg" style="font-size:12px;color:#888"></span>
 </div>
 <div id="lot-plan-list-new" style="font-size:12px;color:#456253;line-height:1.7"></div>
-<h3>玩法赔率 <span class="lot-sub">改完进 dirty，统一「保存并发布」</span></h3>
+<h3>玩法赔率 <span class="lot-sub">修改后点击底部「保存并发布」</span></h3>
 <div class="lot-odds" id="lot-odds">
   <div class="lot-man-row"><select id="lot-odds-game"></select><button id="lot-odds-reload" type="button">刷新赔率</button><span id="lot-odds-state" style="font-size:11px;color:#888"></span></div>
   <div id="lot-odds-body" class="lot-odds-body">读取中…</div>
@@ -184,10 +348,6 @@ body{padding-bottom:76px}
 </div>
 <p class="lot-api">管理接口：<code>GET /api/admin/users</code> · <code>GET /api/admin/bets</code> · <code>POST /api/admin/users/{username}/points</code></p>
 </div></details></div>
-<div id="guide" style="background:#e8f7ef;border:1px solid #b9e3cd;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.75;color:#0b6b3d">
-  <b>3 步完成修改：</b><br>① 在下面粘贴密钥（只需一次） → ② 填号码/资料 → ③ 点底部「保存并发布」
-</div>
-
 <div class="panel" id="token-panel"><details open><summary>🔑 密钥（只需保存一次）</summary><div class="body">
   <input id="token" type="password" autocomplete="off" placeholder="粘贴 github_pat… 开头的密钥（粘贴后自动保存）" style="font-size:14px">
   <div class="row">
@@ -195,7 +355,7 @@ body{padding-bottom:76px}
     <button class="gray" id="btn-clear" style="min-height:44px">清除本机密钥</button>
   </div>
   <p id="token-state" style="font-size:12px;color:#888;margin:8px 0 0">未保存密钥</p>
-  <p style="font-size:12px;color:#888;margin:4px 0 0">密钥只存本机浏览器，不会上传到网站。</p>
+  <p style="font-size:12px;color:#888;margin:4px 0 0">密钥保存在当前浏览器，仅用于向 GitHub 发起授权请求。</p>
   <p style="font-size:12px;color:#b26a00;background:#fff8e6;border:1px solid #f0d48a;border-radius:5px;padding:6px 8px;margin:6px 0 0;line-height:1.6">权限要求：Fine-grained PAT 仅选本仓库，勾 <b>Actions: Read and write</b> + <b>Contents: Read and write</b>；classic PAT 勾 <b>workflow</b> + <b>repo</b>。否则数据能存但不会自动构建。</p>
 </div></details></div>
 
@@ -205,14 +365,35 @@ body{padding-bottom:76px}
   <p style="font-size:12px;color:#888;margin:8px 0 0">登录态保存在 HttpOnly cookie，12 小时有效；密码不会出现在浏览器里。</p>
 </div></details></div>
 
-<div class="panel"><details open><summary>① 彩种配置</summary><div class="body">
-  <label>彩种名称（tab 与标题）</label><input id="g-name">
-  <label style="display:inline-flex;gap:6px;align-items:center;font-size:13px;margin:0 0 8px"><input type="checkbox" id="auto-publish-now">立即公布（忽略开奖时间）</label>
-<div id="auto-issue-info" style="font-size:13px;background:#F3FBF6;border:1px solid #BFE8CF;color:#0b7a45;border-radius:6px;padding:8px;margin:4px 0 8px">自动：--</div>
-  <div id="next-notice" style="display:none;font-size:13px;background:#FFF3D6;border:1px solid #E8C98A;color:#8a5a2a;border-radius:6px;padding:8px;margin:0 0 8px;font-weight:700"></div>
-  <label>开奖时间 / 开奖日（勾选=开奖；香港默认二四六）</label>
+<section class="panel" id="entry-main" data-area="entry">
+<div id="hero"><svg class="scene" viewBox="0 0 640 180" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+ <defs><linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="haze"><path fill="url(#fade)" d="M0 0h640v180H0z"/></mask></defs>
+ <g mask="url(#haze)"><circle cx="476" cy="79" r="80" fill="#7ce4cd" opacity=".09"/><circle cx="476" cy="79" r="59" fill="#cbf8df" opacity=".13"/><circle cx="476" cy="79" r="40" fill="#ffe9aa"/>
+ <path d="M0 130Q120 25 266 91T493 92L563 53L604 68L640 40V180H0" fill="#6ac2af" opacity=".55"/>
+ <path d="M0 143Q156 44 281 84T466 115L540 95L610 59L640 76V180H0" fill="#32978e"/>
+ <path d="M0 180V144Q127 58 280 108T530 123Q590 105 640 76V180" fill="#196666"/>
+ <path d="M0 180V127Q80 94 195 128T394 146Q536 111 640 136V180" fill="#104c52"/>
+ <g stroke="#a8f2d6" stroke-width=".75" opacity=".46" fill="none"><path d="M0 95 Q133 52 278 103 T526 111 Q603 97 645 69"/><path d="M0 99 Q133 55 278 107 T526 114 Q603 98 645 71"/><path d="M0 103 Q133 58 278 111 T526 117 Q603 99 645 73"/><path d="M0 107 Q133 61 278 115 T526 120 Q603 100 645 75"/><path d="M0 111 Q133 64 278 119 T526 123 Q603 101 645 77"/><path d="M0 115 Q133 67 278 123 T526 126 Q603 102 645 79"/><path d="M0 119 Q133 70 278 127 T526 129 Q603 103 645 81"/><path d="M0 123 Q133 73 278 131 T526 132 Q603 104 645 83"/><path d="M0 127 Q133 76 278 135 T526 135 Q603 105 645 85"/><path d="M0 131 Q133 79 278 139 T526 138 Q603 106 645 87"/><path d="M0 135 Q133 82 278 143 T526 141 Q603 107 645 89"/><path d="M0 139 Q133 85 278 147 T526 144 Q603 108 645 91"/><path d="M0 143 Q133 88 278 151 T526 147 Q603 109 645 93"/><path d="M0 147 Q133 91 278 155 T526 150 Q603 110 645 95"/><path d="M0 151 Q133 94 278 159 T526 153 Q603 111 645 97"/><path d="M0 155 Q133 97 278 163 T526 156 Q603 112 645 99"/><path d="M0 159 Q133 100 278 167 T526 159 Q603 113 645 101"/><path d="M0 163 Q133 103 278 171 T526 162 Q603 114 645 103"/><path d="M0 167 Q133 106 278 175 T526 165 Q603 115 645 105"/><path d="M0 171 Q133 109 278 179 T526 168 Q603 116 645 107"/><path d="M0 175 Q133 112 278 183 T526 171 Q603 117 645 109"/><path d="M0 179 Q133 115 278 187 T526 174 Q603 118 645 111"/><path d="M0 183 Q133 118 278 191 T526 177 Q603 119 645 113"/><path d="M0 187 Q133 121 278 195 T526 180 Q603 120 645 115"/></g>
+ <g fill="none" stroke="#d8f6e8" stroke-linecap="round" stroke-width="1.6"><path d="M339 51q7-1 11 5 3-7 10-9M363 37q6-1 9 4 4-7 9-7M396 55q4 0 7 4 2-6 7-6"/></g></g></svg><div class="hero-text"><div id="period-label">新港 · 录入期号</div><div class="issue">第 <strong id="period">—</strong> 期</div><div id="when">正在读取公布时间…</div></div></div>
+<div class="workgrid"><div id="ticket"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L16 4q1-1 2 0l2 2q1 1 0 2L9 19l-5 1zM14 6l4 4M14 20h7"/></svg>号码录入<span id="count">0 / 7</span></h2>
+<label for="g-nums">开奖号码</label><input id="g-nums" autocomplete="off" spellcheck="false" placeholder="输入 7 个号码，可直接粘贴" aria-describedby="nums-hint">
+<div id="nums-hint" aria-live="polite"></div>
+<div id="proof"><div>正码 <span>特别号</span></div><div class="balls" id="preview"></div></div>
+<div class="row"><button class="small gray" id="btn-rand">随机生成</button><button class="small gray" id="btn-calc">重算生肖与波色</button></div>
+</div>
+<aside id="checks"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>录入核对</h2>
+<div class="check"><span>线上数据</span><b id="data-check">载入中</b></div>
+<div class="check"><span>发布密钥</span><button id="github-check" data-jump="config">去设置</button></div>
+<div class="check"><span>管理员密钥</span><button id="api-check" data-jump="lottery">去设置</button></div>
+<div class="check"><span>号码格式</span><b id="input-check">待录入</b></div>
+<div class="tip"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5"/></svg><span>请核对号码顺序。保存后以服务器返回的期号和公布时间为准。</span></div>
+</aside></div>
+<div id="next-notice" style="display:none"></div>
+<div class="panel-inner"><details id="calendar"><summary><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 7v5l3 2"/></svg>开奖时间与期号<span id="timing"></span></summary>
+<div class="body"><div id="auto-issue-info"></div><label for="g-name">彩种名称</label><input id="g-name">
+<label class="inline"><input type="checkbox" id="auto-publish-now">立即公布（忽略开奖时间）</label>
+<label>开奖时间与开奖日 · 北京时间</label><p class="subnote">选中有颜色的日期为开奖日。新港前台倒计时结束时间和后台公布时间分别设置。</p>
   <style>.trow{display:flex;align-items:center;gap:4px;margin:5px 0;white-space:nowrap;max-width:100%;box-sizing:border-box}.trow b{width:36px;font-size:13px;flex:none}.tsel{display:flex;align-items:center;gap:1px;flex:none}.tsel select{height:42px;width:42px;min-width:0;font-size:14px;padding:0;box-sizing:border-box;text-align:center;border:1px solid #D8D8D8;border-radius:6px;background:#fff}.tsel b{width:4px;font-weight:800;color:#333;text-align:center;flex:none}.trow .days{display:flex;gap:3px;flex:none;min-width:0}.trow .days label{font-size:11px}.daybtn{width:25px;height:25px;min-width:25px;padding:0;border:1px solid #D8D8D8;border-radius:6px;background:#F6F6F6;color:#777;font:700 11px/1 "Microsoft YaHei",Arial;flex:none}.daybtn.on{background:#0b7a45;border-color:#0b7a45;color:#fff}</style>
-  <p style="font-size:14px;color:#075c43">新港 · 北京时间 21:30 前台倒计时结束，21:33 后台定时公布。以下新港时间为公布时间。</p>
   <div id="time-rows">
     <div class="trow"><b>新港</b><span class="tsel"><select id="g-hh-newhk" aria-label="小时"></select><b>:</b><select id="g-mm-newhk" aria-label="分钟"></select></span><div class="days" id="g-days-newhk"></div></div>
     <div class="trow"><b>新澳</b><span class="tsel"><select id="g-hh-newmo" aria-label="小时"></select><b>:</b><select id="g-mm-newmo" aria-label="分钟"></select></span><div class="days" id="g-days-newmo"></div></div>
@@ -226,14 +407,8 @@ body{padding-bottom:76px}
       <label>倒计时时间（兼容）</label><input id="g-dailytime" inputmode="numeric">
     </details>
   </details>
-  <label>开奖号码（6 个正码 + 1 个特别号）</label><input id="g-nums" placeholder="可整串粘贴，如 07 12 23 34 45 06 18">
-  <div id="nums-hint" style="font-size:12px;color:#888;margin-top:4px">支持整串粘贴自动拆分（空格/逗号/14 位连写均可）</div>
-  <p style="font-size:12px;color:#888;margin:4px 0 0">号码按你输入的顺序保存，不做排序；顺序即正码顺序。</p>
-  <div class="row"><button class="small gray" id="btn-rand">随机一键开</button><button class="small gray" id="btn-calc">重新计算生肖/波色</button></div>
-  <div class="balls" id="preview"></div>
 </div></details></div>
-
-<div class="panel"><details><summary>② 历史开奖</summary><div class="body">
+</section><div class="panel"><details><summary>② 历史开奖</summary><div class="body">
   <div style="overflow:auto"><table id="hist-tbl"><thead><tr><th>期号</th><th>7 个号码</th><th></th></tr></thead><tbody></tbody></table></div>
   <div class="row"><button class="small gray" id="btn-addhist">＋ 新增一期</button></div>
   <label>批量导入（每行：期号 号1 号2 … 号7）</label>
@@ -269,12 +444,11 @@ body{padding-bottom:76px}
     <button class="gray" id="btn-refresh-pages">刷新线上（触发 Pages 构建）</button>
     <button class="gray" id="btn-check-admin">检查后台更新</button>
   </div>
-  <p style="font-size:12px;color:#888;margin:8px 0 0">保存后约 1–2 分钟生效；页面会自动轮询确认。token 仅存本机浏览器。</p>
+  <p style="font-size:12px;color:#888;margin:8px 0 0">页面构建通常需要 1–2 分钟。回滚会覆盖线上数据，请先核对版本。</p>
   <label style="margin-top:12px">最近提交（点「回滚」把该版本数据恢复到线上）</label>
   <div id="commits" style="max-height:220px;overflow:auto"></div>
 </div></details></div>
 
-</div>
 <div class="panel" id="panel-data"><details><summary>⑦ 资料自助录入（多板块）</summary><div class="body">
   <div class="row"><button class="gray" id="da-reload">重新载入线上资料</button><span id="da-src" style="font-size:12px;color:#888">未载入</span></div>
   <div class="da-tabs" id="da-tabs"></div>
@@ -332,11 +506,16 @@ body{padding-bottom:76px}
     <select id="cbw-sec" style="display:none"></select>
   </div>
 </div></details></div>
-<div id="savebar">
-  <span id="save-state">未保存</span>
-  <button id="btn-save-bar" style="min-height:44px;padding:0 18px">保存并发布</button>
+</div></main><div id="savebar"><span id="save-light"></span>
+  <span id="save-state" role="status">正在载入数据…</span>
+  <button id="btn-save-bar" disabled style="min-height:44px;padding:0 18px">保存并发布</button>
 </div>
-<div id="msg"></div>
+<div id="msg" role="status"></div>
+<dialog id="manual"><button id="dismiss" type="button" aria-label="关闭"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>使用指南</h2>
+<h3>首次使用</h3><p>先在「站点配置」保存发布密钥，再到「彩票大厅」保存管理员密钥。密钥只保存在当前浏览器，请勿在公用设备上保存。</p>
+<h3>日常录入</h3><p>核对期号与公布时间，按顺序录入 6 个正码和 1 个特别号。预览无误后点击底部「保存并发布」，等待后台回执。</p>
+<h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
+<h3>查找记录</h3><p>在「开奖录入」展开历史开奖。在「发布日志」查看最近提交或重新载入数据，重新载入会替换当前输入。</p></dialog>
 <script>
 var WORKER_BASE = ''; // 例：https://xingchen-cms.xxx.workers.dev（部署 Worker 后填这里）
 var BACKEND = WORKER_BASE ? 'worker' : 'contents';
@@ -368,18 +547,18 @@ var DATA_PATHS = ['data/manual-draw.json','data/manual-play.json','data/site-cop
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(id){return document.getElementById(id)}
 function topToast(t,ok,sticky){
-  try{var el=$('xc-toast');if(!el)return;var tx=$('xc-toast-t');if(tx)tx.innerHTML=t;el.className=ok?'':'err';el.style.display='block';el._sticky=!!sticky;
+  try{var el=$('xc-toast');if(!el)return;var tx=$('xc-toast-t');if(tx)tx.textContent=t;el.className=ok?'':'err';el.style.display='block';el._sticky=!!sticky;
     if(el._timer)clearTimeout(el._timer);if(!sticky)el._timer=setTimeout(function(){el.style.display='none'},4000);
   }catch(e){}
 }
 if(document.getElementById('xc-toast-x'))document.getElementById('xc-toast-x').addEventListener('click',function(){var el=document.getElementById('xc-toast');if(el)el.style.display='none'});
 function Msg(t,ok){try{topToast(t,!!ok,!ok)}catch(e){}var m=$('msg');m.style.display='block';m.style.background=ok?'#0b7a45':'#a33';m.textContent=t;clearTimeout(m._t);m._t=setTimeout(function(){m.style.display='none'},6000)}
 
-function showWarn(list){try{if(list&&list.length)topToast('⚠ '+esc(list[0])+(list.length>1?(' 等 '+list.length+' 条'):''),false,true)}catch(e){}var el=$('zl-warn');if(!el)return;if(!list||!list.length){el.style.display='none';el.innerHTML='';return}el.style.display='block';el.innerHTML='⚠ 保存提示（不会阻止保存）：<br>'+list.map(function(x){return '· '+x}).join('<br>')}
+function showWarn(list){try{if(list&&list.length)topToast('⚠ '+list[0]+(list.length>1?(' 等 '+list.length+' 条'):''),false,true)}catch(e){}var el=$('zl-warn');if(!el)return;if(!list||!list.length){el.style.display='none';el.innerHTML='';return}el.style.display='block';el.innerHTML='⚠ 保存提示（不会阻止保存）：<br>'+list.map(function(x){return '· '+x}).join('<br>')}
 function clearWarn(){showWarn([])}function pad(n){return (n<10?'0':'')+n}
 function ballColor(c){return c==='红'?'#e71607':(c==='蓝'?'#2873e6':'#1fb61d')}
 function attrsOf(num){var k=pad(parseInt(num,10));return ATTRS[k]||{}}
-function parseNums(s){return String(s||'').trim().replace(/,/g,' ').split(/\s+/).filter(Boolean).map(function(x){return pad(parseInt(x,10))})}
+function parseNums(s){return String(s||'').trim().split(/[\s,，、]+/).filter(Boolean).map(function(x){return /^\d{1,2}$/.test(x)?pad(parseInt(x,10)):'--'})}
 function numsWithAttrs(list){return list.map(function(c){var a=attrsOf(c);return {c:c,z:a.z||'',color:a.c||'',wuxing:a.w||''}})}
 function token(){return localStorage.getItem(KEY)||''}
 var VF_KEY='Xc9vF2026';
@@ -479,7 +658,7 @@ function renderDayChecks(key,days){
   var el=$('g-days-'+key);if(!el)return;
   var names=['日','一','二','三','四','五','六'];
   el.innerHTML=names.map(function(n,i){return '<button type="button" class="daybtn'+(days.indexOf(i)>=0?' on':'')+'" data-day="'+i+'" aria-pressed="'+(days.indexOf(i)>=0?'true':'false')+'">'+n+'</button>'}).join('');
-  if(!el._bound){el._bound=1;el.addEventListener('click',function(ev){var b=ev.target.closest('.daybtn');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false')})}
+  if(!el._bound){el._bound=1;el.addEventListener('click',function(ev){var b=ev.target.closest('.daybtn');if(!b)return;b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');window.__adminMainDirty=true;window.__timesTouched=true;window.dispatchEvent(new Event('xc-edit'))})}
 }
 function fillTimesUI(){
   var dt=normDrawTimes(SITE_CFG.drawTimes);window.__dtNorm=dt;
@@ -562,7 +741,14 @@ async function loadAll(){
 function renderPreview(){
   if (typeof updateNumsHint === 'function') updateNumsHint();
   var list=parseNums($('g-nums').value);
-  $('preview').innerHTML=list.map(function(c){var a=attrsOf(c);return '<span class="ball" style="background:'+ballColor(a.c)+'">'+c+'<i>'+(a.w||'')+'/'+(a.z||'')+'</i></span>'}).join('');
+  var out=[];
+  for(var i=0;i<7;i++){
+    if(i===6)out.push('<span class="plus">+</span>');
+    var c=list[i];
+    if(!c||!/^\d{2}$/.test(c)||+c<1||+c>49){out.push('<span class="ball slot">'+(c?'?':'–')+'</span>');continue}
+    var a=attrsOf(c);out.push('<span class="ball" style="background:'+ballColor(a.c)+'">'+c+'<i>'+(a.w||'')+'/'+(a.z||'')+'</i></span>');
+  }
+  $('preview').innerHTML=out.join('');
 }
 function renderZl(zl){
   var rows=(zl&&zl.rows)||[]; window.__ZL=zl||{rows:[]};
@@ -586,7 +772,7 @@ function renderHistory(){
   tb.querySelectorAll('button[data-del]').forEach(function(b){b.addEventListener('click',function(){h.splice(+b.getAttribute('data-del'),1);renderHistory()})});
 }
 function commitList(){
-  if(!token())return;
+  if(!token()){$('commits').textContent='在站点配置中保存发布密钥后，重新载入即可查看。';return}
   api('https://api.github.com/repos/'+REPO+'/commits?per_page=10&sha='+BRANCH).then(function(list){
     $('commits').innerHTML=list.map(function(c){return '<div class="commit"><span>'+esc(c.sha.slice(0,7))+' '+esc(c.commit.message.split('\n')[0].slice(0,26))+'</span><button class="small gray" data-rb="'+c.sha+'">回滚</button></div>'}).join('');
     $('commits').querySelectorAll('button[data-rb]').forEach(function(b){b.addEventListener('click',function(){rollback(b.getAttribute('data-rb'))})});
@@ -849,7 +1035,7 @@ function reportPartialDraw(row,stage,err){
   Msg(msg,false);setState(msg);
 }
 async function saveImpl(){
-  if(!token()){Msg('请先保存密钥（页面顶部）',false);setState('缺少密钥');return}
+  if(!token()){Msg('请先在「站点配置」保存发布密钥',false);setState('缺少密钥');return}
   if(!LOADED){Msg('未载入成功，禁止保存（请刷新页面）',false);setState('载入失败');return}
   var _newTimes=null,_timesChanged=false;
   try{_newTimes=collectDrawTimesUI();_timesChanged=JSON.stringify(_newTimes)!==JSON.stringify(normDrawTimes(SITE_CFG.drawTimes))}catch(te){return Msg('保存失败（开奖时间/开奖日字段）：'+te.message,false)}
@@ -857,6 +1043,7 @@ async function saveImpl(){
   if(!_newMaint.code||_newMaint.code.length!==6)return Msg('保存失败（测试模式）：访问代号需为 6 位',false);
   var _maintChanged=JSON.stringify(_newMaint)!==JSON.stringify((function(){var m=SITE_CFG.maintenance||{};return {enabled:!!m.enabled,code:String(m.code||''),hint:String(m.hint||'')}})());
   var nums=parseNums($('g-nums').value);
+  if(nums.length && $('g-issue').value.trim() && !/^0*[1-9]\d*$/.test($('g-issue').value.trim()))return Msg('请在开奖时间与期号中核对期号',false);
   var _aiTarget=parseInt(($('g-issue')||{}).value,10)||autoIssueInfo().issue;
   if(nums.length===0){
     if(!_timesChanged&&!_maintChanged){return Msg('还没输入第 '+_aiTarget+' 期的号码（7 个，6+1）；如只改开奖时间/测试模式请直接点保存',false)}
@@ -909,7 +1096,7 @@ async function saveImpl(){
    var _vfInput=$('g-visiblefrom');if(window.__vfTouched&&_vfInput&&_vfInput.value){var _mv=new Date(_vfInput.value);if(!isNaN(_mv.getTime()))vfMs=_mv.getTime()}
   var _diag='src='+_timeSrc+' drawTimes.newhk='+_useTimes.newhk.time+' days=['+_useTimes.newhk.days.join(',')+'] now='+fmtVfStr(new Date())+' → vf='+fmtVfStr(new Date(vfMs));
   try{console.log('[vf-diag] '+_diag)}catch(e){}
-  try{topToast('诊断：'+_diag,true,false)}catch(e){}
+
   if($('g-visiblefrom'))$('g-visiblefrom').value=vfLocalStr(new Date(vfMs));
   newDraw.visibleFrom=new Date(vfMs).toISOString();
   if(_immediate){newDraw.visibleFrom=new Date().toISOString();newDraw.publishedAt=new Date().toISOString();newDraw.numsEnc='';}
@@ -1070,12 +1257,12 @@ function poll(expectedUpdated){
 $('btn-rand').addEventListener('click',function(){
   var pool=[];for(var i=1;i<=49;i++)pool.push(i);var pick=[];
   while(pick.length<7){pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
-  $('g-nums').value=pick.map(function(n){return pad(n)}).join(' ');renderPreview();
+  $('g-nums').value=pick.map(function(n){return pad(n)}).join(' ');$('g-nums').dispatchEvent(new Event('input',{bubbles:true}));
 });
 $('btn-calc').addEventListener('click',renderPreview);
 $('g-nums').addEventListener('input',function(){
   var raw=$('g-nums').value.replace(/[^0-9]/g,'');
-  if(raw.length===14 && $('g-nums').value.replace(/[0-9]/g,'').replace(/\s/g,'').length===0){
+  if(/^\d{14}$/.test($('g-nums').value.trim())){
     $('g-nums').value=(raw.match(/.{1,2}/g)||[]).join(' ');
   }
   updateNumsHint(); renderPreview();
@@ -1083,17 +1270,21 @@ $('g-nums').addEventListener('input',function(){
 $('g-nums').addEventListener('paste',function(e){
   var t=(e.clipboardData||window.clipboardData).getData('text')||'';
   var s=t.replace(/[^0-9]/g,'');
-  if(s.length>=14 && t.replace(/\s/g,'').length<=14){
+  if(/^\d{14}$/.test(t.trim())){
     e.preventDefault();
     $('g-nums').value=(s.match(/.{1,2}/g)||[]).slice(0,7).join(' ');
-    updateNumsHint(); renderPreview();
+    $('g-nums').dispatchEvent(new Event('input',{bubbles:true}));
   }
 });
 function updateNumsHint(){
   var h=$('nums-hint'); if(!h) return;
-  var n=parseNums($('g-nums').value).length;
-  h.style.color = n===7 ? '#0b7a45' : '#a33';
-  h.textContent = n===7 ? ('已识别 7 个号码：'+$('g-nums').value.trim()) : ('已识别 '+n+'/7 个，还差 '+(7-n)+' 个');
+  var v=$('g-nums').value,parts=parseNums(v),n=parts.length;
+  var invalid=n>0&&parts.some(function(x){return !/^\d{2}$/.test(x)||+x<1||+x>49});
+  var repeated=!invalid&&new Set(parts).size<n;
+  h.className=n>7||invalid||repeated?'bad':'';
+  h.textContent=!n?'6 个正码 + 1 个特别号，支持空格、逗号或 14 位连写':n>7?'多出 '+(n-7)+' 个号码，请核对':invalid?'请使用 01–49 范围内的数字':repeated?'含重复号码，请核对后再保存':n===7?'已录入 7 个号码，请按下方顺序核对':'还需录入 '+(7-n)+' 个号码';
+  $('count').textContent=n+' / 7';$('input-check').textContent=n===0?'待录入':invalid||repeated||n>7?'请核对':n===7?'格式正确':'未填完';
+  $('input-check').className=n===7&&!invalid&&!repeated?'good':n?'attention':'';
 }
 updateNumsHint();
 $('btn-addhist').addEventListener('click',function(){draw.history=draw.history||[];draw.history.unshift({issue:(parseInt($('g-issue').value,10)||1)-1,nums:numsWithAttrs(parseNums($('g-nums').value))});renderHistory()});
@@ -1115,7 +1306,7 @@ $('btn-save-bar').addEventListener('click',save);
 if($('btn-refresh-pages'))$('btn-refresh-pages').addEventListener('click',async function(){var b=$('btn-refresh-pages');if(b._busy)return;b._busy=1;b.disabled=true;var old=b.textContent;b.textContent='触发中…';try{var res=await pagesDispatch();if(res.ok){topToast('已触发 Pages 构建（run '+res.run.id+'），约1-2分钟生效',true,false)}else{topToast('触发 Pages 构建失败：'+res.error,false,true)}}finally{b._busy=0;b.disabled=false;b.textContent=old}});
 if($('btn-save-top'))$('btn-save-top').addEventListener('click',save);
 function busySet(ids,on){ids.forEach(function(id){var b=document.getElementById(id);if(!b)return;if(on){b._origTxt=b._origTxt||b.textContent;b.disabled=true;b.textContent='保存中…';b.style.opacity='.65';b.style.cursor='not-allowed'}else{b.disabled=false;if(b._origTxt)b.textContent=b._origTxt;b.style.opacity='';b.style.cursor=''}})}
-function setState(t){var el=$('save-state');if(el)el.textContent=t}
+function setState(t,detail){if(t==='reveal-state' && detail!==undefined){$('reveal-state').textContent=detail;return}var el=$('save-state');if(el)el.textContent=t}
 function tokText(t){return t ? ('\u2713 \u5df2\u4fdd\u5b58\uff08\u672c\u673a\uff09\u2026' + t.slice(-4)) : '\u672a\u4fdd\u5b58\u5bc6\u94a5'}
 function refreshTokenState(){var el=$('token-state');if(el)el.textContent=tokText(token())}
 function saveTokenNow(){var v=$('token').value.trim();if(!v){Msg('请先粘贴密钥',false);return}localStorage.setItem(KEY,v);refreshTokenState();Msg('密钥已保存（本机）',true)}
@@ -1124,7 +1315,7 @@ $('token').addEventListener('paste',function(){setTimeout(function(){saveTokenNo
 $('token').addEventListener('input',function(){var v=this.value.trim();if(/^github_pat/.test(v)||v.length>40){localStorage.setItem(KEY,v);refreshTokenState();Msg('密钥已保存（本机）',true)}});
 $('btn-clear').addEventListener('click',function(){localStorage.removeItem(KEY);$('token').value='';refreshTokenState();Msg('已清除本机密钥',true)});
 if($('token'))$('token').value=token();refreshTokenState();
-$('btn-refresh').addEventListener('click',function(){loadAll().then(function(){enableSave();Msg('已重新载入线上数据',true)}).catch(function(e){LOADED=false;setSaveEnabled(false);Msg('重新载入失败：'+e.message,false)})});
+$('btn-refresh').addEventListener('click',function(){if(window.__adminMainDirty&&!confirm('重新载入会替换当前录入内容，确定继续？'))return;loadAll().then(function(){enableSave();Msg('已重新载入线上数据',true)}).catch(function(e){LOADED=false;setSaveEnabled(false);setState('载入失败，请重新载入');Msg('重新载入失败：'+e.message,false)})});
 if($('token'))$('token').value=token();
 if (BACKEND === 'worker') {
   $('login-panel').style.display = '';
@@ -1140,9 +1331,9 @@ if (BACKEND === 'worker') {
     Msg('已退出登录',true); $('btn-logout').style.display='none';
   });
 }
-function enableSave(){setSaveEnabled(true);LOADED=true}
-function setSaveEnabled(on){['btn-save','btn-save-bar','btn-save-top'].forEach(function(id){var b=$(id);if(b)b.disabled=!on})}
-loadAll().then(function(){LOADED=true;setSaveEnabled(true);commitList()}).catch(function(e){LOADED=false;setSaveEnabled(false);Msg('载入失败，已禁用保存：'+e.message,false)});
+function enableSave(){setSaveEnabled(true);LOADED=true;setState('已载入线上数据');window.__adminMainDirty=false;window.__timesTouched=false;window.__vfTouched=false}
+function setSaveEnabled(on){window.dispatchEvent(new CustomEvent('xc-loaded',{detail:!!on}));['btn-save','btn-save-bar','btn-save-top'].forEach(function(id){var b=$(id);if(b)b.disabled=!on})}
+loadAll().then(function(){LOADED=true;setSaveEnabled(true);setState('已载入线上数据');commitList()}).catch(function(e){LOADED=false;setSaveEnabled(false);setState('载入失败，请在发布日志中重新载入');Msg('载入失败，已禁用保存：'+e.message,false)});
 
 /* ===== 资料自助录入（多板块） ===== */
 (function(){
@@ -1293,7 +1484,7 @@ function daRender(){renderTabs();var b=BOARDS[state.cur];$d('da-note').textConte
     if(rows.length>=boardLimit(BOARDS[state.cur])){topToast(limitMsg(BOARDS[state.cur]),false,true);return}var max=0;rows.forEach(function(x){var n=parseInt(x.issue,10);if(n>max)max=n});var r=blankRow();r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(BOARDS[state.cur].id,r.issue);daRender();highlightTop()}
   function copyPrev(){var b=BOARDS[state.cur];var rows=rowsNow();if(rows.length>=10){topToast('已满 10 条，请先删除一条再加',false,true);return}if(rows.length>=boardLimit(b)){topToast(limitMsg(b),false,true);return}if(!rows.length)return;var last=rows[rows.length-1];var r={};b.cols.forEach(function(c){r[c.k]=last[c.k]||''});var max=0;rows.forEach(function(x){var n=parseInt(x.issue,10);if(n>max)max=n});r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(b.id,r.issue);daRender();highlightTop()}
   function newIssueRow(){var rows=rowsNow();if(rows.length>=10){topToast('已满 10 条，请先删除一条再加',false,true);return}if(rows.length>=boardLimit(BOARDS[state.cur])){topToast(limitMsg(BOARDS[state.cur]),false,true);return}var max=0;rows.forEach(function(r){var n=parseInt(r.issue,10);if(n>max)max=n});var r=blankRow();r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(BOARDS[state.cur].id,r.issue);daRender()}
-  function saveBoard(){if(window.__boardBusy)return;sortBoard(true);var b=BOARDS[state.cur];if(rowsNow().length>boardLimit(b)){var lm=limitMsg(b);setState('da-state',lm,'da-warn');topToast(lm,false,true);return}if(!token()){setState('da-state','请先在页面顶部保存密钥（PAT）','da-warn');return}window.__boardBusy=true;busySet(['da-save'],true);
+  function saveBoard(){if(window.__boardBusy)return;sortBoard(true);var b=BOARDS[state.cur];if(rowsNow().length>boardLimit(b)){var lm=limitMsg(b);setState('da-state',lm,'da-warn');topToast(lm,false,true);return}if(!token()){setState('da-state','请先在「站点配置」保存发布密钥（PAT）','da-warn');return}window.__boardBusy=true;busySet(['da-save'],true);
     var badRows=rowsNow().filter(function(x){return !parseInt(x.issue,10)}).length;
     var obj=SAVE[b.id](rowsNow(),state.raw[b.id]||{});if(!obj.updated)obj.updated=new Date().toISOString();var bfile=b.file;
     setState('da-state','提交中…（'+b.name+'）','da-ok');
@@ -1326,7 +1517,7 @@ async function saveDrawTimesImpl(){
     out[key]={time:hm,days:days};
   }
   SITE_CFG.drawTimes=out;
-  if(!token()){topToast('请先在页面顶部保存密钥',false,true);return}
+  if(!token()){topToast('请先在「站点配置」保存发布密钥',false,true);return}
   setState('保存开奖时间…');
   saveFile('data/site-config.json',SITE_CFG,'CMS: update draw times').then(function(){
     try{pagesDispatch()}catch(e){}
@@ -1347,7 +1538,7 @@ if($('maint-toggle'))$('maint-toggle').addEventListener('click',async function()
 if(document.getElementById('btn-save-times'))document.getElementById('btn-save-times').addEventListener('click',function(){if(window.__timesBusy)return;window.__timesBusy=true;busySet(['btn-save-times'],true);Promise.resolve(saveDrawTimesImpl()).finally(function(){busySet(['btn-save-times'],false);window.__timesBusy=false})});
 
 async function saveMaintenanceNow(nextEnabled,nextCode){
-  if(!token()){topToast('请先在页面顶部保存密钥',false,true);return false}
+  if(!token()){topToast('请先在「站点配置」保存发布密钥',false,true);return false}
   var c=null;try{c=await loadJSON('data/site-config.json')}catch(e){}
   var base=(c&&c.drawTimes)?c:SITE_CFG;
   base.maintenance={enabled:!!nextEnabled,code:String(nextCode||($('maint-code')&&$('maint-code').value)||'').trim(),hint:String(($('maint-hint')&&$('maint-hint').value)||'').trim()};
@@ -1372,7 +1563,7 @@ async function __adminCheck(manual){
     var txt=await __fetchSelf();var h=__fp(txt);
     if(!__adminVer.base){__adminVer.base=h;if(manual)topToast('已记录当前版本（'+h+'）',true,false);return 'baseline'}
     if(h!==__adminVer.base){
-      if(__adminVer.dirty){__showUpdateBar();if(!__adminVer.notified){__adminVer.notified=true;topToast('后台已更新：有未保存输入，已提示，不会自动刷新',false,true)}return 'dirty'}
+      if(__adminVer.dirty||window.__adminMainDirty){__showUpdateBar();if(!__adminVer.notified){__adminVer.notified=true;topToast('后台已更新：有未保存输入，已提示，不会自动刷新',false,true)}return 'dirty'}
       topToast('后台已更新，正在刷新…',true,false);await new Promise(function(r){setTimeout(r,700)});location.reload();return 'reload'
     }else if(manual){topToast('已是最新版本（'+h+'）',true,false)}
     return 'same'
@@ -1479,14 +1670,14 @@ setTimeout(loadRevealConfig,2500);
   function bind(){var L=document.getElementById('cbw-load');if(!L)return;patState();L.onclick=loadOwn;document.getElementById('cbw-save').onclick=saveOwn;document.getElementById('cbw-add-row').onclick=function(){var s=current();if(!s){alert('请先在板块列表点「编辑」');return}s.rows=s.rows||[];s.rows.push({issue:'',list:[],special:null,result:''});renderRows()};document.getElementById('cbw-del-sec').onclick=function(){var s=current();if(!s||!confirm('删除板块「'+(s.title||s.id)+'」？'))return;OWN.sections=secs().filter(function(x){return x.id!==s.id});renderEditor();document.getElementById('cbw-edit-fields').style.display='none';st('已从内存删除；点保存生效')};document.getElementById('cbw-add-sec').onclick=function(){var id=document.getElementById('cbw-new-id').value.trim(),title=document.getElementById('cbw-new-title').value.trim(),type=document.getElementById('cbw-new-type').value.trim()||'six';if(!/^[a-z0-9-]+$/.test(id)){st('板块 id 只能用小写字母/数字/-',true);return}if(secs().some(function(x){return x.id===id})){st('板块 id 已存在',true);return}OWN.sections.push({id:id,title:title||id,type:type,note:'',rows:[]});renderEditor();selectSec(id);st('已新增板块；点保存生效')}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
 })();
-</script></script>
+</script>
 <script>
 (function(){
   function ready(){
     var tabs=[].slice.call(document.querySelectorAll('#admin-cats button'));if(!tabs.length)return;
     var panels=[].slice.call(document.querySelectorAll('.panel'));
     function catOf(p){
-      if(!p) return '';
+      if(!p) return '';if(p.dataset.area)return p.dataset.area;
       if(p.id==='cbw-panel')return 'cbw';
        if(p.id==='lottery-panel')return 'lottery';
       var s=(p.querySelector('summary')||{}).textContent||'';
@@ -1498,7 +1689,7 @@ setTimeout(loadRevealConfig,2500);
       return 'config';
     }
     panels.forEach(function(p){p.setAttribute('data-cat',catOf(p));p.hidden=true;var d=p.querySelector('details');if(d)d.open=false});
-    function activate(cat){tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cat')===cat)});panels.forEach(function(p){var ok=p.getAttribute('data-cat')===cat;p.hidden=!ok;if(ok){var d=p.querySelector('details');if(d)d.open=true}});window.__adminCat=cat;document.body.setAttribute('data-admin-cat',cat)}
+    function activate(cat){tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cat')===cat)});panels.forEach(function(p){var ok=p.getAttribute('data-cat')===cat;p.hidden=!ok;if(ok && !p.dataset.area){var d=p.querySelector('details');if(d&&!p.dataset.seen){d.open=cat!=='entry';p.dataset.seen='1'}}});window.__adminCat=cat;document.body.setAttribute('data-admin-cat',cat);window.dispatchEvent(new CustomEvent('xc-section',{detail:cat}))}
     tabs.forEach(function(b){b.onclick=function(){activate(b.getAttribute('data-cat'));if(b.getAttribute('data-cat')==='lottery'&&window.__lotteryLoadAll)window.__lotteryLoadAll()}});activate('entry');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
@@ -1666,7 +1857,7 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
   document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-lot-pattern')){var gid=t.getAttribute('data-lot-pattern');var box=t.parentNode.querySelector('.lot-killbox');if(box)box.style.display=(t.value==='random'?'none':'inline-flex');PATTERN_DIRTY[gid]={pattern:t.value,rate:Number((t.parentNode.querySelector('[data-lot-kill-rate]')||{}).value||0.85),max:Number((t.parentNode.querySelector('[data-lot-kill-max]')||{}).value||5000)};try{localStorage.setItem('lotPattern:'+gid,t.value)}catch(x){}}if(t&&t.getAttribute&&(t.getAttribute('data-lot-kill-rate')||t.getAttribute('data-lot-kill-max'))){var pg=t.closest('.lot-game').querySelector('[data-lot-pattern]').getAttribute('data-lot-pattern');PATTERN_DIRTY[pg]={pattern:t.closest('.lot-game').querySelector('[data-lot-pattern]').value,rate:Number(t.closest('.lot-game').querySelector('[data-lot-kill-rate]').value||0.85),max:Number(t.closest('.lot-game').querySelector('[data-lot-kill-max]').value||5000)};}if(t&&t.getAttribute&&t.getAttribute('data-lot-diff')){DIFF_DIRTY[t.getAttribute('data-lot-diff')]=t.value;try{localStorage.setItem('lotDiff:'+t.getAttribute('data-lot-diff'),t.value)}catch(x){}}if(t&&t.getAttribute&&t.getAttribute('data-odds-path')){ODDS_DIRTY[t.getAttribute('data-odds-path')]=t.value;}
     if(t&&/^(lot-win-start|lot-win-end|lot-win-on)$/.test(t.id))TIME_DIRTY=true;});
   window.__adminMainDirty=false;
-  function markMainDirty(e){var t=e.target;if(!t||!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(t.closest&&t.closest('#lottery-panel'))return;window.__adminMainDirty=true;}
+  function markMainDirty(e){var t=e.target;if(!t||t.id==='jump'||!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(t.closest&&t.closest('#lottery-panel,#cbw-panel,#token-panel,#login-panel,#panel-reveal,#panel-data'))return;window.__adminMainDirty=true;}
   document.addEventListener('input',markMainDirty,true);document.addEventListener('change',markMainDirty,true);
   async function appendAdminLog(entry){
     try{var tk=token();if(!tk)return;var repo='BYD666-WQ/xingchen-caixun',path='data/admin-log.jsonl';
@@ -1701,4 +1892,87 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
   loadAll();
 })();
 </script>
-</body></html>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const nav=Array.from(document.querySelectorAll('#admin-cats button'));
+const titles={'entry':'开奖录入','main':'主站资料','cbw':'彩霸王资料','config':'站点配置','logs':'发布日志','lottery':'彩票大厅'};
+const topLevel=()=>document.body.dataset.adminCat||'entry';
+const ts=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hourCycle:'h23',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+function clock(){el('beijing').textContent='北京时间  '+ts.format(new Date())}
+clock();setInterval(()=>{clock();if(loaded)paint()},30000);
+let loaded=null,edited=false;
+function paint(){
+  const flag=(id,ok)=>{el(id).className=ok?'good':'attention';el(id).textContent=ok?'已保存':'去设置'};
+  flag('github-check',!!token());flag('api-check',!!(localStorage.getItem('lottery-admin-key')||'').trim());
+  el('data-check').textContent=loaded===null?'载入中':loaded?'已载入':'载入失败';
+  el('data-check').className=loaded===null?'':loaded?'good':'attention';
+  el('save-light').className=loaded===false?'error':edited?'pending':loaded?'ready':'';
+  const issue=el('g-issue').value.trim();
+  el('period').textContent=issue||'—';
+  if(!loaded){el('when').textContent=loaded===null?'正在读取公布时间…':'数据未载入，请到发布日志重试';return}
+  const chosen=el('g-visiblefrom').value;
+  const custom=window.__vfTouched&&chosen;
+  const dt=custom?new Date(chosen):issueDrawAt(issue);
+  const changed=issue!==String(autoIssueInfo().issue)||custom;
+  el('period-label').textContent='新港 · '+(changed?'手动设置':'当前录入');
+  el('when').textContent=(el('auto-publish-now').checked?'已勾选立即公布，请核对排期':(!Number.isFinite(+dt)?'请核对公布时间':Date.now()>=dt.getTime()?'原定时间已过，请核对排期':'预计公布  '+ts.format(dt)+'  ·  北京时间'));
+  const h=el('g-hh-newhk').value,m=el('g-mm-newhk').value;
+  el('timing').textContent=h&&m?'新港  '+h.padStart(2,'0')+':'+m.padStart(2,'0'):'';
+}
+function section(cat){
+  el('current').textContent=titles[cat]; el('heading').textContent=titles[cat];
+  for (const b of nav){if(b.dataset.cat===cat)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  window.scrollTo(0,0);paint();
+}
+function dirty(){
+  edited=true;paint();
+  if(loaded&&!window.__saveBusy)el('save-state').textContent='有未保存的改动';
+}
+window.addEventListener('xc-loaded',e=>{loaded=e.detail;edited=false;paint()});
+window.addEventListener('xc-edit',dirty);
+window.addEventListener('xc-section',e=>section(e.detail));
+document.addEventListener('input',e=>{
+ if(e.target.closest('#ticket,#entry-main')||e.target.matches('#p-note,#p-oe,#p-zs,#zl-bulk,#c-brand,#c-banner,#c-slogan,#c-notice,#c-disclaimer,#maint-hint'))dirty();
+ else if(e.target.id==='token')paint();
+});
+document.addEventListener('change',e=>{if(e.target.closest('#entry-main'))dirty()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.jump){
+   const cat=b.dataset.jump;
+   nav.find(t=>t.dataset.cat===cat).click();
+   const field=el(cat==='config'?'token':'lot-admin-key');
+   field.closest('details').open=true;field.focus();field.scrollIntoView({block:'center'});
+ }
+ if(['btn-token-save','btn-clear','lot-admin-key-save'].includes(b.id))paint();
+});
+new MutationObserver(()=>{paint()}).observe(el('token-state'),{childList:true,subtree:true});
+new MutationObserver(()=>{if(/已载入线上数据|已保存并核对|配置已保存/.test(el('save-state').textContent))edited=false;paint()}).observe(el('save-state'),{childList:true,subtree:true});
+window.addEventListener('storage',paint);
+window.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.panel>details>summary').forEach(s=>{
+  s.textContent=s.textContent.replace(/^[①②③④⑤⑥⑦⑧⑨🔑🎨🔐🎯\s]+/u,'').replace('密钥（只需保存一次）','发布密钥').replace('彩票大厅 · 自建后端','彩票大厅管理');
+ });
+ document.querySelectorAll('label').forEach(l=>{
+  const f=l.nextElementSibling;if(!l.htmlFor&&!l.querySelector('input,select')&&f&&f.id&&f.matches('input,textarea,select'))l.htmlFor=f.id;
+ });
+ const up=document.createElement('button');up.type='button';up.id='back-top';up.title='返回顶部';up.setAttribute('aria-label','返回顶部');up.hidden=true;up.textContent='↑';document.body.append(up);
+ up.onclick=()=>{window.scrollTo(0,0);nav.find(b=>b.dataset.cat===topLevel()).focus({preventScroll:true})};
+ window.addEventListener('scroll',()=>{up.hidden=window.scrollY<420},{passive:true});
+ const box=document.querySelector('#lottery-panel .body');
+ const menu=document.createElement('select');menu.id='jump';menu.setAttribute('aria-label','快速前往大厅栏目');menu.add(new Option('快速前往大厅栏目…',''));
+ const sections=Array.from(box.querySelectorAll('h3'));
+ sections.forEach((item,i)=>{menu.add(new Option(item.firstChild.textContent.trim(),i))});
+ menu.onchange=()=>{if(menu.value==='')return;const target=sections[+menu.value];target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});menu.value=''};
+ box.prepend(menu);
+ el('help').onclick=()=>el('manual').showModal();
+ el('dismiss').onclick=()=>el('manual').close();
+ el('manual').onclick=e=>{if(e.target===el('manual')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
+ if(el('save-state').textContent==='已载入线上数据')loaded=true;
+ section(topLevel());
+});
+})();
+
+</script></body></html>
