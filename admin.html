@@ -238,7 +238,7 @@ header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;
 .vtop,.vhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .vtop>span{font-size:11px;padding:2px 8px;color:#285d58;background:#ebf6f3;border-radius:6px}
 .vtop button{margin-left:auto}
-#v-note,#v-rescue p,#v-tip,.vcard p{font-size:13px;line-height:1.7;color:#506d6b;margin:9px 0 0;overflow-wrap:anywhere}
+#v-note,#v-rescue p,.vcard p{font-size:13px;line-height:1.7;color:#506d6b;margin:9px 0 0;overflow-wrap:anywhere}
 #v-note[data-warn="yes"],.vcard .vwarning{border-radius:10px;background:#fff4df;color:#864408;padding:9px 12px}
 #v-jobs{max-height:482px;overflow:auto;margin:2px 0}
 .vcard{border-top:1px solid #e3ece9;padding:15px 1px;margin-top:9px}
@@ -251,10 +251,7 @@ header{position:fixed;inset:0 auto 0 0;width:var(--rail);padding:30px 17px 20px;
 .vsteps .reached{border-color:#0b826b;color:#14604f}
 #v-rescue{font-size:13px;color:#41645e;margin-top:12px}
 #v-rescue input{width:145px}
-#v-dialog{margin:auto;width:min(730px,95vw);border:0;border-radius:18px;padding:20px;max-height:94dvh;color:var(--ink)}
-#v-dialog::backdrop{background:#08272599}
-#v-player{display:block;width:100%;max-height:70vh;margin:14px 0 0;border-radius:12px;background:#142927}
-@media(max-width:650px){#video-studio{padding:16px 14px}#video-studio h2{font-size:15px;gap:6px}.vtop{gap:6px}.vtop>span{font-size:10px;padding:2px 5px}#v-refresh{padding:0 8px;font-size:12px}.vhead{gap:6px}.vhead small{width:100%;order:3}.vsteps span{font-size:11px}#v-dialog{padding:12px}}
+@media(max-width:650px){#video-studio{padding:16px 14px}#video-studio h2{font-size:15px;gap:6px}.vtop{gap:6px}.vtop>span{font-size:10px;padding:2px 5px}#v-refresh{padding:0 8px;font-size:12px}.vhead{gap:6px}.vhead small{width:100%;order:3}.vsteps span{font-size:11px}}
 #v-short{color:#075c50;background:#ebf7f3;font-size:12px;min-height:36px;padding:6px 10px;line-height:1.4;max-width:128px}
 #v-short[data-warn=yes]{background:#fff0dd;color:#91421b}
 body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!important}
@@ -285,6 +282,20 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 #v-route[data-line="-1"]:before{background:#c67514}
 #v-detect{background:transparent;color:#087569;min-height:34px;box-shadow:none;padding:4px 6px;font-size:13px}
 #v-network+#v-note{margin-top:2px}
+#v-jobs{max-height:min(85dvh,800px);overscroll-behavior:auto}
+#v-jobs:has(>.vcard:only-child){max-height:none;overflow:visible}
+.v-film{width:100%;position:relative;isolation:isolate;aspect-ratio:20/13;background:radial-gradient(ellipse at 23% 0,#155850,#092c30 60%,#071d20);border-radius:12px;overflow:hidden;margin:12px 0 0}
+.v-film :is(canvas,video,button){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.v-film .v-playback{visibility:hidden}
+.v-film.playing .v-playback{visibility:visible;background:#000}
+.v-film.playing .v-cover,.v-film [hidden]{display:none!important}
+.vcard .v-film .v-start{margin:0;padding:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 53%,rgba(1,12,16,.58));color:white;cursor:pointer;box-shadow:none;transform:none}
+.v-film .v-start:focus-visible{outline:3px solid #88e9d8;outline-offset:-4px}
+.v-triangle{display:grid;place-items:center;width:clamp(50px,14%,66px);aspect-ratio:1;border-radius:50%;box-shadow:0 3px 19px #0004;background:rgba(3,25,30,.78);border:1px solid #fffc}
+.v-triangle:after{content:"";margin-left:4px;border:10px solid transparent;border-left:16px solid #fff;border-right:0}
+.waiting .v-triangle:after{border:0;background:#fff;width:14px;height:14px;border-radius:2px;margin:0}
+.v-caption{position:absolute;bottom:11px;left:14px;font-size:12px;font-weight:500;letter-spacing:.3px;text-shadow:0 1px 3px #000}
+.vcard .v-play-tip{font-size:12px}
 </style></head><body>
 <div id="xc-toast"><span id="xc-toast-t"></span><button class="x" id="xc-toast-x">×</button></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#93e4c2"/><g fill="#104d4c"><path d="M20 32V19C12 19 8 15 8 10c8-1 12 3 12 8 0-5 4-9 12-8 0 5-4 9-10 10v12Z"/><path d="M20 27Q10 29 8 20q9-1 12 7m1 1q0-9 11-9-1 9-11 9"/></g></svg><div>新港摇钱树<small>内容管理中心</small></div></div><span id="who"></span>
@@ -444,7 +455,6 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
  <div id="v-network"><span id="v-route" role="status">视频线路未检测</span><button id="v-detect" type="button">检测线路</button></div>
  <div id="v-note" role="status" aria-live="polite">正在检查视频服务…</div>
  <div id="v-jobs"></div>
- <dialog id="v-dialog"><div class="vtop"><h2 id="v-title">预录讲解</h2><button type="button" id="v-close" class="gray">关闭</button></div><video id="v-player" playsinline controls preload="metadata"></video><p id="v-tip" role="status"></p></dialog>
 </section>
 <aside id="checks"><h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>录入核对</h2>
 <div class="check"><span>线上数据</span><b id="data-check">载入中</b></div>
@@ -579,7 +589,7 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 <dialog id="manual"><button id="dismiss" type="button" aria-label="关闭"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>使用指南</h2>
 <h3>首次使用</h3><p>先在「站点配置」保存发布密钥，再到「彩票大厅」保存管理员密钥。密钥只保存在当前浏览器，请勿在公用设备上保存。</p>
 <h3>日常录入</h3><p>核对期号与公布时间，按顺序录入 6 个正码和 1 个特别号。预览无误后点击底部「保存并发布」，等待后台回执。</p>
-<h3>视频制作</h3><p>视频测试与正式号码录入分开。单独填入测试期号和七个号码，点击「生成测试视频」。保存正式号码不会派单。聊天室接收后还需等 GPT 确认。制作中断可单独重试，不要重复保存号码。成片仅供后台预览，任务和成片保留 14 天。</p><h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
+<h3>视频制作</h3><p>视频测试与正式号码录入分开。单独填入测试期号和七个号码，点击「生成测试视频」。保存正式号码不会派单。送达 GPT 后等待上传，点击画面即可在任务内播放。制作中断可单独重试，不要重复保存号码。成片仅供后台预览，任务和成片保留 14 天。</p><h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
 <h3>查找记录</h3><p>在「开奖录入」展开历史开奖。在「发布日志」查看最近提交或重新载入数据，重新载入会替换当前输入。</p></dialog>
 <script>
 var WORKER_BASE = ''; // 例：https://xingchen-cms.xxx.workers.dev（部署 Worker 后填这里）
@@ -2046,10 +2056,10 @@ window.addEventListener('DOMContentLoaded',()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const key=()=>(localStorage.getItem('lottery-admin-key')||'').trim();
-const names={pending:'等待派单',queued:'已发往聊天室',uncertain:'等待送达确认',making:'GPT 已接单',uploading:'正在上传',ready:'已上传',failed:'制作未完成',expired:'已过公布时间',superseded:'已被新版本替换'};
+const names={pending:'等待派单',queued:'已发往聊天室',uncertain:'等待送达确认',making:'已送达 GPT',uploading:'正在上传',ready:'已上传',failed:'制作未完成',expired:'已过公布时间',superseded:'已被新版本替换'};
 const reasons={bad_trial:'请填写测试期号和 7 个不同的号码。',bad_op:'当前服务器尚未启用独立测试，请稍后刷新。',bad_issue:'请核对测试期号。',key_required:'请先在彩票大厅保存管理员密钥。',origin:'当前后台地址尚未获准访问。',key_rejected:'管理员密钥未通过，请在彩票大厅重新核对。',schedule_offline:'服务器暂时无法核对管理员权限。',not_pending:'未查到唯一的待公布记录，请检查期号或排期。',expired:'已过公布时间，未再派单。',changed:'排期或号码已经改变，请核对新版本。',already_started:'任务状态已更新，请刷新进度。',retry_limit:'已达到重试上限，请检查制作电脑。',storage:'视频空间不足。',queue_full:'制作队列暂满。',bad_schedule:'排期记录不完整，请核对。',too_many_attempts:'请求过于频繁，请稍后重试。',not_ready:'该版本不可播放，请刷新任务。',busy:'服务器繁忙，请稍后重试。',video_service:'视频服务暂不可用。',not_found:'未找到该任务。'};
 const fail={render:'制作工具执行失败',source:'本地成片文件不可读',upload:'上传失败',network:'制作电脑网络中断',storage:'服务器空间不足',format:'视频格式、大小或校验未通过'};
-let version=0,refreshing=false,dispatching=false,playerURL='',download,lastCard='',latest='',jobs=[],selected='',lastKey=key();
+let version=0,refreshing=false,dispatching=false,lastCard='',jobs=[],selected='',lastKey=key();
 const jump=$('v-short')
 jump.onclick=()=>{$('video-studio').scrollIntoView({block:'center'});$('v-refresh').focus({preventScroll:true})}
 function badge(s,w=false){jump.hidden=!s;jump.dataset.warn=w?'yes':'no';jump.textContent=s?'视频 · '+s:''}
@@ -2126,34 +2136,121 @@ async function api(op,params={},signal){
    throw Error(noRoute)
   }
   mark(i)
-  if(op==='watch'&&r.ok&&r.headers.get('content-type')?.startsWith('video/mp4'))return r
+  if((op==='watch'||op==='cover')&&r.ok&&r.headers.get('content-type')?.startsWith('video/mp4'))return r
   if(r.status===404)throw Error('视频接口未启用或地址已变更（404）。')
   const v=await r.json().catch(()=>({}))
   if(!r.ok||v.ok!==true)throw Error(reasons[v.error]||'视频服务响应异常，请稍后核对。')
   return v
  }
 }
-function clearPlayer(){
- download?.abort();download=null;
- const v=$('v-player');v.pause();v.removeAttribute('src');v.load();
- if(playerURL)URL.revokeObjectURL(playerURL);playerURL='';latest=''
+const players=new Map()
+let activePlayer=null
+const near=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  near.unobserve(e.target);e.target.preview?.()
+ }
+},{rootMargin:'80px'}):null
+function prune(valid){
+ for(const [id,p] of players)if(!valid.has(id)){
+  p.remove();players.delete(id)
+ }
 }
-$('v-close').onclick=()=>$('v-dialog').close()
-$('v-dialog').onclose=clearPlayer
-async function watch(j){
- clearPlayer();const ac=new AbortController();download=ac;latest=j.id;
- $('v-title').textContent='测试第 '+j.issue+' 期 · 预录讲解';$('v-tip').textContent='正在载入私有预览…';$('v-dialog').showModal()
- try{
-  const r=await api('watch',{id:j.id,issue:j.issue},ac.signal),reader=r.body.getReader(),chunks=[];ac.signal.addEventListener("abort",()=>reader.cancel().catch(()=>{}),{once:true})
-  let n=0
-  for(;;){const {done,value}=await reader.read();if(done)break;if(ac.signal.aborted)return;n+=value.length;chunks.push(value);$('v-tip').textContent='视频载入 '+Math.min(100,Math.floor(n*100/j.size))+'%'}
-  if(ac.signal.aborted)return
-  if(n!==j.size)throw Error('视频未完整载入，请重新打开。')
-  playerURL=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))
-  $('v-player').src=playerURL;$('v-tip').textContent='仅供后台核对 · 未发布至前台'
- }catch(e){if(!ac.signal.aborted)$('v-tip').textContent='预览失败。'+(e.message||'请检查网络后重试。')}
+function clearVideos(){prune(new Set());$('v-jobs').replaceChildren()}
+function mount(card,j){
+ const box=el(card,'div','','v-film')
+ const canvas=el(box,'canvas','','v-cover')
+ canvas.hidden=true;canvas.setAttribute('aria-hidden','true')
+ const video=el(box,'video','','v-playback')
+ video.playsInline=true;video.setAttribute('playsinline','');video.preload='none'
+ video.setAttribute('aria-label','测试第 '+j.issue+' 期视频')
+ const start=el(box,'button','','v-start');start.type='button'
+ start.setAttribute('aria-label','播放第 '+j.issue+' 期视频')
+ const icon=el(start,'span','','v-triangle')
+ const label=el(start,'span','第 '+j.issue+' 期 · 私有预览','v-caption')
+ const help=el(card,'p','','v-play-tip');help.hidden=true;help.setAttribute('role','status')
+ let blob='',loading=null,stopCover,removed=false
+ function release(){
+  if(activePlayer===state)activePlayer=null
+  loading?.abort();loading=null;video.onerror=null
+  video.pause();video.removeAttribute('src');video.load()
+  if(blob)URL.revokeObjectURL(blob);blob=''
+  video.controls=false;box.classList.remove('playing','waiting')
+  start.hidden=false;start.disabled=false;label.textContent='第 '+j.issue+' 期 · 私有预览'
+  help.hidden=true
+ }
+ const state={card,video,release,remove(){
+   removed=true;near?.unobserve(box);stopCover?.();release();card.remove()
+ }}
+ players.set(j.id,state)
+ box.preview=async()=>{
+  if(removed||loading||blob)return
+  const ac=new AbortController(),tmp=document.createElement('video')
+  tmp.muted=true;tmp.playsInline=true;tmp.preload='auto'
+  let url=''
+  const timer=setTimeout(()=>stopCover?.(),18000)
+  stopCover=()=>{
+   clearTimeout(timer);ac.abort();tmp.onloadeddata=tmp.onerror=null
+   tmp.removeAttribute('src');tmp.load();if(url)URL.revokeObjectURL(url);stopCover=null
+  }
+  try{
+   const res=await api('cover',{id:j.id},ac.signal)
+   const b=await res.blob()
+   if(ac.signal.aborted)return
+   tmp.onloadeddata=()=>{
+    try{
+     if(tmp.videoWidth&&tmp.videoHeight){
+      canvas.width=Math.min(640,tmp.videoWidth);canvas.height=Math.min(720,Math.round(canvas.width*tmp.videoHeight/tmp.videoWidth))
+      canvas.getContext('2d').drawImage(tmp,0,0,canvas.width,canvas.height)
+      canvas.hidden=false
+     }
+    }finally{stopCover?.()}
+   }
+   tmp.onerror=()=>stopCover?.()
+   tmp.src=url=URL.createObjectURL(b)
+  }catch{stopCover?.()}
+ }
+ if(near)near.observe(box)
+ function fail(reason){release();help.textContent=reason+' 请点画面重试。';help.hidden=false}
+ start.onclick=async()=>{
+  if(loading){release();return}
+  if(removed)return
+  if(activePlayer)activePlayer.release()
+  stopCover?.();activePlayer=state
+  help.hidden=true;box.classList.add('waiting')
+  label.textContent='载入中 · 点击取消'
+  const ac=new AbortController();loading=ac
+  let timer=setTimeout(()=>{if(loading===ac)fail('载入超时。')},35000)
+  try{
+   const res=await api('watch',{id:j.id,issue:j.issue},ac.signal)
+   const reader=res.body.getReader(),chunks=[]
+   ac.signal.addEventListener('abort',()=>reader.cancel().catch(()=>{}),{once:true})
+   let n=0
+   for(;;){
+    const {done,value}=await reader.read()
+    if(ac.signal.aborted||removed)return
+    if(done)break
+    clearTimeout(timer)
+    timer=setTimeout(()=>{if(loading===ac)fail('载入中断。')},35000)
+    n+=value.length;chunks.push(value)
+    label.textContent='已载入 '+Math.min(100,Math.floor(100*n/j.size))+'% · 点击取消'
+   }
+   if(n!==j.size)throw Error('视频未完整载入。')
+   loading=null;start.hidden=true;box.classList.remove('waiting');box.classList.add('playing')
+   video.onerror=()=>fail('无法播放此视频，请检查格式。')
+   video.controls=true;video.src=blob=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))
+   try{await video.play()}catch(e){
+    if(activePlayer===state&&blob&&video.paused){help.textContent='请点播放器内的播放键。';help.hidden=false}
+   }
+  }catch(e){if(!ac.signal.aborted)fail(e.message||'视频载入失败。')}
+  finally{clearTimeout(timer)}
+ }
+
+ video.onplay=()=>{help.hidden=true}
 }
-$('v-player').onerror=()=>{if(playerURL)$('v-tip').textContent='当前浏览器无法播放，请核对 MP4 编码或切换浏览器。'}
+window.addEventListener('xc-section',e=>{if(e.detail!=='entry')activePlayer?.video.pause()})
+window.addEventListener('storage',e=>{if(!e.key||e.key==='lottery-admin-key')refresh()})
+window.addEventListener('pagehide',clearVideos)
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 function notice(j,now,link){
  const age=now-j.sentAt,idle=now-j.updated;
  if(j.state==='ready')return ['上传完成，可在后台预览。',false]
@@ -2161,39 +2258,45 @@ function notice(j,now,link){
  if(j.state==='expired')return ['到点仍未确认接单，已停止派单。',true]
  if(j.state==='superseded')return ['已停用旧版，不再接收上传。',false]
  if(j.state==='uploading')return idle>150?['上传进度超过 150 秒未更新，请检查 LMX666 网络、磁盘或上传脚本。',true]:['已收到 '+Math.floor(100*j.received/j.size)+'% 的视频。',false]
- if(j.state==='making'&&idle>1200)return ['已接单超过 20 分钟，尚未开始上传。请检查制作进程、电脑休眠或网络。',true]
+ if(j.state==='making'&&idle>1200)return ['已送达超过 20 分钟，尚未开始上传。请检查制作进程、电脑休眠或网络。',true]
  if(j.state==='uncertain')return ['聊天室未返回可靠回执，服务器会用同一任务编号重试。无需重存号码。',true]
  if(j.state==='pending'&&age>55)return ['任务已登记，派单服务尚未响应。请检查云端网关或聊天室。',true]
  if(link?.error||(!link?.idle&&link?.at&&now-link.at>90))return ['聊天室状态同步中断，暂时无法判断电脑是否在线。',true]
  if(link?.online===false)return ['GPT 当前不在线，请检查 LMX666 的网络、休眠及本地会话。',true]
- if(j.state==='queued'&&age>120)return ['聊天室已接收，GPT 超过两分钟未确认。电脑可能休眠、断网，或会话正忙。请先核对再重试。',true]
- return [j.state==='making'?'GPT 已通过 LMX666 确认，等待成片。':j.state==='queued'?'聊天室已接收，等待 GPT 在制作电脑上确认。':'任务已登记，等待聊天室回执。',false]
+ if(j.state==='queued'&&age>120)return ['聊天室已接收，超过两分钟未能确认送达 GPT。请检查电脑连接或 GPT 会话，核对后再重试。',true]
+ return [j.state==='making'?'GPT 会话已收到消息，等待成片。':j.state==='queued'?'聊天室已接收，等待 GPT 会话的送达回执。':'任务已登记，等待聊天室回执。',false]
 }
 function render(data){
  const list=$('v-jobs'),pos=list.scrollTop,now=data.now;
  jobs=data.jobs;
  if(data.selected)selected=data.selected
  if(selected)jobs.sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
- if(latest&&!jobs.some(j=>j.id===latest&&j.state==='ready'))$('v-dialog').close()
- list.replaceChildren()
+ prune(new Set(jobs.filter(j=>j.state==='ready').map(j=>j.id)))
+ for(const c of Array.from(list.children))if(!c.dataset.film)c.remove()
  if(jobs.length===0)badge('');if(jobs.length===0)show('视频服务已连接，等待生成测试样片。')
  for(const [i,j] of jobs.entries()){
   const [message,warn]=notice(j,now,data.link)
   if(i===0){
-    show('第 '+j.issue+' 期 · '+message,warn);badge(warn?'待核对':({making:'已接单',uploading:'上传中',ready:'可预览',pending:'登记成功',queued:'等接单'})[j.state]||'进度',warn)
+    show('第 '+j.issue+' 期 · '+message,warn);badge(warn?'待核对':({making:'已送达',uploading:'上传中',ready:'可预览',pending:'登记成功',queued:'待送达'})[j.state]||'进度',warn)
     const identity=[j.id,j.attempt,j.state,warn].join('/');
     if(lastCard&&lastCard!==identity&&(warn||['making','ready','queued'].includes(j.state))&&!window.__saveBusy)topToast('第 '+j.issue+' 期视频 · '+message,!warn,warn)
     lastCard=identity
   }
-  const c=el(list,'div','','vcard'),h=el(c,'div','','vhead')
+  const existing=players.get(j.id)
+  if(existing){
+   if(list.children[i]!==existing.card)list.insertBefore(existing.card,list.children[i]||null)
+   continue
+  }
+  const c=document.createElement('div');c.className='vcard';list.insertBefore(c,list.children[i]||null)
+  const h=el(c,'div','','vhead')
   el(h,'strong','测试第 '+j.issue+' 期');el(h,'small',j.nums.join('  ')+'  ·  '+time(j.created)+' 北京时间')
   el(h,'b',names[j.state]||'待核对')
   const steps=el(c,'div','','vsteps')
   const ix=({pending:1,uncertain:1,queued:2,making:3,uploading:3,ready:4,failed:3})[j.state]||0
-  ;['后台登记','聊天室接收','GPT 接单','上传完成'].forEach((s,k)=>el(steps,'span',s,k<ix?'reached':''))
+  ;['后台登记','聊天室接收','送达 GPT','上传完成'].forEach((s,k)=>el(steps,'span',s,k<ix?'reached':''))
   if(i)el(c,'p',message,warn?'vwarning':'')
-  if(j.started)el(c,'p','接单 '+time(j.started)+(j.finished?' · 完成 '+time(j.finished)+' · '+(j.size/1048576).toFixed(1)+' MB':''))
-  if(j.state==='ready')button(c,'观看视频',()=>watch(j))
+  if(j.started)el(c,'p','送达 '+time(j.started)+(j.finished?' · 完成 '+time(j.finished)+' · '+(j.size/1048576).toFixed(1)+' MB':''))
+  if(j.state==='ready'){c.dataset.film=j.id;mount(c,j)}
   const retry=j.state==='failed'||(['pending','queued','uncertain'].includes(j.state)&&now-j.sentAt>=120)||(j.state==='making'&&now-j.updated>2700)||(j.state==='uploading'&&now-j.updated>900)
   if(retry&&j.attempt<5)button(c,'仅重试制作',()=>{if(confirm('重新派发第 '+j.issue+' 期视频？旧任务将失效，请确认电脑没有继续制作。'))dispatch('retry_trial',{id:j.id,issue:j.issue})})
  }
@@ -2201,12 +2304,12 @@ function render(data){
 }
 async function refresh(){
  const k=key()
- if(lastKey!==k){lastKey=k;selected='';$('v-find').disabled=false;version++;dispatching=false;jobs=[];lastCard='';$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}
+ if(lastKey!==k){lastKey=k;selected='';$('v-find').disabled=false;version++;dispatching=false;jobs=[];lastCard='';clearVideos()}
  if(!k){badge('');show('请先到彩票大厅保存管理员密钥，才能查看视频进度。');return}
  if(refreshing||dispatching)return
  refreshing=true;const v=++version
  try{const r=await api('list');if(v===version&&k===key())render(r)}
- catch(e){if(v===version){if(e.message===reasons.key_rejected){$('v-jobs').replaceChildren();if(latest)$('v-dialog').close()}badge(preferred<0?'连接异常':'待核对',true);show(e.message+(jobs.length?' 下方为上次进度。':''),true)}}
+ catch(e){if(v===version){if(e.message===reasons.key_rejected){clearVideos()}badge(preferred<0?'连接异常':'待核对',true);show(e.message+(jobs.length?' 下方为上次进度。':''),true)}}
  finally{refreshing=false}
 }
 
@@ -2244,7 +2347,7 @@ async function dispatch(op,p){
   const r=await api(op,p)
   if(v!==version||key()!==k)return
   lastCard='';render(r);$('v-jobs').scrollTop=0
-  topToast('已核对测试任务，请查看 GPT 接单状态。',true,false)
+  topToast('已核对测试任务，请查看 送达 GPT状态。',true,false)
  }catch(e){if(v===version){
   badge('待核对',true);error('测试任务未确认。'+e.message+' 请先刷新进度，再决定是否重新提交。')
   show('未收到本次测试回执，正式排期未改动。',true)
