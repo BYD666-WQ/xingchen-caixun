@@ -1002,15 +1002,61 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
     if(window.__xcDrawsReady)run();else{var _n=0,_iv=setInterval(function(){if(window.__xcDrawsReady||++_n>30){clearInterval(_iv);run()}},100)}
   }).catch(function(e){});
 })();
-</script><script>
+</script><script id="xc-published-boards">
+(function(){
+  if(!/^(?:www\.)?789012\.com$/i.test(location.hostname))return;
+  // Some local /data files are old snapshots served with status 200.
+  // Use only the published branch for these nine public boards.
+  const keys=['wuxiao','santou','shuangbo','danshuang','liuxiao','qiwei','sisha','pingte','danshuangsixiao'];
+  const sources=[
+    'https://byd666-wq.github.io/xingchen-caixun/',
+    'https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/gh-pages/',
+    'https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@gh-pages/'
+  ];
+  const loading=new Map();
+  async function read(path){
+    // Retry Pages once on a transient network error before switching hosts.
+    for(const [attempt,base] of [sources[0],...sources].entries()){
+      if(attempt===1)await new Promise(resolve=>setTimeout(resolve,250+Math.random()*350));
+      const ctl=new AbortController();
+      const timer=setTimeout(()=>ctl.abort(),attempt===0?6000:3200);
+      try{
+        const res=await fetch(base+path+'?t='+Date.now(),{cache:'no-store',credentials:'omit',signal:ctl.signal});
+        if(!res.ok)continue;
+        const data=await res.json();
+        if(data && Array.isArray(data.rows) && data.rows.every(r=>r && /^\d{1,6}$/.test(String(r.issue))))return data;
+      }catch(e){}finally{clearTimeout(timer)}
+    }
+    return {rows:[],boardUnavailable:true};
+  }
+  window.__xcPublishedBoard=function(path){
+    if(!keys.some(k=>path==='data/'+k+'.json'))return null;
+    if(!loading.has(path))loading.set(path,read(path).finally(()=>loading.delete(path)));
+    return loading.get(path);
+  };
+})();
+</script>
+<script>
 (function(){
   var S=['','https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@main/','https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/main/'];
-  function get(p){var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;try{window.__dataOrder=window.__dataOrder||[];window.__dataOrder.push({try:String(i),path:p})}catch(e){}return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
+  function get(p){
+    if(window.__xcPublishedBoard){
+      var board=window.__xcPublishedBoard(p);
+      if(board)return board;
+    }
+    var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;try{window.__dataOrder=window.__dataOrder||[];window.__dataOrder.push({try:String(i),path:p})}catch(e){}return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
   function place(){var sec=document.getElementById('wuxiao');if(!sec)return;var nm=document.getElementById('nm-final');if(nm&&nm.parentNode){if(nm.nextSibling!==sec)nm.parentNode.insertBefore(sec,nm.nextSibling);return}var nav=document.querySelector('.nav');if(nav&&nav.parentNode&&sec.parentNode!==nav.parentNode)nav.parentNode.insertBefore(sec,nav)}
   function mount(){var sec=document.getElementById('wuxiao');if(!sec){sec=document.createElement('section');sec.className='mini';sec.id='wuxiao';var nm=document.getElementById('nm-final');if(nm&&nm.parentNode){nm.parentNode.insertBefore(sec,nm.nextSibling)}else{var nav=document.querySelector('.nav');if(nav)nav.parentNode.insertBefore(sec,nav)}}return sec}
   get('data/wuxiao.json').then(function(w){
     var run=function(){
-    var rows=(w&&w.rows||[]);if(!rows.length)return;
+    var rows=(w&&w.rows||[]);
+    if(!rows.length){
+      if(window.__xcPublishedBoard){
+        mount().innerHTML='<h5>五肖五码</h5>'+(w.boardUnavailable?'<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>':'');
+        place();
+      }
+      return;
+    }
     var html=rows.map(function(r){
       var sp=window.__xcSpOf?window.__xcSpOf(r):(r.special||{});var wait=!sp.z;
       var hit=!wait&&(r.list||[]).some(function(x){return x.z===sp.z});
@@ -1030,7 +1076,12 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
 </script><script>
 (function(){
   var S=['','https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@main/','https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/main/'];
-  function get(p){var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
+  function get(p){
+    if(window.__xcPublishedBoard){
+      var board=window.__xcPublishedBoard(p);
+      if(board)return board;
+    }
+    var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
   var RED=[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46],BLUE=[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
   function waveOf(n){if(RED.indexOf(n)>=0)return '红';if(BLUE.indexOf(n)>=0)return '蓝';return '绿'}
   function wcls(w){return w==='红'?'w-red':(w==='蓝'?'w-blue':'w-green')}
@@ -1073,6 +1124,10 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
       var res=wait?'':(hit?'中':'错');var resHtml=wait?'':'<span class="lx-res '+(hit?'ok':'no')+'">'+res+'</span>';
       return '<div class="lx-row" data-issue="'+r.issue+'" data-result="'+(wait?'待开':res)+'"><span class="lx-issue">'+r.issue+'期</span><span class="lx-list">'+items+'</span><span class="lx-open">开:'+(wait?'待开':(sp.z+sp.c))+'</span>'+resHtml+'</div>';
     }).join('')+'<div class="lx-slogan">家人们：和我一起六合彩，赚到盆满钵满都在掌握之中，多期连升足以证明一切</div>';
+    if(st && st.boardUnavailable)stHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(sb && sb.boardUnavailable)sbHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(ds && ds.boardUnavailable)dsHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(lx && lx.boardUnavailable)lxHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
     var box=mount();
     box.innerHTML='<section class="xcblk" id="santou">'+stHtml+'</section><section class="xcblk" id="shuangbo">'+sbHtml+'</section><section class="xcblk" id="danshuang">'+dsHtml+'</section><section class="xcblk" id="liuxiao">'+lxHtml+'</section>';
     window.__blocks2={st:stHtml.length,sb:sbHtml.length,ds:dsHtml.length,lx:lxHtml.length};
@@ -1082,7 +1137,12 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
 </script><script>
 (function(){
   var S=['','https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@main/','https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/main/'];
-  function get(p){var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
+  function get(p){
+    if(window.__xcPublishedBoard){
+      var board=window.__xcPublishedBoard(p);
+      if(board)return board;
+    }
+    var i=0;function go(){if(i>=S.length)return Promise.reject(new Error('x'));var u=S[i++]+p+'?t='+Date.now();var AC=(typeof AbortController!=='undefined')?new AbortController():null;var TO=AC?setTimeout(function(){try{AC.abort()}catch(e){}},2500):null;return fetch(u,{cache:'no-store',signal:AC?AC.signal:undefined}).then(function(r){if(TO)clearTimeout(TO);if(!r.ok)throw 0;return r.json()}).catch(function(){if(TO)clearTimeout(TO);return go()})}return go()}
   function place(){var box=document.getElementById('xc-blocks3');if(!box)return;var anchor=document.getElementById('xc-blocks2')||document.getElementById('wuxiao')||document.getElementById('nm-final');var nav=document.querySelector('.nav');if(anchor&&anchor.parentNode){if(anchor.nextSibling!==box)anchor.parentNode.insertBefore(box,anchor.nextSibling);return}if(nav&&nav.parentNode&&box.nextSibling!==nav)nav.parentNode.insertBefore(box,nav)}
   function mount(){var box=document.getElementById('xc-blocks3');if(box)return box;box=document.createElement('div');box.id='xc-blocks3';var a=document.getElementById('xc-blocks2')||document.getElementById('wuxiao')||document.getElementById('nm-final');if(a&&a.parentNode)a.parentNode.insertBefore(box,a.nextSibling);else{var nav=document.querySelector('.nav');if(nav)nav.parentNode.insertBefore(box,nav)}return box}
   Promise.all([get('data/qiwei.json'),get('data/sisha.json'),get('data/pingte.json'),get('data/danshuangsixiao.json'),get('data/manual-draw.json').catch(function(){return {}}),window.treeDrawReady]).then(function(rs){
@@ -1120,6 +1180,10 @@ if(location.hash==='#ds4'){setTimeout(function(){var e=document.getElementById('
       var l2='<span class="ds4-lab">单</span>'+zs(r.dan||[])+'<span class="ds4-lab">双</span>'+zs(r.shuang||[]);
       return '<div class="ds4-row" data-issue="'+r.issue+'" data-result="'+(wait?'待开':res)+'"><div class="l1">'+l1+'</div><div class="ds4-l2">'+l2+'</div></div>';
     }).join('');
+    if(qw && qw.boardUnavailable)qwHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(ss && ss.boardUnavailable)ssHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(pt && pt.boardUnavailable)ptHtml='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
+    if(ds4 && ds4.boardUnavailable)ds4Html='<div role="status" style="padding:12px;text-align:center">资料暂时无法加载，请刷新重试</div>';
     var box=mount();
     box.innerHTML='<section class="xcblk" id="qiwei">'+qwHtml+'</section><section class="xcblk" id="sisha">'+ssHtml+'</section><section class="xcblk" id="pingte">'+ptHtml+'</section><section class="xcblk" id="ds4">'+ds4Html+'</section>';
     window.__blocks3={};
