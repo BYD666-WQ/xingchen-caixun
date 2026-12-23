@@ -296,6 +296,100 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 .waiting .v-triangle:after{border:0;background:#fff;width:14px;height:14px;border-radius:2px;margin:0}
 .v-caption{position:absolute;bottom:11px;left:14px;font-size:12px;font-weight:500;letter-spacing:.3px;text-shadow:0 1px 3px #000}
 .vcard .v-play-tip{font-size:12px}
+</style><style id="da-mobile-css">#panel-data{--dt:#163b39;--ds:#526e6b;--db:#cededb;--dg:#087565;--dl:#ebf7f3;--dp:#f6faf9;--di:#fff;--dr:#ab4036;--dy:#985111}
+#workspace #panel-data .body{padding:14px clamp(12px,2vw,22px) 22px;color:var(--dt)}
+#panel-data :is(.da-source,.da-head,.da-field-title){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#panel-data .da-source{justify-content:space-between;color:var(--ds);font-size:13px;line-height:1.5}
+#workspace #panel-data button{font-size:14px;line-height:1.35;padding:7px 9px;min-height:44px;border-radius:10px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#workspace #panel-data .gray{background:var(--di);color:var(--dt);border:1px solid var(--db);box-shadow:none}
+#workspace #panel-data #da-reload{font-size:13px;color:var(--dg);border:none;background:transparent}
+#workspace #da-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 0 15px;margin:5px 0 15px;gap:7px;border-bottom:1px solid var(--db);overflow:visible;max-height:none;white-space:normal}
+#workspace #panel-data #da-tabs button{position:relative;border:1px solid var(--db);color:var(--dt);background:var(--di);padding:7px 3px;letter-spacing:0;box-shadow:none;font-size:14px;font-weight:600}
+#workspace #panel-data #da-tabs .on{background:var(--dg);color:white;border-color:var(--dg)}
+#workspace #panel-data #da-tabs .bad{border-color:var(--dr);box-shadow:inset 0 -3px var(--dr)}
+#da-tabs .edited:before{content:"";width:7px;height:7px;position:absolute;right:4px;top:4px;background:#f1a13d;border-radius:50%}
+#da-name{font-size:17px;letter-spacing:0;margin:0;font-weight:700;color:var(--dt)}
+#da-count,#da-note,#da-state,.da-none{font-size:13px;color:var(--ds);line-height:1.6;overflow-wrap:anywhere}
+#da-count.edited{color:var(--dy)}
+#da-save{margin-left:auto}
+#panel-data .da-ops{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:8px;margin:12px 0 8px}
+#da-state:not(:empty){margin-top:8px;color:var(--dg)}
+#da-warn,#da-state.da-warn{color:#773813;line-height:1.6}
+#da-tbody{display:grid;gap:13px;margin-top:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#panel-data .da-card{min-width:0;border:1px solid var(--db);border-radius:14px;padding:13px 15px 15px;background:var(--dp);scroll-margin-block:24px 108px}
+#panel-data .da-card:focus-within,#panel-data .da-new{border-color:#209884;box-shadow:0 0 0 2px #13947d18}
+.da-card-top,.da-fields{display:grid;gap:10px;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+.da-card-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px}
+.da-fields{margin-top:10px}
+.da-card-top .da-remove{grid-column:3;grid-row:1}
+#workspace #panel-data .da-remove{margin:0;color:var(--dr);background:transparent;box-shadow:none;font-weight:500;padding:5px}
+.da-field{min-width:0}
+.da-field-title{min-height:25px;margin:0 0 5px}
+#da-table label{color:var(--dt);margin:0;font-size:14px;line-height:1.4;font-weight:600}
+#workspace #panel-data #da-table :is(input,textarea){background:var(--di);border:1px solid var(--db);color:var(--dt);width:100%;min-width:0;max-width:100%;min-height:46px;line-height:1.55;letter-spacing:.3px;font-family:inherit;font-weight:400;font-size:16px;padding:9px 10px;margin:0;display:block;box-sizing:border-box;scroll-margin-block:88px 132px;border-radius:9px}
+#workspace #panel-data #da-table :is(input,textarea):focus{outline:2px solid #23a48e55;border-color:var(--dg)}
+#workspace #panel-data #da-table textarea{resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap;min-height:48px;overflow-y:auto;word-break:normal}
+#da-table :is(.da-wide,.da-field:only-child){grid-column:1/-1}
+#da-table .da-card-top .da-field:nth-last-child(2):first-child{grid-column:1/3}
+.da-meter{font-size:12px;color:var(--ds);margin-right:auto;font-variant-numeric:tabular-nums}
+.da-meter.full{color:var(--dg)}
+.da-meter.bad{color:var(--dr)}
+#workspace #panel-data .da-choose{font-size:13px;min-height:44px;line-height:1.4;padding:5px 14px;background:var(--dl);color:var(--dg);box-shadow:none;border:1px solid var(--db)}
+.da-picker{margin-top:10px}
+.da-slots,.da-signs,.da-controls{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.da-controls{margin-top:12px;grid-template-columns:1fr 92px}
+.da-signs{margin-top:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#workspace #panel-data :is(.da-signs,.da-slots) button{padding:6px 2px;background:var(--di);color:var(--dt);box-shadow:none;border:1px solid var(--db)}
+#workspace #panel-data .da-signs button{font-size:17px}
+#workspace #panel-data .da-picker [aria-pressed=true]{background:var(--dg);border-color:var(--dg);color:white}
+.da-picker-msg{font-size:13px;color:var(--dr)}
+#da-foot{display:none}
+@media(min-width:850px){
+ #da-tbody:not([data-board=pick]) .da-card{display:grid;gap:16px;align-items:start}
+ #da-tbody:not([data-board=pick]) .da-card-top{display:contents}
+ #da-tbody:not([data-board=pick]) .da-card{grid-template-columns:minmax(80px,.55fr) minmax(90px,.65fr) minmax(0,3fr) 52px}
+ #da-tbody:not([data-board=pick]) .da-remove{grid-column:4;align-self:center;margin-top:25px}
+ #da-tbody .da-fields{margin-top:0}
+ #da-tbody[data-board=pick] .da-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #da-tbody[data-board=pick] .da-wide:not([data-field=slogan]){grid-column:auto}
+ #da-table:not(:has([data-board=pick])) .da-card-top .da-field:nth-last-child(2):first-child{grid-column:1/3}
+}
+@media(max-width:849px){
+ #workspace #da-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #da-tabs button:first-child{grid-column:1/-1}
+ #workspace #panel-data #da-save{display:none}
+ #workspace #panel-data .da-card{padding:10px 11px 12px}
+ #workspace #panel-data .da-ops button{padding:7px 3px;font-size:14px}
+ #da-count{margin-left:auto}
+ body.da-editing[data-admin-cat=main] #savebar>:not(#da-foot){display:none!important}
+ body.da-editing[data-admin-cat=main] #da-foot{display:flex;align-items:center;width:100%;flex-wrap:wrap;justify-content:space-between;gap:5px}
+ #da-foot-info{font-size:13px;color:#215c54;font-weight:600;flex:1;overflow-wrap:anywhere}
+ #da-foot-save{min-height:46px;font-size:15px;min-width:124px;padding:7px 13px}
+ body.da-editing #back-top{display:none}
+}
+@media(max-width:380px){
+ .da-signs{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:339px){
+ #workspace #da-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #da-tabs button:first-child{grid-column:auto}
+ #workspace #panel-data .body{padding-inline:10px}
+ #workspace #panel-data .da-ops button{font-size:13px}
+ .da-card-top,.da-fields{gap:7px}
+}
+@media(prefers-color-scheme:dark){
+ #workspace #panel-data{--dt:#e4f3ef;--ds:#abc2bd;--dp:#182928;--di:#101e1d;--db:#3c5653;--dr:#ffa79e;--dy:#ffc58d;--dg:#72d7c1;--dl:#223c38;background:#101e1d;color:var(--dt);border-color:var(--db);color-scheme:dark}
+ #workspace #panel-data #da-tabs .on,#workspace #panel-data .da-picker [aria-pressed=true]{background:#0b796a;border-color:#2eaa92}
+ #workspace #panel-data details>summary{color:var(--dt);border-color:var(--db)}
+ #workspace #panel-data input::placeholder,#workspace #panel-data textarea::placeholder{color:#90aaa5}
+}
+@media(max-width:849px){
+ #workspace #panel-data #da-table textarea{resize:none}
+}
+@media(max-width:849px) and (prefers-color-scheme:dark){
+ body.da-editing[data-admin-cat=main] #savebar{background:#101e1d;border-color:#3c5653}
+ #da-foot-info{color:#d2ebe6}
+}
 </style></head><body>
 <div id="xc-toast"><span id="xc-toast-t"></span><button class="x" id="xc-toast-x">×</button></div>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#93e4c2"/><g fill="#104d4c"><path d="M20 32V19C12 19 8 15 8 10c8-1 12 3 12 8 0-5 4-9 12-8 0 5-4 9-10 10v12Z"/><path d="M20 27Q10 29 8 20q9-1 12 7m1 1q0-9 11-9-1 9-11 9"/></g></svg><div>新港摇钱树<small>内容管理中心</small></div></div><span id="who"></span>
@@ -525,19 +619,19 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 </div></details></div>
 
 <div class="panel" id="panel-data"><details><summary>⑦ 资料自助录入（多板块）</summary><div class="body">
-  <div class="row"><button class="gray" id="da-reload">重新载入线上资料</button><span id="da-src" style="font-size:12px;color:#888">未载入</span></div>
-  <div class="da-tabs" id="da-tabs"></div>
-  <div class="row" style="margin:6px 0">
-    <button id="da-add">＋ 加行</button>
-    <button class="gray" id="da-copy">复制上一期</button>
-    <button class="gray" id="da-empty">生成本期空行</button>
-    <button id="da-save">保存本板块</button>
-    <span id="da-count" style="font-size:12px;color:#888"></span>
+  <div class="da-source"><span id="da-src" role="status">载入中…</span><button class="gray" id="da-reload" type="button">重新载入</button></div>
+  <div class="da-tabs" id="da-tabs" role="group" aria-label="选择资料板块"></div>
+  <div class="da-head"><h3 id="da-name"></h3><span id="da-count"></span><button id="da-save" type="button">保存本板块</button></div>
+  <div class="da-ops">
+    <button class="gray" id="da-add" type="button">＋ 加行</button>
+    <button class="gray" id="da-copy" type="button" title="复制期号最大的一期">复制上期</button>
+    <button class="gray" id="da-empty" type="button" title="生成本期空行">本期空行</button>
   </div>
+  <p id="da-note"></p>
+  <div id="da-state" role="status" class="da-ok"></div>
   <div class="da-warn" id="da-warn" style="display:none"></div>
-  <div style="overflow:auto"><table id="da-table"><thead id="da-thead"></thead><tbody id="da-tbody"></tbody></table></div>
-  <p id="da-note" style="font-size:12px;color:#888;margin:6px 0 0"></p>
-  <div id="da-state" class="da-ok" style="margin-top:4px">保存后约 90 秒生效（自动触发 Pages 构建）</div>
+  <div id="da-table"><div id="da-thead" hidden></div><div id="da-tbody"></div></div>
+
 </div></details></div>
 <div class="panel" id="panel-reveal"><details><summary>⑧ 开奖揭晓节奏</summary><div class="body">
   <p style="font-size:12px;color:#888;margin:0 0 6px">控制新港到点后每球揭晓间隔；保存后下一期开奖生效。</p>
@@ -581,7 +675,7 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
     <select id="cbw-sec" style="display:none"></select>
   </div>
 </div></details></div>
-</div></main><div id="savebar"><span id="save-light"></span>
+</div></main><div id="savebar"><div id="da-foot"><span id="da-foot-info" role="status"></span><button type="button" id="da-foot-save">保存本板块</button></div><span id="save-light"></span>
   <span id="save-state" role="status">正在载入数据…</span>
   <button id="v-short" type="button" hidden aria-label="查看视频制作进度"></button><button id="btn-save-bar" disabled style="min-height:44px;padding:0 18px">保存并发布</button>
 </div>
@@ -1493,53 +1587,215 @@ window.__daUndoDelete=function(b,issue){try{if(state.deleted&&state.deleted[b])d
   return go(0);
 }
 function setState(id,txt,cls){var el=$d(id);if(!el)return;el.textContent=txt;if(cls)el.className=cls;el.style.display='block'}
-  function loadAll(){state.status=state.status||{};setState('da-src','载入中…（jsDelivr / raw / API 独立超时）');return Promise.all(BOARDS.map(function(b){return fetchData(b.file).then(function(r){state.raw[b.id]=r.data;state.data[b.id]=LOAD[b.id](r.data);state.status[b.id]={ok:true,source:r.source,ms:r.ms}},function(e){state.raw[b.id]=null;state.data[b.id]=[];state.status[b.id]={ok:false,missing:!!e.missing,error:e.detail||e.message}})})).then(function(){var n=BOARDS.filter(function(b){return state.status[b.id]&&state.status[b.id].ok}).length;var f=BOARDS.length-n;setState('da-src','已载入 '+n+'/'+BOARDS.length+(f?('，'+f+' 个失败/待创建'):'')+' 个板块');daRender()})}
-function renderTabs(){var h='';BOARDS.forEach(function(b,i){var st=state.status&&state.status[b.id];var bad=st&&!st.ok;h+='<button data-i="'+i+'" class="'+(i===state.cur?'on':'')+(bad?' bad':'')+'" title="'+(bad?(st.missing?'文件不存在（保存时新建）':'载入失败'):'')+'">'+b.name+(bad?' ⚠':'')+'</button>'});$d('da-tabs').innerHTML=h;$d('da-tabs').querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){state.cur=parseInt(btn.getAttribute('data-i'),10);daRender()})})}
-  function daRenderPick(b){
-  var rows=state.data[b.id]||[];
-  var col={};b.cols.forEach(function(c){col[c.k]=c});
-  function inp(k){var c=col[k]||{};return '<input data-r="__R__" data-k="'+k+'" value="__V__" placeholder="'+esc(c.p||'')+'">'}
-  function area(k,rows2,cls){var c=col[k]||{};return '<label class="'+(cls||'')+'"><span>'+esc(c.t||k)+'</span><textarea data-r="__R__" data-k="'+k+'" rows="'+rows2+'" placeholder="'+esc(c.p||'')+'">__V__</textarea></label>'}
-  var html='';
-  rows.forEach(function(r,i){
-    var V=function(k){return esc(String(r[k]==null?'':r[k]))};
-    html+='<div class="pick-edit" data-row="'+i+'">'+
-      '<div class="pick-edit-hd"><span>第 '+(i+1)+' 条 · 期号 '+(r.issue||'—')+'</span><button type="button" data-pdel="'+i+'">删除本期</button></div>'+
-      '<div class="pick-edit-grid">'+
-        '<label><span>期号</span>'+inp('issue').replace('__R__',i).replace('__V__',V('issue'))+'</label>'+
-        area('sevenZ',3).replace('__R__',i).replace('__V__',V('sevenZ'))+
-        area('sevenN',2).replace('__R__',i).replace('__V__',V('sevenN'))+
-        area('fiveZ',2).replace('__R__',i).replace('__V__',V('fiveZ'))+
-        area('fiveN',2).replace('__R__',i).replace('__V__',V('fiveN'))+
-        area('threeZ',2).replace('__R__',i).replace('__V__',V('threeZ'))+
-        area('threeN',2).replace('__R__',i).replace('__V__',V('threeN'))+
-        '<label><span>精选肖</span>'+inp('pickZ').replace('__R__',i).replace('__V__',V('pickZ'))+'</label>'+
-        '<label><span>精选码</span>'+inp('pickN').replace('__R__',i).replace('__V__',V('pickN'))+'</label>'+
-        area('slogan',2,'full').replace('__R__',i).replace('__V__',V('slogan'))+
-      '</div></div>';
-  });
-  $d('da-thead').innerHTML='';
-  $d('da-tbody').innerHTML='<tr><td colspan="2" style="border:0;padding:0;background:#fff">'+(html||'<div style="padding:14px;color:#999">暂无数据，点「加行」或「生成本期空行」</div>')+'</td></tr>';
-  $d('da-tbody').querySelectorAll('input,textarea').forEach(function(inp){
-    inp.addEventListener('input',function(){state.data[b.id][parseInt(inp.getAttribute('data-r'),10)][inp.getAttribute('data-k')]=inp.value;softCheck()});
-    if(inp.getAttribute('data-k')==='issue')inp.addEventListener('blur',function(){sortBoard(false)});
-  });
-  $d('da-tbody').querySelectorAll('button[data-pdel]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var ii=parseInt(btn.getAttribute('data-pdel'),10);var row=state.data[b.id][ii];
-      if(row&&parseInt(row.issue,10)){state.deleted[b.id]=state.deleted[b.id]||{};state.deleted[b.id][String(parseInt(row.issue,10))]=1}
-      state.data[b.id].splice(ii,1);daRender();setState('da-state','已从列表移除，点「保存本板块」生效','da-ok');
-    });
-  });
-  softCheck();
-}
-function daRender(){renderTabs();var b=BOARDS[state.cur];$d('da-note').textContent=b.note;var rows=state.data[b.id]||[];$d('da-count').textContent='共 '+rows.length+' 行';
-    if(b.id==='pick'){daRenderPick(b);return}
-    var th='<tr><th style="width:36px">#</th>';b.cols.forEach(function(c){th+='<th style="width:'+(c.w||'auto')+'">'+c.t+'</th>'});th+='<th style="width:42px">操作</th></tr>';$d('da-thead').innerHTML=th;
-    var tb='';rows.forEach(function(r,i){tb+='<tr><td style="text-align:center;color:#888">'+(i+1)+'</td>';b.cols.forEach(function(c){var v=String(r[c.k]==null?'':r[c.k]).replace(/"/g,'&quot;');tb+='<td><input data-r="'+i+'" data-k="'+c.k+'" value="'+esc(v)+'" placeholder="'+esc(c.p||'')+'"></td>'});tb+='<td><button class="gray small" data-del="'+i+'">删</button></td></tr>'});
-    $d('da-tbody').innerHTML=tb||'<tr><td colspan="'+(b.cols.length+2)+'" style="color:#999">暂无数据，点「加行」或「生成本期空行」</td></tr>';
-    $d('da-tbody').querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){state.data[b.id][parseInt(inp.getAttribute('data-r'),10)][inp.getAttribute('data-k')]=inp.value;softCheck()});if(inp.getAttribute('data-k')==='issue'){inp.addEventListener('blur',function(){sortBoard(false)})}});
-    $d('da-tbody').querySelectorAll('button[data-del]').forEach(function(btn){btn.addEventListener('click',function(){var ii=parseInt(btn.getAttribute('data-del'),10);var row=state.data[b.id][ii];if(row&&parseInt(row.issue,10)){state.deleted[b.id]=state.deleted[b.id]||{};state.deleted[b.id][String(parseInt(row.issue,10))]=1}state.data[b.id].splice(ii,1);daRender();setState('da-state','已从列表移除，点「保存本板块」生效（顶部保存也会排除该行）','da-ok')})});
+  function loadAll(){
+    if(window.__boardBusy||loadingBoards)return
+    if(unsaved.size&&!confirm('重新载入会替换 '+unsaved.size+' 个板块的未保存内容，确认继续？'))return
+    loadingBoards=true
+    boardList.inert=true
+    state.deleted={};unsaved.clear();$d('da-state').textContent=''
+    for(const id of ['da-add','da-copy','da-empty','da-save','da-reload','da-foot-save'])$d(id).disabled=true
+    state.status=state.status||{};setState('da-src','载入中…（jsDelivr / raw / API 独立超时）');return Promise.all(BOARDS.map(function(b){return fetchData(b.file).then(function(r){state.raw[b.id]=r.data;state.data[b.id]=LOAD[b.id](r.data);state.status[b.id]={ok:true,source:r.source,ms:r.ms}},function(e){state.raw[b.id]=null;state.data[b.id]=[];state.status[b.id]={ok:false,missing:!!e.missing,error:e.detail||e.message}})})).then(function(){var n=BOARDS.filter(function(b){return state.status[b.id]&&state.status[b.id].ok}).length;var f=BOARDS.length-n;setState('da-src','已载入 '+n+'/'+BOARDS.length+(f?('，'+f+' 个失败/待创建'):'')+' 个板块');daRender()}).finally(()=>{
+    loadingBoards=false;boardList.inert=false
+    for(const id of ['da-add','da-copy','da-empty','da-save','da-reload','da-foot-save'])$d(id).disabled=false
+    noticeBoard()
+  })}
+  const boardPanel=$d('panel-data'), boardList=$d('da-tbody')
+  const unsaved=new Set(), revisions=Object.create(null)
+  let loadingBoards=false,lastWidth=-1
+  const currentBoard=()=>BOARDS[state.cur]
+  function make(parent,tag,cls,text){
+    const node=document.createElement(tag)
+    if(cls)node.className=cls
+    if(text!==undefined)node.textContent=text
+    if(tag==='button')node.type='button'
+    parent.appendChild(node)
+    return node
+  }
+  function noticeBoard(){
+    const b=currentBoard(), dirty=unsaved.has(b.id)
+    $d('da-name').textContent=b.name
+    $d('da-count').textContent=rowsNow().length+' 期'+(dirty?' · 未保存':'')
+    $d('da-count').classList.toggle('edited',dirty)
+    $d('da-foot-info').textContent=b.name+' · '+(loadingBoards?'载入中':dirty?'未保存':rowsNow().length+' 期')
+    $d('da-foot-save').disabled=!!window.__boardBusy||loadingBoards
+    $d('da-foot-save').textContent=window.__boardBusy?'提交中…':'保存本板块'
+    for(const bt of $d('da-tabs').children){
+      const edited=unsaved.has(BOARDS[+bt.dataset.i].id)
+      bt.classList.toggle('edited',edited)
+      bt.setAttribute('aria-label',bt.textContent+(edited?'，未保存':''))
+    }
+  }
+  function changeBoard(){
+    const id=currentBoard().id
+    revisions[id]=(revisions[id]||0)+1
+    unsaved.add(id)
+    if(!window.__boardBusy)$d('da-state').textContent=''
+    noticeBoard()
+  }
+  function renderTabs(){
+    const tabs=$d('da-tabs')
+    if(!tabs.childElementCount)BOARDS.forEach((b,i)=>{
+      const bt=make(tabs,'button','',b.name)
+      bt.dataset.i=String(i)
+      bt.onclick=()=>{
+        if(i===state.cur)return
+        state.cur=i
+        if(!window.__boardBusy)$d('da-state').textContent=''
+        daRender()
+      }
+    })
+    Array.from(tabs.children).forEach((bt,i)=>{
+      const st=state.status&&state.status[BOARDS[i].id],bad=st&&!st.ok
+      bt.classList.toggle('on',state.cur===i)
+      bt.setAttribute('aria-pressed',String(i===state.cur))
+      bt.classList.toggle('bad',!!bad)
+      bt.title=bad?(st.missing?'文件不存在，保存时新建':'载入失败'):BOARDS[i].name
+    })
+    noticeBoard()
+  }
+  function grow(input){
+    if(input.tagName!=='TEXTAREA'||!input.offsetWidth)return
+    input.style.height='auto'
+    input.style.height=(Math.ceil(input.scrollHeight)+3)+'px'
+  }
+  function fitBoard(){
+    const width=boardList.clientWidth
+    if(!width||width===lastWidth)return
+    lastWidth=width
+    boardList.querySelectorAll('textarea').forEach(grow)
+  }
+  if(window.ResizeObserver)new ResizeObserver(fitBoard).observe(boardList)
+  window.addEventListener('resize',fitBoard)
+  document.fonts?.ready.then(()=>{lastWidth=-1;fitBoard()})
+  function cleanPairs(raw){
+    const text=raw.normalize('NFKC').trim()
+    if(!text)return []
+    const out=[]
+    const left=text.replace(/([鼠牛虎兔龙蛇马羊猴鸡狗猪])\s*(0?[1-9]|[1-4]\d)(?!\d)/g,(_,z,n)=>{out.push(z+pad2(+n));return ''}).replace(/[\s,，、;；]+/g,'')
+    return left||!out.length?null:out
+  }
+  function picker(host,input,limit,toggle){
+    const list=cleanPairs(input.value)
+    if(!list||list.length>limit){topToast('请先核对生肖和号码，再使用点选。',false,true);input.focus();return}
+    const box=make(host,'div','da-picker')
+    toggle.textContent='收起';toggle.setAttribute('aria-expanded','true')
+    const slots=make(box,'div','da-slots')
+    const signs=make(box,'div','da-signs')
+    const controls=make(box,'div','da-controls')
+    const number=make(controls,'input')
+    number.placeholder='01–49';number.type='text';number.inputMode='numeric';number.maxLength=2
+    number.setAttribute('aria-label','点选号码，01 至 49')
+    const apply=make(controls,'button','','添加')
+    const msg=make(box,'div','da-picker-msg','')
+    msg.setAttribute('role','status')
+    let index,z
+    function selectSlot(i){
+      index=i;z=list[i]?.[0]||''
+      number.value=list[i]?.slice(1)||''
+      apply.textContent=list[i]?'替换':'添加'
+      msg.textContent=''
+      Array.from(slots.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+      Array.from(signs.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===z)))
+    }
+    function paint(){
+      slots.replaceChildren()
+      list.forEach((pair,i)=>{make(slots,'button','',pair).onclick=()=>selectSlot(i)})
+      if(list.length<limit)make(slots,'button','','＋ 新组').onclick=()=>selectSlot(list.length)
+      selectSlot(list.length<limit?list.length:0)
+    }
+    for(const sign of ZC){
+      make(signs,'button','',sign).onclick=()=>{
+        z=sign;Array.from(signs.children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===z)))
+        number.focus();number.select()
+      }
+    }
+    apply.onclick=()=>{
+      if(!z){msg.textContent='请先点选生肖';return}
+      if(!/^\d{1,2}$/.test(number.value)||+number.value<1||+number.value>49){msg.textContent='请输入 01 至 49';number.focus();return}
+      list[index]=z+pad2(+number.value)
+      input.value=list.join(' ')
+      input.dispatchEvent(new Event('input',{bubbles:true}))
+      if(list.length===limit){toggle.click();return}
+      number.blur();paint()
+    }
+    number.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply.click()}}
+    paint()
+  }
+  function field(parent,b,c,row,i){
+    const wide=['list','slogan','sevenZ','sevenN','fiveZ','fiveN','threeZ','threeN'].includes(c.k)
+    const host=make(parent,'div','da-field'+(wide?' da-wide':''))
+    host.dataset.field=c.k
+    const title=make(host,'div','da-field-title')
+    const label=make(title,'label','',c.k==='list'?b.name:c.t)
+    const input=make(host,wide?'textarea':'input')
+    input.id='da-'+b.id+'-'+i+'-'+c.k
+    label.htmlFor=input.id
+    input.dataset.r=String(i);input.dataset.k=c.k
+    input.autocomplete='off';input.spellcheck=false
+    input.value=String(row[c.k]??'')
+    input.placeholder=c.p||''
+    if(wide){input.rows=1;input.wrap='soft'}
+    if(['issue','pickN','tails'].includes(c.k))input.inputMode='numeric'
+    const limit=b.id==='liuxiao'?6:5
+    let meter,choose
+    const measure=()=>{
+      if(!meter)return
+      const parsed=cleanPairs(input.value)
+      meter.textContent=parsed===null?'检查格式':parsed.length+' / '+limit+' 组'
+      meter.classList.toggle('bad',!parsed||parsed.length>limit)
+      meter.classList.toggle('full',!!parsed&&parsed.length===limit)
+    }
+    if(c.k==='list'){
+      meter=make(title,'span','da-meter')
+      choose=make(title,'button','da-choose','点选')
+      choose.setAttribute('aria-expanded','false')
+      choose.onclick=()=>{
+        const box=host.querySelector('.da-picker')
+        if(box){box.remove();choose.textContent='点选';choose.setAttribute('aria-expanded','false')}
+        else picker(host,input,limit,choose)
+      }
+      input.addEventListener('focus',()=>{if(host.querySelector('.da-picker'))choose.click()})
+      measure()
+    }
+    const update=()=>{
+      row[c.k]=input.value
+      grow(input);measure();changeBoard();softCheck()
+    }
+    input.oninput=update
+    input.addEventListener('blur',()=>{
+      if(c.k==='list'){
+        const p=cleanPairs(input.value)
+        if(p&&p.join(' ')!==input.value){input.value=p.join(' ');update()}
+      }
+    })
+  }
+  function daRender(){
+    const b=currentBoard()
+    renderTabs()
+    $d('da-note').textContent=b.note
+    const rows=rowsNow()
+    boardList.replaceChildren()
+    boardList.dataset.board=b.id
+    if(!rows.length)make(boardList,'p','da-none','暂无资料，点「加行」开始录入。')
+    rows.forEach((row,i)=>{
+      const card=make(boardList,'article','da-card')
+      card.dataset.row=String(i)
+      const top=make(card,'div','da-card-top')
+      const by=k=>b.cols.find(c=>c.k===k)
+      field(top,b,by('issue'),row,i)
+      if(by('sp'))field(top,b,by('sp'),row,i)
+      const del=make(top,'button','da-remove','删除')
+      del.dataset.del=String(i)
+      del.setAttribute('aria-label','删除第 '+(row.issue||i+1)+' 期资料')
+      del.onclick=()=>{
+        if(!confirm('从「'+b.name+'」移除第 '+(row.issue||'未填')+' 期？保存本板块后生效。'))return
+        if(parseInt(row.issue,10)){state.deleted[b.id]=state.deleted[b.id]||{};state.deleted[b.id][String(parseInt(row.issue,10))]=1}
+        rows.splice(i,1);changeBoard();daRender()
+      }
+      const grid=make(card,'div','da-fields')
+      for(const c of b.cols)if(!['issue','sp'].includes(c.k))field(grid,b,c,row,i)
+    })
+    lastWidth=-1;fitBoard()
     softCheck();
     var st=state.status&&state.status[b.id];
     if(st&&!st.ok){var el=$d('da-warn');el.style.display='block';el.innerHTML='⚠ 板块「'+b.name+'」'+(st.missing?'data 文件不存在（保存时会新建）':'载入失败')+'：'+esc(b.file)+'<br>原因：'+esc(st.error||'')+(st.missing?'':'<br>其它板块可正常编辑保存；可点「重新载入线上资料」重试')+(el.innerHTML&&el.innerHTML.indexOf('软提示')>=0?'<hr style="border:0;border-top:1px dashed #E8C86A;margin:6px 0">'+el.innerHTML:'')}
@@ -1548,38 +1804,97 @@ function daRender(){renderTabs();var b=BOARDS[state.cur];$d('da-note').textConte
     rows.forEach(function(r,i){if(!/^\d{3,4}$/.test(String(r.issue||'')))w.push('第 '+(i+1)+' 行「期号」建议填 3-4 位数字');
       if(r.sp!==undefined&&String(r.sp||'').trim()!==''&&!pair(r.sp))w.push('第 '+(i+1)+' 行「特开」建议填「生肖+号码」（例：鸡22），留空表示 ?');
       if(r.list!==undefined&&String(r.list||'').trim()!==''&&pairs(r.list,99).length===0)w.push('第 '+(i+1)+' 行「'+b.cols[1].t+'」没识别到「生肖+号码」组合');
-      if(r.zs!==undefined&&String(r.zs||'').trim()!==''){var bad=String(r.zs).split('').filter(function(c){return ZC.indexOf(c)<0});if(bad.length)w.push('第 '+(i+1)+' 行「'+b.cols[2].t+'」忽略非生肖字符「'+bad.join('')+'」')}});
+      if(r.zs!==undefined&&String(r.zs||'').trim()!==''){var bad=String(r.zs).split('').filter(function(c){return ZC.indexOf(c)<0});if(bad.length)w.push('第 '+(i+1)+' 行「'+b.cols.find(c=>c.k==='zs').t+'」忽略非生肖字符「'+bad.join('')+'」')}});
     var el=$d('da-warn');if(w.length){el.style.display='block';el.innerHTML='⚠ 软提示（不会阻止保存）：<br>'+w.slice(0,12).map(function(x){return '· '+esc(x)}).join('<br>')+(w.length>12?'<br>· …共 '+w.length+' 条':'')}else el.style.display='none';
   }
-  function highlightTop(){setTimeout(function(){var tr=$d('da-tbody').querySelector('tr');if(tr){tr.classList.add('da-new');tr.scrollIntoView({block:'center'});setTimeout(function(){try{tr.classList.remove('da-new')}catch(e){}},2200)}},30)}
-  function sortBoard(silent){var b=BOARDS[state.cur];var rows=state.data[b.id]||[];rows.sort(function(x,y){return (parseInt(y.issue,10)||0)-(parseInt(x.issue,10)||0)});daRender();if(!silent)topToast('已按期号排序',true)}
-  function rowsNow(){return state.data[BOARDS[state.cur].id]||[]}
-  function blankRow(){var b=BOARDS[state.cur];var r={};b.cols.forEach(function(c){r[c.k]=''});return r}
-  function addRow(){var rows=rowsNow();if(rows.length>=10){topToast('已满 10 条，请先删除一条再加',false,true);return}
-    if(rows.length>=boardLimit(BOARDS[state.cur])){topToast(limitMsg(BOARDS[state.cur]),false,true);return}var max=0;rows.forEach(function(x){var n=parseInt(x.issue,10);if(n>max)max=n});var r=blankRow();r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(BOARDS[state.cur].id,r.issue);daRender();highlightTop()}
-  function copyPrev(){var b=BOARDS[state.cur];var rows=rowsNow();if(rows.length>=10){topToast('已满 10 条，请先删除一条再加',false,true);return}if(rows.length>=boardLimit(b)){topToast(limitMsg(b),false,true);return}if(!rows.length)return;var last=rows[rows.length-1];var r={};b.cols.forEach(function(c){r[c.k]=last[c.k]||''});var max=0;rows.forEach(function(x){var n=parseInt(x.issue,10);if(n>max)max=n});r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(b.id,r.issue);daRender();highlightTop()}
-  function newIssueRow(){var rows=rowsNow();if(rows.length>=10){topToast('已满 10 条，请先删除一条再加',false,true);return}if(rows.length>=boardLimit(BOARDS[state.cur])){topToast(limitMsg(BOARDS[state.cur]),false,true);return}var max=0;rows.forEach(function(r){var n=parseInt(r.issue,10);if(n>max)max=n});var r=blankRow();r.issue=String(max+1);rows.unshift(r);if(window.__daUndoDelete)window.__daUndoDelete(BOARDS[state.cur].id,r.issue);daRender()}
-  function saveBoard(){if(window.__boardBusy)return;sortBoard(true);var b=BOARDS[state.cur];if(rowsNow().length>boardLimit(b)){var lm=limitMsg(b);setState('da-state',lm,'da-warn');topToast(lm,false,true);return}if(!token()){setState('da-state','请先在「站点配置」保存发布密钥（PAT）','da-warn');return}window.__boardBusy=true;busySet(['da-save'],true);
-    var badRows=rowsNow().filter(function(x){return !parseInt(x.issue,10)}).length;
-    var obj=SAVE[b.id](rowsNow(),state.raw[b.id]||{});if(!obj.updated)obj.updated=new Date().toISOString();var bfile=b.file;
-    setState('da-state','提交中…（'+b.name+'）','da-ok');
-    (async function(){
-      try{
-        delete SHA_CACHE[bfile];
-        await saveFile(bfile,obj,'资料录入：'+b.name+'（自助后台）');
-        var _bd=await pagesDispatch();if(!_bd.ok){handleDispatchFail(_bd,[{path:bfile,obj:obj}])}else{try{console.log('[pages-dispatch] board run '+_bd.run.id)}catch(e){}}
-        state.raw[b.id]=obj;state.status=state.status||{};state.status[b.id]={ok:true};if(window.__daClearDeleted)window.__daClearDeleted(b.id);
-        setState('da-state','✅ 已提交「'+b.name+'」；约 90 秒生效（已自动触发 Pages 构建）','da-ok');
-        daRender();
-      }catch(e){setState('da-state','保存失败：'+(e&&e.message?e.message:'未知错误')+'（文件：'+bfile+'）','da-warn')}finally{busySet(['da-save'],false);window.__boardBusy=false}
-    })();
+  function highlightTop(){
+    const card=boardList.firstElementChild
+    if(!card)return
+    card.classList.add('da-new')
+    card.scrollIntoView({block:'nearest'})
+    setTimeout(()=>card.classList.remove('da-new'),2000)
   }
-  $d('da-reload').addEventListener('click',loadAll);
-  $d('da-add').addEventListener('click',addRow);
-  $d('da-copy').addEventListener('click',copyPrev);
-  $d('da-empty').addEventListener('click',newIssueRow);
-  $d('da-save').addEventListener('click',saveBoard);
-  
+  function rowsNow(){return state.data[currentBoard().id]||[]}
+  function insertPeriod(copy){
+    const b=currentBoard(), rows=rowsNow()
+    if(loadingBoards)return
+    if(rows.length>=boardLimit(b))return topToast(limitMsg(b),false,true)
+    if(copy&&!rows.length)return topToast('还没有可复制的资料',false,true)
+    const last=rows.reduce((a,r)=>(parseInt(r.issue,10)||0)>(parseInt(a.issue,10)||0)?r:a,rows[0]||{})
+    const row={}
+    b.cols.forEach(c=>{row[c.k]=copy?(last[c.k]||''):''})
+    row.issue=String((parseInt(last.issue,10)||0)+1)
+    rows.unshift(row)
+    window.__daUndoDelete(b.id,row.issue)
+    changeBoard();daRender();highlightTop()
+  }
+  async function saveBoard(){
+    if(window.__boardBusy||loadingBoards)return
+    const b=currentBoard(), rows=rowsNow(),rev=revisions[b.id]
+    const feedback=(msg,ok)=>{
+      if(currentBoard()===b)setState('da-state',msg,ok?'da-ok':'da-warn')
+      topToast(msg,ok,!ok)
+    }
+    if(rows.length>boardLimit(b))return feedback(limitMsg(b),false)
+    if(!token())return feedback('请先在「站点配置」保存发布密钥',false)
+    const st=state.status[b.id]
+    if(st&&!st.ok&&!st.missing&&!confirm('当前板块载入失败，提交可能覆盖线上资料。确认继续？'))return
+    const snapshot=JSON.parse(JSON.stringify(rows))
+    for(const [i,r] of snapshot.entries()){
+      if(r.list===undefined)continue
+      const parts=cleanPairs(r.list),limit=b.id==='liuxiao'?6:5
+      if(!parts||parts.length>limit){
+        const input=boardList.querySelector('[data-r="'+i+'"][data-k=list]')
+        input?.focus();input?.scrollIntoView({block:'center'})
+        feedback('第 '+(r.issue||i+1)+' 期'+(parts?'最多填 '+limit+' 组，请核对后保存。':'有无法识别的内容，请按「马25 龙39」的格式填写。'),false)
+        return
+      }
+      r.list=parts.join(' ')
+    }
+    snapshot.sort((a,c)=>(parseInt(c.issue,10)||0)-(parseInt(a.issue,10)||0))
+    const bfile=b.file
+    window.__boardBusy=true;busySet(['da-save'],true);noticeBoard()
+    setState('da-state','正在提交「'+b.name+'」…','da-ok')
+    try{
+      const obj=SAVE[b.id](snapshot,JSON.parse(JSON.stringify(state.raw[b.id]||{})))
+      if(!obj.updated)obj.updated=new Date().toISOString()
+      delete SHA_CACHE[bfile]
+      await saveFile(bfile,obj,'资料录入：'+b.name+'（自助后台）')
+      document.dispatchEvent(new Event('xc-board-saved'))
+      state.raw[b.id]=obj;state.status[b.id]={ok:true}
+      const unchanged=rev===revisions[b.id]
+      if(unchanged){
+        unsaved.delete(b.id);window.__daClearDeleted(b.id)
+        if(!boardList.contains(document.activeElement))state.data[b.id]=snapshot
+        if(b===currentBoard()&&!boardList.contains(document.activeElement))daRender()
+      }
+      renderTabs()
+      const result=await pagesDispatch()
+      if(!result.ok)handleDispatchFail(result,[{path:bfile,obj:obj}])
+      feedback('已提交「'+b.name+'」'+(rev!==revisions[b.id]?'，后续修改尚未保存。':result.ok?'，约 90 秒生效。':'，页面构建待确认。'),true)
+    }catch(e){feedback('「'+b.name+'」提交或构建未确认，请核对线上记录。'+(e.message||'')+'（'+bfile+'）',false)}
+    finally{
+      busySet(['da-save'],false);window.__boardBusy=false;noticeBoard()
+      if(currentBoard()!==b)$d('da-state').textContent=''
+    }
+  }
+  $d('da-reload').onclick=()=>loadAll()
+  $d('da-add').onclick=()=>insertPeriod(false)
+  $d('da-copy').onclick=()=>insertPeriod(true)
+  $d('da-empty').onclick=()=>insertPeriod(false)
+  $d('da-save').addEventListener('click',saveBoard)
+  $d('da-foot-save').onclick=()=>$d('da-save').click()
+  function boardBar(){
+    const rect=boardPanel.getBoundingClientRect()
+    const showing=boardPanel.firstElementChild.open&&rect.width>0&&rect.top<innerHeight*.6&&rect.bottom>Math.min(130,innerHeight*.3)
+    document.body.classList.toggle('da-editing',showing)
+  }
+  window.addEventListener('scroll',boardBar,{passive:true})
+  window.addEventListener('resize',boardBar)
+  window.addEventListener('xc-section',boardBar)
+  boardPanel.firstElementChild.addEventListener('toggle',boardBar)
+  if(window.ResizeObserver)new ResizeObserver(boardBar).observe(boardPanel)
+  window.addEventListener('beforeunload',event=>{if(unsaved.size){event.preventDefault();event.returnValue=''}})
 
 async function saveDrawTimesImpl(){
   var out={};
@@ -1638,7 +1953,7 @@ async function __adminCheck(manual){
     var txt=await __fetchSelf();var h=__fp(txt);
     if(!__adminVer.base){__adminVer.base=h;if(manual)topToast('已记录当前版本（'+h+'）',true,false);return 'baseline'}
     if(h!==__adminVer.base){
-      if(__adminVer.dirty||window.__adminMainDirty){__showUpdateBar();if(!__adminVer.notified){__adminVer.notified=true;topToast('后台已更新：有未保存输入，已提示，不会自动刷新',false,true)}return 'dirty'}
+      if(unsaved.size||__adminVer.dirty||window.__adminMainDirty){__showUpdateBar();if(!__adminVer.notified){__adminVer.notified=true;topToast('后台已更新：有未保存输入，已提示，不会自动刷新',false,true)}return 'dirty'}
       topToast('后台已更新，正在刷新…',true,false);await new Promise(function(r){setTimeout(r,700)});location.reload();return 'reload'
     }else if(manual){topToast('已是最新版本（'+h+'）',true,false)}
     return 'same'
@@ -1934,6 +2249,9 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
   window.__adminMainDirty=false;
   function markMainDirty(e){var t=e.target;if(!t||t.id==='jump'||t.closest('#video-studio')||!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;if(t.closest&&t.closest('#lottery-panel,#cbw-panel,#token-panel,#login-panel,#panel-reveal,#panel-data'))return;window.__adminMainDirty=true;}
   document.addEventListener('input',markMainDirty,true);document.addEventListener('change',markMainDirty,true);
+  document.addEventListener('xc-board-saved',function(){
+    appendAdminLog({at:new Date().toISOString(),bj:new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}),button:'board',board:'资料录入',branches:['gh-pages','main'],fields:[],changes:[],targetIssue:null,result:'ok',error:''})
+  })
   async function appendAdminLog(entry){
     try{var tk=token();if(!tk)return;var repo='BYD666-WQ/xingchen-caixun',path='data/admin-log.jsonl';
       var api='https://api.github.com/repos/'+repo+'/contents/'+path;var headers={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
@@ -1942,7 +2260,7 @@ var GAMES=[['newhk','新港','每日','主站'],['newmo','新澳','每日','主�
       await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},headers),body:JSON.stringify(body)});
     }catch(e){try{console.warn('[admin-log]',e.message)}catch(x){}}
   }
-  document.addEventListener('click',function(e){try{var id=e.target&&e.target.id;var map={'btn-save':'开奖录入','da-save':'资料录入','btn-save-reveal':'开奖节奏','btn-save-times':'开奖时段','lot-win-save':'开奖时段'};if(map[id]&&id!=='btn-save-bar'){setTimeout(function(){appendAdminLog({at:new Date().toISOString(),bj:new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}),button:'board',board:map[id],branches:['gh-pages','main'],fields:[],changes:[],targetIssue:null,result:'ok',error:''})},1200)}}catch(x){}},false);
+  document.addEventListener('click',function(e){try{var id=e.target&&e.target.id;var map={'btn-save':'开奖录入','btn-save-reveal':'开奖节奏','btn-save-times':'开奖时段','lot-win-save':'开奖时段'};if(map[id]&&id!=='btn-save-bar'){setTimeout(function(){appendAdminLog({at:new Date().toISOString(),bj:new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}),button:'board',board:map[id],branches:['gh-pages','main'],fields:[],changes:[],targetIssue:null,result:'ok',error:''})},1200)}}catch(x){}},false);
   var _origSaveBar=document.getElementById('btn-save-bar');
   _origSaveBar.addEventListener('click',function(e){
     var timeDirty=false;var s=document.getElementById('lot-win-start'),en=document.getElementById('lot-win-end'),on=document.getElementById('lot-win-on');
