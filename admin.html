@@ -573,7 +573,7 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
     <label>公布时间（自动）</label><input id="g-visiblefrom" type="datetime-local">
     <details><summary>开发用兼容字段（不用管）</summary>
       <label>开奖时间文案（兼容）</label><input id="g-drawtime">
-      <label>倒计时时间（兼容）</label><input id="g-dailytime" inputmode="numeric">
+      <label>倒计时时间（兼容）</label><input id="g-dailytime" readonly inputmode="numeric">
     </details>
   </details>
 </div></details></div>
@@ -694,10 +694,19 @@ var CMS_BACKEND='contents'; // contents | gh-actions（B 方案留口，未实�
 var BANNED_FILES=['data/ziliao-list.json','data/ziliao-list-macau.json','data/ziliao-list-macauold.json','data/ziliao-list-hk.json','data/ziliao-list-happy8.json','data/hub.json','data/tuku.json','data/guilv.json','data/num-attrs.json'];
 function guardFile(path){ if(BANNED_FILES.indexOf(path)>=0) throw new Error('该文件过大（>1MB），禁止走 Contents API：'+path); }
 async function saveFile(path,obj,msg){
+  if(path==='data/site-config.json'){
+    if(!obj.drawTimes?.newhk?.time)throw Error('请先加载开奖时间');
+    obj.newhkCountdownTime=obj.drawTimes.newhk.time;
+    if(msg!=='CMS: update reveal config'&&window.__siteCfg?.reveal){
+      for(const k of ['reveal','previousReveal','revealUpdatedAt'])if(window.__siteCfg[k]!=null)obj[k]=window.__siteCfg[k]
+    }
+  }
   if(CMS_BACKEND==='gh-actions'){ throw new Error('gh-actions 后端尚未接入（B 方案留口）'); }
   guardFile(path);
   for(var attempt=0;attempt<2;attempt++){
-    try{ return await putFile(path,obj,msg); }
+    try{ const result=await putFile(path,obj,msg);
+      if(path==='data/site-config.json'){window.__siteCfg=SITE_CFG=obj;$('g-dailytime').value=obj.newhkCountdownTime}
+      return result; }
     catch(e){
       var m=String(e.message||'');
       if(attempt===0 && (e.status===409 || e.status===422)){
@@ -849,7 +858,16 @@ function issueDrawAt(targetIssue){
   if(h0&&String(h0.issue)===String(t)&&h0.visibleFrom)return new Date(h0.visibleFrom);
   var base=baseRaw?new Date(baseRaw):nextDrawDate(SITE_CFG.drawTimes);
   if(!baseIssue||!t)return base;
-  return new Date(base.getTime()+(t-baseIssue)*86400000);
+  var cfg=normDrawTimes(SITE_CFG.drawTimes).newhk;
+  var parts=cfg.time.split(':').map(Number);
+  var local=Math.floor((base.getTime()+28800000)/86400000)*86400000;
+  var n=t-baseIssue,dir=n<0?-1:1;
+  for(var j=0;j<7500;j++,local+=dir*86400000){
+    if(!cfg.days.includes(new Date(local).getUTCDay()))continue;
+    if(!n)return new Date(local-28800000+(parts[0]*60+parts[1])*60000);
+    n-=dir;
+  }
+  throw Error('期号超出排期范围');
 }
 function autoIssueInfo(){
   var cur=draw&&draw.issue?parseInt(draw.issue,10):1;
@@ -894,7 +912,7 @@ async function loadAll(){
   var ai=autoIssueInfo();
   $('g-issue').value=ai.issue;
   $('g-drawtime').value=dr.drawTime||('每天 '+SITE_CFG.drawTimes.newhk);
-  $('g-dailytime').value=SITE_CFG.newhkCountdownTime||'21:30';
+  $('g-dailytime').value=normDrawTimes(SITE_CFG.drawTimes).newhk.time;
   if($('g-visiblefrom'))$('g-visiblefrom').value=vfLocalStr(ai.vf);
   updateAutoInfo();
   var loadedNums=dr.nums||[];if((!loadedNums.length)&&dr.numsEnc){var dn=vfDec(dr.numsEnc);if(dn&&dn.length)loadedNums=dn}
@@ -1118,7 +1136,7 @@ function buildZlRows(rows,newIssue){
   return {rows:out,pushed:pushed};
 }
 window.__buildZlRows=buildZlRows;
-function nextDrawAfter(base,hm,days){var q=String(hm||'21:33').split(':');var t=new Date(base.getFullYear(),base.getMonth(),base.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||33,0,0);for(var i=0;i<14;i++){if(t.getTime()>base.getTime()&&days.indexOf(t.getDay())>=0)return t;t.setDate(t.getDate()+1)}return t}
+function nextDrawAfter(base,hm,days){var q=String(hm||'21:33').split(':');var t=new Date(base.getFullYear(),base.getMonth(),base.getDate(),Number(q[0]),Number(q[1]),0,0);for(var i=0;i<14;i++){if(t.getTime()>base.getTime()&&days.indexOf(t.getDay())>=0)return t;t.setDate(t.getDate()+1)}return t}
 function calcAutoVf(newIssue,times){
   var dt=(times&&times.newhk)||{};
   var hm=String(dt.time||'').trim(),days=Array.isArray(dt.days)?dt.days:[];
@@ -1130,7 +1148,7 @@ function calcAutoVf(newIssue,times){
 }
 
 
-function nextDrawDate(times){var dt=(times&&times.newhk)||{};var hm=String(dt.time||'21:33'),q=hm.split(':');var now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parseInt(q[0],10)||21,parseInt(q[1],10)||33,0,0);if(t.getTime()<=now.getTime())t.setDate(t.getDate()+1);return t}
+function nextDrawDate(times){var dt=(times&&times.newhk)||{};var hm=String(dt.time||'21:33'),q=hm.split(':');var now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Number(q[0]),Number(q[1]),0,0);if(t.getTime()<=now.getTime())t.setDate(t.getDate()+1);return t}
 function autoPublishedAt(vf){if(!vf)return '';var t=(vf instanceof Date)?vf.getTime():new Date(vf).getTime();if(isNaN(t))return '';return t<=Date.now()?new Date(t).toISOString():''}
 var __vfTouched=false;
 function genMaintCode(){var ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<6;i++){var r=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(1))[0]:Math.floor(Math.random()*256);s+=ch[r%ch.length]}return s}
@@ -1167,11 +1185,11 @@ async function save(){
 async function xcFetch(url,opt){try{return await fetch(url,opt)}catch(e){var alt=String(url).replace('api.789012.com','198.13.51.135.sslip.io');if(alt!==url){try{return await fetch(alt,opt)}catch(e2){}}throw e}}
 var __saveBannerTimer=null;window.__xcShowBanner=function(ok,t,m){showSaveBanner(ok,t,m)};
 function showSaveBanner(ok,title,msg){try{var _be=function(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};var old=document.getElementById('xc-save-banner');if(old)old.remove();if(__saveBannerTimer)clearTimeout(__saveBannerTimer);var d=document.createElement('div');d.id='xc-save-banner';d.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;max-width:min(680px,calc(100% - 20px));width:max-content;box-sizing:border-box;padding:15px 18px;border-radius:10px;color:#fff;background:'+(ok?'#0b8a4b':'#b00020')+';box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:16px;line-height:1.55;font-weight:800';d.innerHTML='<div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1 1 auto"><div style="font-size:18px;margin-bottom:4px">'+_be(title)+'</div><div style="font-size:14px;font-weight:600">'+_be(msg)+'</div></div><button type="button" style="flex:0 0 auto;background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:5px;min-height:28px;padding:2px 9px;font-size:13px">关闭</button></div>';d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d);__saveBannerTimer=setTimeout(function(){try{d.remove()}catch(e){}},8000)}catch(e){}}
-async function scheduleDraw(issue,nums){
+async function scheduleDraw(issue,nums,publishAt){
     var ak=(localStorage.getItem('lottery-admin-key')||'').trim();
     if(!ak){var e0=new Error('缺少管理员密钥：请先到「彩票大厅」保存密钥');e0.auth=true;throw e0}
     var _ow=false;try{var _pq=await xcFetch('https://api.789012.com/api/admin/draw-schedule?game=newhk&issue='+encodeURIComponent(issue),{headers:{'x-admin-key':ak}});var _pj=await _pq.json();_ow=!!(_pj&&(_pj.items||[]).some(function(x){return String(x.issue)===String(issue)}))}catch(e){}
-    var r=await xcFetch('https://api.789012.com/api/admin/draw-schedule',{method:'POST',headers:{'content-type':'application/json','x-admin-key':ak},body:JSON.stringify({game:'newhk',issue:issue,nums:nums})});
+    var r=await xcFetch('https://api.789012.com/api/admin/draw-schedule',{method:'POST',headers:{'content-type':'application/json','x-admin-key':ak},body:JSON.stringify({game:'newhk',issue:issue,nums:nums,publish_at:publishAt})});
     var j=null;try{j=await r.json()}catch(e){}
     if(!r.ok){var e=new Error((j&&(j.error||j.message))||('HTTP '+r.status));e.status=r.status;e.auth=r.status===401;throw e}
     if(!j||j.ok!==true||j.game!=='newhk'||String(j.issue)!==String(issue)||!Number.isFinite(Date.parse(j.publishAt)))throw new Error('回执不完整');
@@ -1259,7 +1277,7 @@ async function saveImpl(){
   else{_useTimes=_newTimes;_timeSrc='ui-fallback'}
   SITE_CFG.drawTimes=_useTimes;
   var _forceNow=!!(document.getElementById('auto-publish-now')&&document.getElementById('auto-publish-now').checked);
-  var _issueAt=issueDrawAt(newIssueVal);
+  SITE_CFG.drawTimes=_useTimes;var _issueAt=issueDrawAt(newIssueVal);
   var _immediate=_forceNow||(Date.now()>=_issueAt.getTime());
   var vfMs=_immediate?Date.now():_issueAt.getTime();
    var _vfInput=$('g-visiblefrom');if(window.__vfTouched&&_vfInput&&_vfInput.value){var _mv=new Date(_vfInput.value);if(!isNaN(_mv.getTime()))vfMs=_mv.getTime()}
@@ -1324,7 +1342,7 @@ async function saveImpl(){
     zlRowsEarly=zlAuto.rows;
   }
   var _sched=null,_err=null;
-  try{_sched=await scheduleDraw(_drawnIssue,nums)}catch(se){_err=se}
+  try{_sched=await scheduleDraw(_drawnIssue,nums,_histEntry.visibleFrom)}catch(se){_err=se}
   if(_err&&(_err.auth||(_err.status>=400&&_err.status<500))){
     var rejected=(_err.auth||_err.status===401)?'请检查管理员密钥或登录状态':'请求被拒绝（HTTP '+_err.status+'）';
     showSaveBanner(false,'保存请求被拒绝',rejected);setState(rejected);return Msg(rejected,false);
@@ -1897,16 +1915,9 @@ function setState(id,txt,cls){var el=$d(id);if(!el)return;el.textContent=txt;if(
   window.addEventListener('beforeunload',event=>{if(unsaved.size){event.preventDefault();event.returnValue=''}})
 
 async function saveDrawTimesImpl(){
-  var out={};
-  for(var i=0;i<3;i++){
-    var key=['newhk','newmo','hk'][i];
-    var hm=String(($('g-time-'+key)||{}).value||'').trim();
-    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(hm)){topToast('开奖时间格式应为 HH:mm（新港/新澳/香港）',false,true);return}
-    var days=[].map.call(document.querySelectorAll('#g-days-'+key+' .daybtn.on'),function(btn){return parseInt(btn.getAttribute('data-day'),10)});
-    if(!days.length){topToast('每个彩种至少选一个开奖日',false,true);return}
-    out[key]={time:hm,days:days};
-  }
-  SITE_CFG.drawTimes=out;
+  var out;
+  try{out=collectDrawTimesUI()}catch(err){topToast(err.message,false,true);return}
+    SITE_CFG.drawTimes=out;
   if(!token()){topToast('请先在「站点配置」保存发布密钥',false,true);return}
   setState('保存开奖时间…');
   saveFile('data/site-config.json',SITE_CFG,'CMS: update draw times').then(function(){
@@ -1989,7 +2000,10 @@ function saveRevealConfigImpl(){
   var max=clampNum($('reveal-max')&&$('reveal-max').value,15,1,120);
   if(mode==='random'&&min>max){var t=min;min=max;max=t}
   var specialExtra=clampNum($('reveal-special')&&$('reveal-special').value,5,0,120);
-  var base=window.__siteCfg||{};
+  var base=JSON.parse(JSON.stringify(SITE_CFG?.drawTimes?SITE_CFG:window.__siteCfg||{}));
+  if(!base.drawTimes?.newhk?.time){setState('reveal-state','请先加载开奖时间');return Promise.resolve()}
+  base.previousReveal=base.reveal||{};
+  base.revealUpdatedAt=new Date().toISOString();
   base.reveal={mode:mode,seconds:seconds,min:min,max:max,specialExtra:specialExtra};
   setState('reveal-state','保存中…');
   return saveFile('data/site-config.json',base,'CMS: update reveal config').then(function(){
