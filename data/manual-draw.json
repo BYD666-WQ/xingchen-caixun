@@ -5,6 +5,55 @@
  "status": "sample",
  "history": [
   {
+   "issue": 363,
+   "nums": [
+    {
+     "c": "13",
+     "z": "马",
+     "color": "红",
+     "wuxing": "金"
+    },
+    {
+     "c": "45",
+     "z": "狗",
+     "color": "红",
+     "wuxing": "水"
+    },
+    {
+     "c": "48",
+     "z": "羊",
+     "color": "蓝",
+     "wuxing": "火"
+    },
+    {
+     "c": "01",
+     "z": "马",
+     "color": "红",
+     "wuxing": "水"
+    },
+    {
+     "c": "17",
+     "z": "虎",
+     "color": "绿",
+     "wuxing": "木"
+    },
+    {
+     "c": "30",
+     "z": "牛",
+     "color": "红",
+     "wuxing": "水"
+    },
+    {
+     "c": "27",
+     "z": "龙",
+     "color": "绿",
+     "wuxing": "金"
+    }
+   ],
+   "visibleFrom": "2026-12-29T13:33:00.000Z",
+   "publishedAt": "2026-12-29T13:33:17.616Z"
+  },
+  {
    "issue": 362,
    "nums": [
     {
@@ -2890,12 +2939,12 @@
    ]
   }
  ],
- "updated": "2026-12-28T13:33:05.453Z",
+ "updated": "2026-12-29T13:33:17.616Z",
  "current": {
-  "issue": 363,
+  "issue": 364,
   "nums": [],
   "numsEnc": "",
-  "visibleFrom": "2026-12-29T13:33:00.000Z",
+  "visibleFrom": "2026-12-30T13:33:00.000Z",
   "publishedAt": null
  }
 }
