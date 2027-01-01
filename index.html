@@ -598,7 +598,7 @@ window.XG26=(()=>{
     if(!cand.length){var nd=nextDate(hm,DAYS[kindOf(k)]);cand.push(nd)}
     var now=Date.now(),best=null;
     cand.forEach(function(t){var ms=t.getTime();while(ms<=now)ms+=864e5;if(!best||ms<best)best=ms});
-    return {issue:next,date:new Date(best),hm:hm};
+    if(String(d.issue).length===7&&+String(d.issue).slice(0,4)<new Date(best+28800000).getUTCFullYear()||k==='newmo'&&new Date(best+28800000).toISOString().slice(5,10)==='01-01')next=1;return {issue:next,date:new Date(best),hm:hm};
   }
   function fill(){
     KEYS.forEach(function(k){
@@ -2016,7 +2016,7 @@ const Periods=(function(){
   }
   const last=rows[0],start=last&&published(last,key)
   const waiting=!!last&&(!start||now<start+delay)
-  const next=last?(waiting?+last.issue:key==='xg'?xgNext(+last.issue.slice(-3)):+last.issue+1):0
+  const next=last?(waiting?+last.issue:key==='xg'?xgNext(+last.issue.slice(-3)):new Date((last.time||start||0)+115200000).toISOString().slice(5,10)==='01-01'?1:+last.issue+1):0
   const label=next?String(next).slice(-3).padStart(3,'0')+'期':'下期'
   const until=start?new Date(start+delay+28800000).toISOString():''
   const status=waiting?(until?until.slice(5,10)+' '+until.slice(11,16)+' 公布':'等待核对时间'):'待开'
