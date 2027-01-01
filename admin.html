@@ -685,6 +685,27 @@ body:not([data-admin-cat=entry]) #v-short,#v-short[hidden]{display:none!importan
 <h3>日常录入</h3><p>核对期号与公布时间，按顺序录入 6 个正码和 1 个特别号。预览无误后点击底部「保存并发布」，等待后台回执。</p>
 <h3>视频制作</h3><p>视频测试与正式号码录入分开。单独填入测试期号和七个号码，点击「生成测试视频」。保存正式号码不会派单。送达 GPT 后等待上传，点击画面即可在任务内播放。制作中断可单独重试，不要重复保存号码。成片仅供后台预览，任务和成片保留 14 天。</p><h3>收到保存提示后</h3><p>“号码已保存”与“资料已同步”代表不同步骤。若只确认了号码，先核对附加资料，避免重复提交。主站资料、彩霸王和揭晓节奏各有独立保存按钮。</p>
 <h3>查找记录</h3><p>在「开奖录入」展开历史开奖。在「发布日志」查看最近提交或重新载入数据，重新载入会替换当前输入。</p></dialog>
+<script id="xg-calendar">
+function xgLabel(i){return i==null||i===''?'':String(i).slice(-3).padStart(3,'0')}
+function xgDate(i){
+ const n=parseInt(i,10)||0,now=Date.now()+28800000,y=new Date(now).getUTCFullYear()
+ if(!n||n>366)return n
+ // Short issue labels occur in rolling windows. Map them to the nearest valid Beijing draw date.
+ let best=Infinity
+ for(let year=y-1;year<=y+1;year++){
+   const t=Date.UTC(year,0,n)
+   if(new Date(t).getUTCFullYear()===year&&Math.abs(t-now)<Math.abs(best-now))best=t
+ }
+ return best
+}
+function xgNext(i){const n=+i||0;return n>=365&&new Date(xgDate(n)+86400000).getUTCDate()===1?1:n+1}
+function xgTime(r){return Date.parse(r.visibleFrom||r.publishedAt||'')||xgDate(r.issue)}
+function xgCurrent(md){
+ const c=md&&md.current
+ if(c&&+c.issue>=366&&!c.publishedAt&&!c.numsEnc&&!(c.nums||[]).length&&c.visibleFrom&&new Date(Date.parse(c.visibleFrom)+28800000).toISOString().slice(5,10)==='01-01')c.issue=1
+ return md
+}
+</script>
 <script>
 var WORKER_BASE = ''; // 例：https://xingchen-cms.xxx.workers.dev（部署 Worker 后填这里）
 var BACKEND = WORKER_BASE ? 'worker' : 'contents';
@@ -861,7 +882,7 @@ function issueDrawAt(targetIssue){
   var cfg=normDrawTimes(SITE_CFG.drawTimes).newhk;
   var parts=cfg.time.split(':').map(Number);
   var local=Math.floor((base.getTime()+28800000)/86400000)*86400000;
-  var n=t-baseIssue,dir=n<0?-1:1;
+  var n=Math.round((xgDate(t)-xgDate(baseIssue))/86400000),dir=n<0?-1:1;
   for(var j=0;j<7500;j++,local+=dir*86400000){
     if(!cfg.days.includes(new Date(local).getUTCDay()))continue;
     if(!n)return new Date(local-28800000+(parts[0]*60+parts[1])*60000);
@@ -873,7 +894,7 @@ function autoIssueInfo(){
   var cur=draw&&draw.issue?parseInt(draw.issue,10):1;
   var published=!!(draw&&draw.publishedAt);
   var _dt=normDrawTimes(SITE_CFG.drawTimes).newhk;var hm=_dt.time;
-  var now=new Date();var issue=published?cur+1:cur;
+  var now=new Date();var issue=published?xgNext(cur):cur;
   var at=issueDrawAt(issue);var immediate=!published&&now.getTime()>=at.getTime();
   return {issue:issue,vf:immediate?now:at,cur:cur,published:published,hm:hm,immediate:immediate,closePassed:immediate};
 }
@@ -881,11 +902,11 @@ function vfLocalStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.
 function fmtVfStr(d){return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function updateAutoInfo(){
   var el=$('auto-issue-info');if(!el)return;var ai=autoIssueInfo();
-  el.innerHTML='自动：第 <b>'+ai.issue+'</b> 期 · 公布 '+fmtVfStr(ai.vf)+'（'+(ai.published?'当前期已公布，自动 +1':(ai.immediate?'已过封盘时间，保存将立即公布':'号码存当前期'))+'）';
-  var nn=$('next-notice');if(nn){if(ai.issue>ai.cur){nn.style.display='block';nn.textContent='当前期 '+ai.cur+' 已公布，下次保存将写入第 '+ai.issue+' 期'}else{nn.style.display='none';nn.textContent=''}}
+  el.innerHTML='自动：第 <b>'+xgLabel(ai.issue)+'</b> 期 · 公布 '+fmtVfStr(ai.vf)+'（'+(ai.published?'当前期已公布，自动 +1':(ai.immediate?'已过封盘时间，保存将立即公布':'号码存当前期'))+'）';
+  var nn=$('next-notice');if(nn){if(ai.published){nn.style.display='block';nn.textContent='当前期 '+ai.cur+' 已公布，下次保存将写入第 '+xgLabel(ai.issue)+' 期'}else{nn.style.display='none';nn.textContent=''}}
 }
 function mdCompatAdmin(md){
-  if(md&&md.current&&md.current.issue!==undefined){var c=md.current;return {name:md.name,issue:c.issue,nums:c.nums||[],numsEnc:c.numsEnc,visibleFrom:c.visibleFrom,publishedAt:c.publishedAt||'',history:md.history||[],updated:md.updated,drawTime:md.drawTime,dailyTime:(typeof md.dailyTime==='string'?md.dailyTime:'21:30')}}
+  if(md&&md.current&&md.current.issue!==undefined){var c=xgCurrent(md).current;return {name:md.name,issue:c.issue,nums:c.nums||[],numsEnc:c.numsEnc,visibleFrom:c.visibleFrom,publishedAt:c.publishedAt||'',history:md.history||[],updated:md.updated,drawTime:md.drawTime,dailyTime:(typeof md.dailyTime==='string'?md.dailyTime:'21:30')}}
   return md;
 }
 async function loadAll(){
@@ -910,14 +931,14 @@ async function loadAll(){
   fillTimesUI();fillMaintUI();
   $('g-name').value=dr.name||'';
   var ai=autoIssueInfo();
-  $('g-issue').value=ai.issue;
+  $('g-issue').value=xgLabel(ai.issue);
   $('g-drawtime').value=dr.drawTime||('每天 '+SITE_CFG.drawTimes.newhk);
   $('g-dailytime').value=normDrawTimes(SITE_CFG.drawTimes).newhk.time;
   if($('g-visiblefrom'))$('g-visiblefrom').value=vfLocalStr(ai.vf);
   updateAutoInfo();
   var loadedNums=dr.nums||[];if((!loadedNums.length)&&dr.numsEnc){var dn=vfDec(dr.numsEnc);if(dn&&dn.length)loadedNums=dn}
   var _cur=dr.issue?parseInt(dr.issue,10):0,_tgt=ai.issue;
-  if(_tgt>_cur){$('g-nums').value='';$('g-nums').placeholder='输入 '+_tgt+' 期的 7 个号码'}
+  if(ai.published){$('g-nums').value='';$('g-nums').placeholder='输入 '+_tgt+' 期的 7 个号码'}
   else{$('g-nums').value=loadedNums.map(function(n){return n.c}).join(' ');$('g-nums').placeholder='可整串粘贴，如 07 12 23 34 45 06 18'}
   try { var zl = BACKEND === 'worker' ? (cfg.files['ziliao']||{}) : await loadJSON('data/manual-ziliao.json'); window.__ZL=zl; renderZl(zl); } catch(e){}
   $('p-issue').value=pl.issue||''; $('p-oe').value=pl.oddEven||'单'; $('p-zs').value=(pl.threeZodiac||[]).join(' ');
@@ -1101,7 +1122,7 @@ async function waitOnline(files,timeoutMs){
   return false;
 }
 function buildHistory(prevIssue,prevNums,newIssue,history,prevEnc){
-  var hist=(history||[]).map(function(h){return {issue:h.issue,nums:(h.nums||[]).slice()}});
+  var hist=(history||[]).map(function(h){return {...h,nums:(h.nums||[]).slice()}});
   var pushed=false;
   var nums=(prevNums||[]).slice();
   if(prevIssue&&String(prevIssue)!==String(newIssue)&&!nums.length&&prevEnc){
@@ -1115,10 +1136,10 @@ function buildHistory(prevIssue,prevNums,newIssue,history,prevEnc){
   }
   hist=hist.filter(function(h){return String(h.issue)!==String(newIssue)});
   var _seen={};hist=hist.filter(function(h){var k=String(h.issue);if(_seen[k])return false;_seen[k]=1;return true});
-  hist.sort(function(a,b){return parseInt(b.issue,10)-parseInt(a.issue,10)});
+  hist.sort(function(a,b){return xgTime(b)-xgTime(a)});
   if(hist.length){
     var maxIssue=parseInt(hist[0].issue,10)||0;
-    if(parseInt(newIssue,10)!==maxIssue+1)return {history:hist,pushed:pushed,error:'期号不连续：新期号 '+newIssue+'，应 = 历史最大 '+maxIssue+' + 1；已拦截。'};
+    if(parseInt(newIssue,10)!==xgNext(maxIssue))return {history:hist,pushed:pushed,error:'期号不连续：新期号 '+newIssue+'，应为 '+xgLabel(xgNext(maxIssue))+'；已拦截。'};
   }
   return {history:hist,pushed:pushed};
 }
@@ -1128,7 +1149,7 @@ function buildZlRows(rows,newIssue){
   var pushed=false;
   if(out.length){
     var fi=parseInt(out[0].issue,10)||0;
-    if(fi<newIssue){
+    if(xgDate(fi)<xgDate(newIssue)){
       out.unshift({issue:newIssue,oddEven:'',threeZodiac:[],result:{c:'',z:''},text:'内幕【提前公开】',status:'upcoming',updated:new Date().toISOString()});
       pushed=true;
     }
@@ -1292,7 +1313,7 @@ async function saveImpl(){
   var _drawnIssue=newDraw.issue;
   var _histEntry={issue:_drawnIssue,nums:[],numsEnc:'',visibleFrom:newDraw.visibleFrom,publishedAt:newDraw.publishedAt||null};
   var _nextVf=new Date(_issueAt.getTime()+86400000);
-  var _newCurrent={issue:_drawnIssue+1,nums:[],numsEnc:'',visibleFrom:new Date(_nextVf).toISOString(),publishedAt:null};
+  var _newCurrent={issue:xgNext(_drawnIssue),nums:[],numsEnc:'',visibleFrom:new Date(_nextVf).toISOString(),publishedAt:null};
   newDraw.history=[_histEntry].concat((hb.history||[]).filter(function(h){return String(h.issue)!==String(_drawnIssue)}));
   newDraw.current=_newCurrent;
   delete newDraw.issue;delete newDraw.nums;delete newDraw.numsEnc;delete newDraw.visibleFrom;delete newDraw.publishedAt;
@@ -1320,7 +1341,7 @@ async function saveImpl(){
         var num=parseInt(x.num,10);var ok=num>=1&&num<=49;
         mm[String(n)]={issue:n,oddEven:(x.oe==='单'||x.oe==='双')?x.oe:'',threeZodiac:ZS0(x.zs),result:ok?{c:('0'+num).slice(-2),z:ZOF(num)}:{c:'',z:''},text:'内幕【提前公开】',status:ok?'live':'upcoming',updated:new Date().toISOString()};
       });
-      zlRowsEarly=Object.keys(mm).map(function(k){return mm[k]}).sort(function(a,b){return b.issue-a.issue});
+      zlRowsEarly=Object.keys(mm).map(function(k){return mm[k]}).sort(function(a,b){return xgTime(b)-xgTime(a)});
       warns.push('已合并「资料自助录入」表格中的 '+mergedCnt+' 行（保存两者并集，避免丢行）');
     }
     if(zlParsed.unparsed&&zlParsed.unparsed.length)warns.push('有 '+zlParsed.unparsed.length+' 行无法识别，原文已保留（unparsed 字段），保存后请修正');
@@ -1484,7 +1505,7 @@ $('btn-bulk').addEventListener('click',function(){
     var idx=-1;draw.history.forEach(function(r,i){if(String(r.issue)===String(issue))idx=i});
     var row={issue:issue,nums:nums};if(idx>=0)draw.history[idx]=row;else draw.history.push(row);added++;
   });
-  draw.history.sort(function(a,b){return b.issue-a.issue});renderHistory();Msg('导入 '+added+' 期，记得点「保存并发布」',true);
+  draw.history.sort(function(a,b){return xgTime(b)-xgTime(a)});renderHistory();Msg('导入 '+added+' 期，记得点「保存并发布」',true);
 });
 if($('g-visiblefrom'))$('g-visiblefrom').addEventListener('input',function(){window.__vfTouched=true});
 document.addEventListener('change',function(e){var t=e.target;if(t&&/^g-(hh|mm)-/.test(t.id||''))window.__timesTouched=true},true);
@@ -1612,7 +1633,7 @@ function setState(id,txt,cls){var el=$d(id);if(!el)return;el.textContent=txt;if(
     boardList.inert=true
     state.deleted={};unsaved.clear();$d('da-state').textContent=''
     for(const id of ['da-add','da-copy','da-empty','da-save','da-reload','da-foot-save'])$d(id).disabled=true
-    state.status=state.status||{};setState('da-src','载入中…（jsDelivr / raw / API 独立超时）');return Promise.all(BOARDS.map(function(b){return fetchData(b.file).then(function(r){state.raw[b.id]=r.data;state.data[b.id]=LOAD[b.id](r.data);state.status[b.id]={ok:true,source:r.source,ms:r.ms}},function(e){state.raw[b.id]=null;state.data[b.id]=[];state.status[b.id]={ok:false,missing:!!e.missing,error:e.detail||e.message}})})).then(function(){var n=BOARDS.filter(function(b){return state.status[b.id]&&state.status[b.id].ok}).length;var f=BOARDS.length-n;setState('da-src','已载入 '+n+'/'+BOARDS.length+(f?('，'+f+' 个失败/待创建'):'')+' 个板块');daRender()}).finally(()=>{
+    state.status=state.status||{};setState('da-src','载入中…（jsDelivr / raw / API 独立超时）');return Promise.all(BOARDS.map(function(b){return fetchData(b.file).then(function(r){state.raw[b.id]=r.data;state.data[b.id]=LOAD[b.id](r.data).sort((a,c)=>xgTime(c)-xgTime(a));state.data[b.id].forEach(r=>{if(r.issue)r.issue=String(r.issue).padStart(3,'0')});state.status[b.id]={ok:true,source:r.source,ms:r.ms}},function(e){state.raw[b.id]=null;state.data[b.id]=[];state.status[b.id]={ok:false,missing:!!e.missing,error:e.detail||e.message}})})).then(function(){var n=BOARDS.filter(function(b){return state.status[b.id]&&state.status[b.id].ok}).length;var f=BOARDS.length-n;setState('da-src','已载入 '+n+'/'+BOARDS.length+(f?('，'+f+' 个失败/待创建'):'')+' 个板块');daRender()}).finally(()=>{
     loadingBoards=false;boardList.inert=false
     for(const id of ['da-add','da-copy','da-empty','da-save','da-reload','da-foot-save'])$d(id).disabled=false
     noticeBoard()
@@ -1838,10 +1859,10 @@ function setState(id,txt,cls){var el=$d(id);if(!el)return;el.textContent=txt;if(
     if(loadingBoards)return
     if(rows.length>=boardLimit(b))return topToast(limitMsg(b),false,true)
     if(copy&&!rows.length)return topToast('还没有可复制的资料',false,true)
-    const last=rows.reduce((a,r)=>(parseInt(r.issue,10)||0)>(parseInt(a.issue,10)||0)?r:a,rows[0]||{})
+    const last=rows.reduce((a,r)=>xgDate(r.issue)>xgDate(a.issue)?r:a,rows[0]||{})
     const row={}
     b.cols.forEach(c=>{row[c.k]=copy?(last[c.k]||''):''})
-    row.issue=String((parseInt(last.issue,10)||0)+1)
+    row.issue=xgLabel(xgNext(last.issue))
     rows.unshift(row)
     window.__daUndoDelete(b.id,row.issue)
     changeBoard();daRender();highlightTop()
@@ -1869,7 +1890,7 @@ function setState(id,txt,cls){var el=$d(id);if(!el)return;el.textContent=txt;if(
       }
       r.list=parts.join(' ')
     }
-    snapshot.sort((a,c)=>(parseInt(c.issue,10)||0)-(parseInt(a.issue,10)||0))
+    snapshot.sort((a,c)=>xgTime(c)-xgTime(a))
     const bfile=b.file
     window.__boardBusy=true;busySet(['da-save'],true);noticeBoard()
     setState('da-state','正在提交「'+b.name+'」…','da-ok')
