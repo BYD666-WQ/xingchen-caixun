@@ -6154,3 +6154,4 @@
 {"at":"2027-01-02T13:10:29.794Z","bj":"2027-01-02 21:10:29","action":"check","latest":{"Macau":2027001,"HongKong":2026137}}
 {"at":"2027-01-02T13:20:29.775Z","bj":"2027-01-02 21:20:29","action":"check","latest":{"Macau":2027001,"HongKong":2026137}}
 {"at":"2027-01-02T13:30:30.700Z","bj":"2027-01-02 21:30:30","action":"check","latest":{"Macau":2027001,"HongKong":2026137}}
+{"at":"2027-01-02T13:40:30.453Z","bj":"2027-01-02 21:40:30","action":"roll","rule":"Macau","fromIssue":2027001,"toIssue":2027002,"nums":7,"history":12,"historyLimit":40}
