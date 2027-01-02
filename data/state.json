@@ -2,9 +2,9 @@
  "ok": true,
  "status": "success",
  "error": "",
- "updated": "2027-01-02 21:40:30",
- "updatedAt": "2027-01-02T21:40:30.453+08:00",
- "message": "云端 Worker 已更新 Macau",
+ "updated": "2027-01-02 21:50:31",
+ "updatedAt": "2027-01-02T21:50:31.041+08:00",
+ "message": "云端 Worker 检查完成，无更新",
  "lastSuccess": "2027-01-02 21:40:30",
  "latest_by_rule": {
   "Macau": 2027002,
@@ -19,7 +19,7 @@
  "gaps": [],
  "receipt_gap_alert": false,
  "backfill": false,
- "lastRun": "2027-01-02 21:40:30",
+ "lastRun": "2027-01-02 21:50:31",
  "new_count": 642,
  "newest_seen_ids": [
   "Macau:2027002",
